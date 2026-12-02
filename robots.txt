@@ -1,0 +1,13 @@
+# rudventur.com — robots.txt
+User-agent: *
+Allow: /
+
+# Old copies, tests and stubs: not worth indexing
+Disallow: /ChemVentur.v114/
+Disallow: /chem.ventur.112/
+Disallow: /another-ChemVentur-77/
+Disallow: /embed/tests/
+Disallow: /popcoin/tests/
+Disallow: /global-chat-v5/
+
+Sitemap: https://rudventur.com/sitemap.xml
