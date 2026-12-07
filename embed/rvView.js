@@ -447,6 +447,7 @@
     // install notch: sits right under the R tab on the left edge, hides itself once the app is installed
     '.rv-fab-install{top:calc(50% + 24px);transform:none;font-size:16px;border-color:#ffe600;color:#ffe600;' +
     'box-shadow:0 0 10px rgba(255,230,0,.35)}' +
+    '.rv-fab-install.rv-fab-solo{top:50%;transform:translateY(-50%)}' +
     // fingers: bigger tap targets on touch screens
     '@media (pointer:coarse){.rv-fab{width:40px;height:48px}.rv-fab-install{top:calc(50% + 28px)}' +
     '.rv-menu button{min-height:44px}}';
@@ -583,10 +584,13 @@
       fab.textContent = 'R';
       fab.addEventListener('click', toggleMenu);
       document.body.appendChild(fab);
-      // 📲 install notch, under the R tab (shows until the app is installed)
+    }
+    // 📲 install notch on the left edge, under the R tab (or alone in the middle on pages with their own menu);
+    // shows until the app is installed, hides itself afterwards
+    if (!IN_FRAME && !document.documentElement.hasAttribute('data-rv-noinstall')) {
       var ifab = document.createElement('button');
       ifab.type = 'button';
-      ifab.className = 'rv-fab rv-fab-install';
+      ifab.className = 'rv-fab rv-fab-install' + ((!ownMenu) ? '' : ' rv-fab-solo');
       ifab.title = 'Install the RUDVENTUR app';
       ifab.setAttribute('aria-label', 'Install the RUDVENTUR app');
       ifab.setAttribute('data-rv-install', '');
