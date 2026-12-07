@@ -443,7 +443,13 @@
     '.rv-fab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483644;width:30px;height:38px;' +
     'padding:0;border:1px solid #00ff41;border-left:0;border-radius:0 10px 10px 0;background:#000;color:#00ff41;' +
     "font:900 16px/1 ui-monospace,monospace;cursor:pointer;box-shadow:0 0 10px rgba(0,255,65,.35);opacity:.8}" +
-    '.rv-fab:hover{opacity:1}';
+    '.rv-fab:hover{opacity:1}' +
+    // install notch: sits right under the R tab on the left edge, hides itself once the app is installed
+    '.rv-fab-install{top:calc(50% + 24px);transform:none;font-size:16px;border-color:#ffe600;color:#ffe600;' +
+    'box-shadow:0 0 10px rgba(255,230,0,.35)}' +
+    // fingers: bigger tap targets on touch screens
+    '@media (pointer:coarse){.rv-fab{width:40px;height:48px}.rv-fab-install{top:calc(50% + 28px)}' +
+    '.rv-menu button{min-height:44px}}';
   var ITEMS = [
     ['horizontal', 'Full Screen Horizontal'], ['panoramic', 'Full Screen Panoramic'],
     ['normal', 'Normal / Default Browser']
@@ -577,6 +583,17 @@
       fab.textContent = 'R';
       fab.addEventListener('click', toggleMenu);
       document.body.appendChild(fab);
+      // 📲 install notch, under the R tab (shows until the app is installed)
+      var ifab = document.createElement('button');
+      ifab.type = 'button';
+      ifab.className = 'rv-fab rv-fab-install';
+      ifab.title = 'Install the RUDVENTUR app';
+      ifab.setAttribute('aria-label', 'Install the RUDVENTUR app');
+      ifab.setAttribute('data-rv-install', '');
+      ifab.setAttribute('data-explain', 'Installs RUDVENTUR on your home screen as an app, or shows how to do it on your phone.');
+      ifab.textContent = '\uD83D\uDCF2';
+      ifab.addEventListener('click', function (e) { e.stopPropagation(); install(); });
+      document.body.appendChild(ifab);
     }
   }
   function init() { initLogo(); syncInstall(); }
