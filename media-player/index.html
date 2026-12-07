@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Popcorn Player — multimedia player</title>
+<title>RudVentur Player — double-language subtitles, links, music and video</title>
 <style>
 :root{--bg:#07090d;--panel:#10161f;--line:#25303e;--txt:#e9eef4;--mut:#8b9bad;--acc:#ffc83d;--pink:#ff4d7d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -116,7 +116,9 @@ function remove(i){var it=list[i];if(it.local)try{URL.revokeObjectURL(it.url);}c
 function cover(it){var vid=it&&isVid(it);v.style.display=vid?'block':'none';$('cover').style.display=vid?'none':'flex';
  $('cIcon').textContent=it?'🎵':'🍿';$('cTitle').textContent=it?it.name:'Popcorn Player';$('cSub').textContent=it?('Track '+(cur+1)+' of '+list.length):'Add songs or videos from your device, or paste a link.';}
 function play(i){if(i<0||i>=list.length)return;cur=i;var it=list[i];Array.prototype.forEach.call(v.querySelectorAll('track'),function(t){t.remove();});
- v.src=it.url;v.playbackRate=speeds[si];cover(it);var p=v.play();if(p&&p.catch)p.catch(function(){say('Tap play to start');});render();ensureAudio();
+ if(it.kind==='youtube'){v.pause();v.removeAttribute('src');v.load();cover(it);render();document.title=it.name+' — RudVentur Player';document.dispatchEvent(new CustomEvent('pp-yt',{detail:it}));return;}
+ document.dispatchEvent(new CustomEvent('pp-leave-yt'));
+ v.src=it.url;document.dispatchEvent(new CustomEvent('pp-src',{detail:it}));v.playbackRate=speeds[si];cover(it);var p=v.play();if(p&&p.catch)p.catch(function(){say('Tap play to start');});render();ensureAudio();
  document.title=it.name+' — Popcorn Player';
  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:it.name,artist:'Popcorn Player'});}catch(e){}}}
 function next(dir){if(!list.length)return;var n;if(shuf&&list.length>1){do{n=Math.floor(Math.random()*list.length);}while(n===cur);}else n=cur+dir;
@@ -171,8 +173,9 @@ if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('pla
 var dc=0;['dragenter','dragover'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();$('drop').style.display='flex';});});
 ['dragleave','drop'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();if(t==='drop'||e.target===document.documentElement||!e.relatedTarget)$('drop').style.display='none';if(t==='drop'&&e.dataTransfer&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files);});});
 loadUrls();render();$('vol').style.setProperty('--p','100%');
-window.PopcornPlayer={add:addUrl,list:function(){return list;},play:play,video:v};
+window.PopcornPlayer={add:addUrl,list:function(){return list;},play:play,video:v,render:render,save:saveUrls,cur:function(){return cur;},say:say};
 })();
 </script>
+<script src="dual-subs.js"></script>
 </body>
 </html>

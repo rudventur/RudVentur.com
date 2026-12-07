@@ -402,7 +402,22 @@
       syncInstall();
       return;
     }
-    alert(installHelp());
+    helpWindow(installHelp());
+  }
+  // a real window (an alert can be blocked inside an installed app or a frame, and is tiny on a phone)
+  function helpWindow(text) {
+    var old = document.getElementById('rv-install-help'); if (old) old.remove();
+    var o = document.createElement('div'); o.id = 'rv-install-help';
+    o.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px';
+    var b = document.createElement('div');
+    b.style.cssText = 'max-width:420px;width:100%;background:#07090a;border:1px solid #00ff41;border-radius:14px;padding:18px;color:#cfe;font:15px/1.5 ui-monospace,monospace;box-shadow:0 0 30px rgba(0,255,65,.35)';
+    var h = document.createElement('div'); h.textContent = '\uD83D\uDCF2 Get the RUDVENTUR app'; h.style.cssText = 'color:#ffe600;font-weight:900;margin-bottom:8px;font-size:17px';
+    var t = document.createElement('div'); t.textContent = text; t.style.whiteSpace = 'pre-line';
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = 'OK';
+    x.style.cssText = 'margin-top:14px;width:100%;min-height:46px;border:1px solid #00ff41;border-radius:10px;background:#000;color:#00ff41;font:900 15px ui-monospace,monospace;cursor:pointer';
+    x.addEventListener('click', function () { o.remove(); });
+    o.addEventListener('click', function (e) { if (e.target === o) o.remove(); });
+    b.appendChild(h); b.appendChild(t); b.appendChild(x); o.appendChild(b); document.body.appendChild(o);
   }
   function installHelp() {
     var ua = navigator.userAgent || '';

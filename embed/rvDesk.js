@@ -81,6 +81,7 @@
     unitarch:   { icon: '📐', title: 'Unit Architect', src: 'punk-script/unit_architect.html', w: 900, h: 680 },
     rrdict:     { icon: '📖', title: 'RR Dictionary', src: 'rr-dictionary/rr-dictionary.html', w: 900, h: 680 },
     owe1:       { icon: '🧾', title: 'Peoples Bank — Ownings Only', src: 'owe2owe1.html', w: 800, h: 680 },
+    player:     { icon: '🎬', title: 'RudVentur Player — double-language subtitles', src: 'media-player/index.html', w: 900, h: 700 },
     owe2:       { icon: '🤝', title: 'Lending System — The File You Own', src: 'owe2owe2.html', w: 800, h: 680 }
   };
   // The notch menu (top-left). To add a link: add it to APPS above (icon, title, src),
@@ -137,7 +138,8 @@
     ['🧩 WEBSITES', [
       ['🌍', ['alphabets','unitcmp','unitarch','rrdict','universe']],
       ['🛠️', ['wifi','camerabg','golden']],
-      ['💰', ['owe1','owe2']]
+      ['💰', ['owe1','owe2']],
+      ['🎬', ['player']]
     ], 'websites']
   ];
 
@@ -203,6 +205,8 @@
     'color:#cfe;font:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.rvd-task.front{background:#063;border-color:var(--rvd-neon);color:#fff}',
     '.rvd-task.min{opacity:.55}',
+    '#rvd-shot{flex:none;height:32px;min-width:36px;border:1px solid #2a4;border-radius:6px;background:#031;color:#cfe;font-size:16px;cursor:pointer;padding:0 6px}',
+    '#rvd-shot:hover{background:#063}',
     '#rvd-clock{flex:none;color:var(--rvd-neon);min-width:44px;text-align:right}',
     /* windows */
     '.rvd-win{position:fixed;z-index:1100;display:flex;flex-direction:column;min-width:260px;min-height:160px;background:#000;',
@@ -242,7 +246,7 @@
     '.rvd-corner{gap:14px}.rvd-cbtn{width:54px;height:54px;font-size:24px}.rvd-cbtn.rvd-pb1{width:60px;height:60px;font-size:27px}',
     '.rvd-bar{height:44px}.rvd-bar button{width:44px;height:38px;font-size:17px}',
     '.rvd-grip{width:34px;height:34px}',
-    '#rvd-start{height:38px;padding:0 14px}.rvd-task{height:38px}',
+    '#rvd-start{height:38px;padding:0 14px}.rvd-task{height:38px}#rvd-shot{height:38px;min-width:44px}',
     '}',
     '@media (pointer:coarse) and (max-height:520px){.rvd-bar{height:36px}.rvd-bar button{width:40px;height:32px}.rvd-cbtn{width:46px;height:46px}.rvd-cbtn.rvd-pb1{width:50px;height:50px}}'
   ].join('');
@@ -660,6 +664,28 @@
     parent.appendChild(b);
   }
 
+
+  // 📸 screenshot (everything on the page, iframes included, because the browser captures the screen itself).
+  // Needs the browser's screen-capture feature: computers and Android. iPhones don't have it.
+  function screenshot() {
+    var md = navigator.mediaDevices;
+    if (!md || !md.getDisplayMedia) { alert('This browser cannot take screenshots of a web page. On iPhone use the side button + volume up; on Android the power + volume down buttons.'); return; }
+    md.getDisplayMedia({ video: { displaySurface: 'browser' }, preferCurrentTab: true, audio: false }).then(function (stream) {
+      var vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.srcObject = stream;
+      return vid.play().then(function () { return new Promise(function (r) { setTimeout(r, 350); }); }).then(function () {
+        var c = document.createElement('canvas'); c.width = vid.videoWidth; c.height = vid.videoHeight;
+        c.getContext('2d').drawImage(vid, 0, 0);
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        c.toBlob(function (b) {
+          var a = document.createElement('a'), d = new Date(), p = function (n) { return ('0' + n).slice(-2); };
+          a.href = URL.createObjectURL(b);
+          a.download = 'rudventur-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '.png';
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }, 'image/png');
+      });
+    }).catch(function () { /* the person closed the picker: nothing to do */ });
+  }
+
   var styled = false;
   function ensureStyle() {
     if (styled) return; styled = true;
@@ -688,7 +714,11 @@
       clock.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
     }
     tick(); setInterval(tick, 10000);
-    bar.appendChild(start); bar.appendChild(tasksEl); bar.appendChild(clock);
+    var shot = el('button', '', '📸'); shot.id = 'rvd-shot'; shot.type = 'button';
+    shot.title = 'Screenshot: save a picture of this page'; shot.setAttribute('aria-label', 'Take a screenshot');
+    ex(shot, 'Takes a screenshot. Your browser asks which screen or tab to share; the picture is saved to your downloads. Not available on iPhone: use the phone\'s own screenshot buttons there.');
+    shot.addEventListener('click', screenshot);
+    bar.appendChild(start); bar.appendChild(tasksEl); bar.appendChild(shot); bar.appendChild(clock);
 
     document.body.appendChild(bl); document.body.appendChild(br); document.body.appendChild(bar);
   }
