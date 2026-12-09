@@ -782,10 +782,13 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/embed/favicon-32.png">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RUDVENTUR">
 <link rel="apple-touch-icon" href="https://rudventur.github.io/RudVentur.com/embed/apple-touch-icon.png">
 <script src="embed/rvView.js"></script>
 <!-- one hide / show pattern for every panel (top panels, tiles, taskbar) -->
@@ -873,7 +876,7 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
     <ul class="tool-list">
       <li><a class="tool-link" href="https://rudventur.github.io/map-merger-venti/" target="_blank">ArtSpace City <span class="tool-desc">— walk, drive, sail or fly across a real map</span></a></li>
       <li><a class="tool-link" href="https://rudventur.github.io/map-merger-venti/snout-first.html" target="_blank">Snout First <span class="tool-desc">— pet map: your pets, walks and lost-pet alerts</span></a></li>
-      <li><a class="tool-link" href="https://rudventur.github.io/map-merger-venti/translator_v7.html" target="_blank">Translator <span class="tool-desc">— translate on a map of the world's languages, chat with translation, keyboards for many languages</span></a></li>
+      <li><a class="tool-link" href="https://rudventur.github.io/map-merger-venti/translator_v7.html" target="_blank">Translator <span class="tool-desc">— translate on a map of the world's languages. Its Chat tab (Global Chat, in The Social) and its keyboards live inside</span></a></li>
       <li><a class="tool-link" href="https://rudventur.github.io/rudTrip20/" target="_blank">rudTrip20 <span class="tool-desc">— a random trip, picked on a map and a globe</span></a></li>
       <li><a class="tool-link" href="rudtrip20/" target="_blank">rudTrip20 intro <span class="tool-desc">— the R orb that drops the R pin</span></a></li>
     </ul>
@@ -890,6 +893,8 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
     <div class="sf-pbody">
     <div class="bank-tagline">// RUDVENTUR LEDGER //</div>
     <ul class="tool-list">
+      <li><button type="button" class="tool-link" id="bank-icons-btn" aria-expanded="false" data-explain="Shows the icons of the main banks (UK, Poland, worldwide). Tap one to open that bank in a new tab.">🏦 Main banks <span class="tool-desc">— tap for their icons</span></button>
+        <div id="bank-icons" hidden></div></li>
       <li><a class="tool-link" href="https://rudventur.github.io/bank/" target="_blank">Peoples Bank Twin <span class="tool-desc">— loans and investments, lender and borrower views</span></a></li>
       <li><a class="tool-link" href="owe2owe1.html" target="_blank">Peoples Bank, ownings only <span class="tool-desc">— a simple list of who owes what</span></a></li>
       <li><a class="tool-link" href="popcoin/" target="_blank">FAKE popCornCoin Wallet <span class="tool-desc">— your FAKE popCornCoin balance</span></a></li>
@@ -925,7 +930,7 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
     <div class="sf-pbody">
     <ul class="tool-list">
       <li><a class="tool-link" href="https://rudventur.github.io/punk-script/" target="_blank">RudVentur Social <span class="tool-desc">— profiles for people, pets, bots and groups</span></a></li>
-      <li><a class="tool-link" href="https://rudventur.github.io/map-merger-venti/translator_v7.html?tab=chat" target="_blank">Global Chat <span class="tool-desc">— public chat room with translation, in the translator</span></a></li>
+      <li><a class="tool-link" href="https://rudventur.github.io/map-merger-venti/translator_v7.html?tab=chat" target="_blank">Global Chat <span class="tool-desc">— the public chat room: the Translator's Chat tab, opened straight to the chat</span></a></li>
       <li><a class="tool-link" href="https://rudventur.github.io/pumpKIN-Guy/" target="_blank">pumpKIN Guy <span class="tool-desc">— splash game across the planets</span></a></li>
       <li><a class="tool-link" href="https://rudventur.github.io/cheese-ouiji-empire/" target="_blank">Cheese Ouiji Empire <span class="tool-desc">— Food Bank Bandit game</span></a></li>
     </ul>
@@ -957,8 +962,7 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
     <div class="sf-pbody">
     <ul class="tool-list">
       <li><a class="tool-link" href="https://rudventur.github.io/Intellectual-PROTOCOL/" target="_blank">Intellectual PROTOCOL <span class="tool-desc">— a dated ledger for your ideas</span></a></li>
-      <li><a class="tool-link" href="bottom-right-popcorn-complete.html" target="_blank">Popcorn Hub <span class="tool-desc">— picture descriptions, cookies, PIX panel, FAKE popCornCoin</span></a></li>
-      <li><a class="tool-link" href="bottom-right-popcorn-complete.html#pop-miner" target="_blank">FAKE popCornCoin miner <span class="tool-desc">— mining, inside the Popcorn Hub</span></a></li>
+      <li><a class="tool-link" href="bottom-right-popcorn-complete.html" target="_blank">Popcorn Hub <span class="tool-desc">— picture descriptions, cookies, PIX panel, FAKE popCornCoin, with its miner inside</span></a></li>
       <li><a class="tool-link" href="https://rudventur.github.io/rud-weather/" target="_blank">Rud Weather <span class="tool-desc">— forecasts, rain radar and weather maps</span></a></li>
       <li><a class="tool-link" href="yesterday-today-tomorrow-weather.html" target="_blank">Weather News <span class="tool-desc">— yesterday, today and tomorrow</span></a></li>
       <li><a class="tool-link" href="https://rudventur.github.io/windows13/keyboard-realistic.html" target="_blank">World Keyboards <span class="tool-desc">— on-screen keyboards for many languages</span></a></li>
@@ -1283,5 +1287,17 @@ document.querySelectorAll('.tool-link.soon').forEach(link => {
 </script>
 <script src="embed/popcornWindow.js" defer></script>
 <script src="embed/popcornMovie.js" defer></script>
+<script>
+// The Bank tile: the main banks as icons (same icons as the top-left menu; they come from embed/rvDesk.js)
+(function () {
+  var btn = document.getElementById('bank-icons-btn'), box = document.getElementById('bank-icons'), built = false;
+  if (!btn || !box) return;
+  btn.addEventListener('click', function () {
+    var show = box.hidden;
+    if (show && !built && window.rvDesk && rvDesk.mountIcons) built = rvDesk.mountIcons(box, 'banks');
+    box.hidden = !show; btn.setAttribute('aria-expanded', String(show));
+  });
+})();
+</script>
 </body>
 </html>

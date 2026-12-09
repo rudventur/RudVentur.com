@@ -69,7 +69,20 @@
     bikebuilder:{ icon: '🔧', title: 'Bike Builder — Checklist and Guides', src: 'bike-builder.html', w: 1100, h: 720 },
     parktool:   { icon: '🔧', title: 'Park Tool Repair Help', src: 'https://www.parktool.com/en-us/blog/repair-help', tab: true },
     sheldon:    { icon: '📚', title: 'Sheldon Brown', src: 'https://www.sheldonbrown.com/', tab: true },
-    shimano:    { icon: '⚙️', title: 'Shimano Dealer Manuals', src: 'https://si.shimano.com/', tab: true }
+    shimano:    { icon: '⚙️', title: 'Shimano Dealer Manuals', src: 'https://si.shimano.com/', tab: true },
+    // ArtSpace City's bike mode (the bike on the real map) and the pages that had no door yet
+    artbike:    { icon: '🚲', title: 'ArtSpace City — Bike mode', src: 'https://rudventur.github.io/map-merger-venti/?mode=bike', w: 1000, h: 680 },
+    unitcmp:    { icon: '⚖️', title: 'Unit Comparison', src: 'unit-comparison.html', w: 900, h: 680 },
+    alphabets:  { icon: '🔤', title: 'World Alphabets', src: 'world-alphabets.html', w: 900, h: 680 },
+    golden:     { icon: '🕹️', title: 'Golden Five — the cartridge shelf', src: 'golden-five.html', w: 900, h: 680 },
+    camerabg:   { icon: '📷', title: 'Camera background', src: 'camera-background.html', w: 800, h: 640 },
+    universe:   { icon: '🌌', title: 'RudVentur Universe', src: 'punk-script/universe.html', w: 1000, h: 700 },
+    wifi:       { icon: '📶', title: 'WiFi Room Mapper', src: 'punk-script/wifi-mapper-v2-cam.html', w: 1000, h: 700 },
+    unitarch:   { icon: '📐', title: 'Unit Architect', src: 'punk-script/unit_architect.html', w: 900, h: 680 },
+    rrdict:     { icon: '📖', title: 'RR Dictionary', src: 'rr-dictionary/rr-dictionary.html', w: 900, h: 680 },
+    owe1:       { icon: '🧾', title: 'Peoples Bank — Ownings Only', src: 'owe2owe1.html', w: 800, h: 680 },
+    player:     { icon: '🎬', title: 'RudVentur Player — double-language subtitles', src: 'media-player/index.html', w: 900, h: 700 },
+    owe2:       { icon: '🤝', title: 'Lending System — The File You Own', src: 'owe2owe2.html', w: 800, h: 680 }
   };
   // The notch menu (top-left). To add a link: add it to APPS above (icon, title, src),
   // then put its id in one of these groups, or add a new group: ['<icon> <NAME>', [ids]].
@@ -82,6 +95,52 @@
     ['💰 BANK', ['bank', 'vault']],
     ['🪟 OS', ['win13', 'luxwin']],
     ['☢️ CHEMVENTUR', ['chemmulti', 'chem', 'typegame']]
+  ];
+
+  // Icon-only service menus (top-left menu). Each set: ['<icon> <NAME>', [[flag-or-emoji, [items]], ...]].
+  // An item is [name, domain] (opens https://<domain>/ in a real tab), [name, domain, fullUrl],
+  // or an APPS id string (opens that app, in a window where it has one). The picture is the site's
+  // own favicon; if it can't load, the first letter is shown. No words, so nothing needs translating
+  // (the name is only the hover/screen-reader label).
+  var ICONSETS = [
+    ['🏦 BANKS', [
+      ['🇬🇧', [['Barclays','barclays.co.uk'],['HSBC','hsbc.co.uk'],['Lloyds','lloydsbank.com'],['NatWest','natwest.com'],
+        ['Santander UK','santander.co.uk'],['Nationwide','nationwide.co.uk'],['Halifax','halifax.co.uk'],['TSB','tsb.co.uk'],
+        ['First Direct','firstdirect.com'],['Virgin Money','virginmoney.com'],['Monzo','monzo.com'],['Starling','starlingbank.com']]],
+      ['🇵🇱', [['PKO BP','pkobp.pl'],['Pekao','pekao.com.pl'],['mBank','mbank.pl'],['ING Bank Śląski','ing.pl'],
+        ['Santander Bank Polska','santander.pl'],['Millennium','bankmillennium.pl'],['Alior','aliorbank.pl'],['BNP Paribas PL','bnpparibas.pl'],
+        ['Credit Agricole PL','credit-agricole.pl'],['VeloBank','velobank.pl']]],
+      ['🌍', [['Revolut','revolut.com'],['Wise','wise.com'],['PayPal','paypal.com'],['N26','n26.com'],['ING','ing.com'],
+        ['BNP Paribas','group.bnpparibas'],['Deutsche Bank','deutsche-bank.de'],['Santander','santander.com'],['UBS','ubs.com'],
+        ['Citi','citi.com'],['Chase','chase.com'],['Bank of America','bankofamerica.com'],['Wells Fargo','wellsfargo.com'],['Western Union','westernunion.com']]]
+    ], 'banks'],
+    ['🌦️ WEATHER MAPS', [
+      ['🗺️', ['ventusky','windy','nullschool','zoomearth','blitz',
+        ['Met Office','metoffice.gov.uk','https://www.metoffice.gov.uk/weather/maps-and-charts/rainfall-radar-forecast-map'],
+        ['RainViewer','rainviewer.com'],['Meteoblue','meteoblue.com'],['Windfinder','windfinder.com'],['SAT24','sat24.com']]],
+      ['🌤️', [['BBC Weather','bbc.co.uk','https://www.bbc.co.uk/weather'],['Yr','yr.no'],['AccuWeather','accuweather.com'],
+        ['Weather.com','weather.com'],['Weather Underground','wunderground.com'],['IMGW Poland','meteo.imgw.pl'],
+        ['DWD Germany','dwd.de'],['NOAA','weather.gov'],['Kachelmann','kachelmannwetter.com']]]
+    ], 'weather'],
+    ['📣 SOCIAL MEDIA', [
+      ['💬', [['WhatsApp','whatsapp.com'],['Messenger','messenger.com'],['Telegram','telegram.org'],['Signal','signal.org'],
+        ['Discord','discord.com'],['Snapchat','snapchat.com']]],
+      ['📸', [['Facebook','facebook.com'],['Instagram','instagram.com'],['X','x.com'],['TikTok','tiktok.com'],['YouTube','youtube.com'],
+        ['LinkedIn','linkedin.com'],['Reddit','reddit.com'],['Pinterest','pinterest.com'],['Threads','threads.net'],['Bluesky','bsky.app'],
+        ['Mastodon','joinmastodon.org'],['Twitch','twitch.tv'],['Tumblr','tumblr.com']]]
+    ], 'social'],
+    ['🚲 BIKES', [
+      ['🗺️', ['bikemap','artbike','bikeshops','bikebuilder']],
+      ['🏬', [['Compton Cycles','comptoncycles.co.uk'],['Evans Cycles','evanscycles.com'],['Halfords','halfords.com'],['Tredz','tredz.co.uk'],
+        ['Leisure Lakes Bikes','leisurelakesbikes.com'],['Sigma Sports','sigmasports.com'],['Rutland Cycling','rutlandcycling.com'],['Rose Bikes','rosebikes.com']]],
+      ['🔧', [['Park Tool','parktool.com','https://www.parktool.com/en-us/blog/repair-help'],['Sheldon Brown','sheldonbrown.com'],['Shimano','shimano.com','https://si.shimano.com/']]]
+    ], 'bikes'],
+    ['🧩 WEBSITES', [
+      ['🌍', ['alphabets','unitcmp','unitarch','rrdict','universe']],
+      ['🛠️', ['wifi','camerabg','golden']],
+      ['💰', ['owe1','owe2']],
+      ['🎬', ['player']]
+    ], 'websites']
   ];
 
   var CSS = [
@@ -146,6 +205,8 @@
     'color:#cfe;font:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.rvd-task.front{background:#063;border-color:var(--rvd-neon);color:#fff}',
     '.rvd-task.min{opacity:.55}',
+    '#rvd-shot{flex:none;height:32px;min-width:36px;border:1px solid #2a4;border-radius:6px;background:#031;color:#cfe;font-size:16px;cursor:pointer;padding:0 6px}',
+    '#rvd-shot:hover{background:#063}',
     '#rvd-clock{flex:none;color:var(--rvd-neon);min-width:44px;text-align:right}',
     /* windows */
     '.rvd-win{position:fixed;z-index:1100;display:flex;flex-direction:column;min-width:260px;min-height:160px;background:#000;',
@@ -169,7 +230,25 @@
     '@media (max-height:520px){.rvd-bar{height:28px}.rvd-bar button{height:22px;font-size:13px}}',
     '.rvd-win:fullscreen{border:0;border-radius:0}',
     '@media (max-width:640px){#rvd-notch{font-size:11px;padding:6px 10px}.rvd-cbtn{width:42px;height:42px;font-size:19px}',
-    '#rvd-start{padding:0 8px}}'
+    '#rvd-start{padding:0 8px}}',
+    /* icon grids inside the notch menu */
+    '.rvd-iconbox .rvd-sec,#rvd-menu .rvd-sec{padding:4px 6px 0;color:#4a6;font-size:15px;line-height:1}',
+    '.rvd-iconbox .rvd-grid,#rvd-menu .rvd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;padding:6px 4px 8px}',
+    '.rvd-iconbox .rvd-ib,#rvd-menu .rvd-ib{display:flex;align-items:center;justify-content:center;aspect-ratio:1;min-height:46px;padding:0;',
+    'background:#101417;border:1px solid #1f3a26;border-radius:10px;cursor:pointer;color:#cfe;font:900 18px ui-monospace,monospace}',
+    '.rvd-iconbox .rvd-ib:hover,.rvd-iconbox .rvd-ib:focus-visible,#rvd-menu .rvd-ib:hover,#rvd-menu .rvd-ib:focus-visible{background:#052;border-color:var(--rvd-neon);outline:none;transform:scale(1.06)}',
+    '.rvd-iconbox .rvd-ib img,#rvd-menu .rvd-ib img{width:30px;height:30px;border-radius:6px;object-fit:contain;pointer-events:none}',
+    /* fingers: bigger, further apart tap targets on touch screens (taskbar stays 46px tall) */
+    '@media (pointer:coarse){',
+    '#rvd-notch{min-height:44px;display:flex;align-items:center;padding:0 16px}',
+    '#rvd-menu{top:58px}#rvd-menu .rvd-mi{min-height:46px}',
+    '#rvd-menu .rvd-grid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}#rvd-menu .rvd-ib{min-height:54px}',
+    '.rvd-corner{gap:14px}.rvd-cbtn{width:54px;height:54px;font-size:24px}.rvd-cbtn.rvd-pb1{width:60px;height:60px;font-size:27px}',
+    '.rvd-bar{height:44px}.rvd-bar button{width:44px;height:38px;font-size:17px}',
+    '.rvd-grip{width:34px;height:34px}',
+    '#rvd-start{height:38px;padding:0 14px}.rvd-task{height:38px}#rvd-shot{height:38px;min-width:44px}',
+    '}',
+    '@media (pointer:coarse) and (max-height:520px){.rvd-bar{height:36px}.rvd-bar button{width:40px;height:32px}.rvd-cbtn{width:46px;height:46px}.rvd-cbtn.rvd-pb1{width:50px;height:50px}}'
   ].join('');
 
   var PHONE = function () { return window.innerWidth < 700; };
@@ -417,6 +496,43 @@
     }, 0);
   });
 
+
+  // one icon button: an APPS id (opens that app) or [name, domain, optionalUrl] (real tab, the site's favicon)
+  function iconBtn(item, done) {
+    var b = el('button', 'rvd-ib'); b.type = 'button';
+    if (typeof item === 'string') {
+      var a = APPS[item]; if (!a) return null;
+      b.textContent = a.icon; b.title = a.title; b.setAttribute('aria-label', a.title);
+      b.addEventListener('click', function () { if (done) done(); open(item); });
+      return b;
+    }
+    var name = item[0], dom = item[1], href = item[2] || ('https://' + dom + '/');
+    b.title = name; b.setAttribute('aria-label', name + ' (opens in a new tab)');
+    var img = document.createElement('img');
+    img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+    img.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(dom);
+    img.addEventListener('error', function () { img.remove(); b.textContent = name.charAt(0); });
+    b.appendChild(img);
+    b.addEventListener('click', function () { if (done) done(); realTab(href); });
+    return b;
+  }
+  function fillIcons(into, sections, done) {
+    sections.forEach(function (sec) {
+      into.appendChild(el('div', 'rvd-sec', sec[0]));
+      var grid = el('div', 'rvd-grid');
+      sec[1].forEach(function (it) { var b = iconBtn(it, done); if (b) grid.appendChild(b); });
+      into.appendChild(grid);
+    });
+  }
+  // put one icon set ('banks' | 'weather' | 'social' | 'bikes' | 'websites') into any element on any page
+  function mountIcons(container, key) {
+    ensureStyle();
+    for (var i = 0; i < ICONSETS.length; i++) {
+      if (ICONSETS[i][2] === key) { container.classList.add('rvd-iconbox'); fillIcons(container, ICONSETS[i][1]); return true; }
+    }
+    return false;
+  }
+
   /* ── notch menu (top-left) ── */
   function buildNotch() {
     var notch = el('div', '', 'RUDVENTUR');
@@ -450,6 +566,20 @@
         sub.appendChild(b);
       });
       menu.appendChild(g); menu.appendChild(sub);
+    });
+    // 📲 install the app — sits between the site groups and the service icon menus (hides once installed)
+    var inst = labelled('rvd-mi rvd-gold', '📲', 'INSTALL THE APP');
+    inst.setAttribute('data-rv-install', '');
+    ex(inst, 'Installs RUDVENTUR on your home screen as an app, or shows how to do it on your phone.');
+    inst.addEventListener('click', function () { closeNotch(); if (window.rvView && rvView.install) rvView.install(); });
+    if (window.rvView && rvView.installed && rvView.installed()) inst.style.display = 'none';
+    menu.appendChild(inst);
+    // icon-only service menus (same builder the home page tiles use: rvDesk.mountIcons)
+    ICONSETS.forEach(function (set) {
+      var parts = set[0].split(' ');
+      var gs = group(parts[0], parts.slice(1).join(' '));
+      fillIcons(gs[1], set[1], closeNotch);
+      menu.appendChild(gs[0]); menu.appendChild(gs[1]);
     });
     menu.appendChild(el('div', 'rvd-sep'));
     // view modes, same as the logo menu
@@ -534,10 +664,37 @@
     parent.appendChild(b);
   }
 
-  function init() {
+
+  // 📸 screenshot (everything on the page, iframes included, because the browser captures the screen itself).
+  // Needs the browser's screen-capture feature: computers and Android. iPhones don't have it.
+  function screenshot() {
+    var md = navigator.mediaDevices;
+    if (!md || !md.getDisplayMedia) { alert('This browser cannot take screenshots of a web page. On iPhone use the side button + volume up; on Android the power + volume down buttons.'); return; }
+    md.getDisplayMedia({ video: { displaySurface: 'browser' }, preferCurrentTab: true, audio: false }).then(function (stream) {
+      var vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.srcObject = stream;
+      return vid.play().then(function () { return new Promise(function (r) { setTimeout(r, 350); }); }).then(function () {
+        var c = document.createElement('canvas'); c.width = vid.videoWidth; c.height = vid.videoHeight;
+        c.getContext('2d').drawImage(vid, 0, 0);
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        c.toBlob(function (b) {
+          var a = document.createElement('a'), d = new Date(), p = function (n) { return ('0' + n).slice(-2); };
+          a.href = URL.createObjectURL(b);
+          a.download = 'rudventur-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '.png';
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }, 'image/png');
+      });
+    }).catch(function () { /* the person closed the picker: nothing to do */ });
+  }
+
+  var styled = false;
+  function ensureStyle() {
+    if (styled) return; styled = true;
     var st = document.createElement('style');
     st.textContent = CSS;
     document.head.appendChild(st);
+  }
+  function init() {
+    ensureStyle();
 
     var toggleNotch = buildNotch();
 
@@ -557,7 +714,11 @@
       clock.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
     }
     tick(); setInterval(tick, 10000);
-    bar.appendChild(start); bar.appendChild(tasksEl); bar.appendChild(clock);
+    var shot = el('button', '', '📸'); shot.id = 'rvd-shot'; shot.type = 'button';
+    shot.title = 'Screenshot: save a picture of this page'; shot.setAttribute('aria-label', 'Take a screenshot');
+    ex(shot, 'Takes a screenshot. Your browser asks which screen or tab to share; the picture is saved to your downloads. Not available on iPhone: use the phone\'s own screenshot buttons there.');
+    shot.addEventListener('click', screenshot);
+    bar.appendChild(start); bar.appendChild(tasksEl); bar.appendChild(shot); bar.appendChild(clock);
 
     document.body.appendChild(bl); document.body.appendChild(br); document.body.appendChild(bar);
   }
@@ -573,5 +734,5 @@
     });
   }
 
-  window.rvDesk = { open: open, apps: APPS, popcorn: popcornView };
+  window.rvDesk = { open: open, apps: APPS, popcorn: popcornView, mountIcons: mountIcons };
 })();
