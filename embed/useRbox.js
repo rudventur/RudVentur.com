@@ -1433,7 +1433,8 @@
     }
     viewBtn.onclick = function () { setView(VIEWS[(VIEWS.indexOf(useRbox.getAttribute('data-view')) + 1) % VIEWS.length]); };
     setTab(rbLsGet('rvUseRboxTab') || 'mid');
-    setView(rbLsGet(VIEW_KEY) || 'three');
+    // first visit (no saved choice): half screen on phones and tablets (one section at a time, easy to read), 3 sections on wide screens
+    setView(rbLsGet(VIEW_KEY) || ((window.matchMedia && matchMedia('(max-width: 900px), (pointer: coarse)').matches) ? 'half' : 'three'));
 
     /* ===== profile builder (Editing column): tiles with quick-pick chips + your own entry, Skip / Back / Next,
        a review tile at the end. Everything is a DRAFT (rvProfileDraft) until "Approve and create profile".
