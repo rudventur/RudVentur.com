@@ -88,10 +88,9 @@ body::before{
      panel (z-index:1000, but trapped inside this stacking context) renders behind
      the header/nav strip instead of covering it */
   position:relative;z-index:3;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  grid-template-rows:none;
-  grid-auto-rows:auto;
+  /* flex (not grid) so the icon-only tiles can pack side by side, several per row */
+  display:flex;
+  flex-wrap:wrap;
   gap:6px;
   max-width:1400px;
   margin:0 auto;
@@ -672,15 +671,49 @@ button.tool-link{
 /* the full-screen mark sits after the toggle */
 .panel__head::after{margin-left:.2rem}
 .panel > .sf-pbody{flex:1;display:flex;flex-direction:column;min-height:0}
-/* a folded tile shrinks to its header inside its grid cell */
-.panel.sf-panel-collapsed{align-self:start}
-/* a hidden tile is one slim header bar (about 36 pixels): full width and moved to the top of
-   the grid, so several hidden tiles stack tightly with no empty space around them */
-.panel.sf-panel-collapsed:not(.fullscreen){padding:.3rem .9rem;grid-column:1/-1;order:-1}
-.panel.sf-panel-collapsed:not(.fullscreen) .panel__head{padding-bottom:0}
-.panel.sf-panel-collapsed:not(.fullscreen) .panel__icon{font-size:.95rem}
-.panel.sf-panel-collapsed:not(.fullscreen) .panel__title{font-size:.8rem}
-.panel.sf-panel-collapsed .panel__head{margin-bottom:0;border-bottom-color:transparent}
+/* ─── TILE SIZE CYCLE (embed/rvPanels.js) ───
+   Each tile's toggle button cycles it: extended (full, as always) → small (header plus a
+   short list) → icon only (a tiny square with the tile's icon) → extended again.
+   The tile carries data-tile-size="extended|small|icon"; the old folded class
+   .sf-panel-collapsed from embed/panel-toggle.js is no longer put on tiles. */
+.universe-grid > .panel{flex:0 0 calc((100% - 12px) / 3);min-width:0}
+.universe-grid > .panel--advert,
+.universe-grid > .panel--chem,
+.universe-grid > .panel--repos{flex-basis:100%}
+/* small tile: same width as the extended tile, but only its first few links */
+.panel[data-tile-size="small"]:not(.fullscreen) .tool-list > li:nth-child(n+3),
+.panel[data-tile-size="small"]:not(.fullscreen) .chem-grid > :nth-child(n+4),
+.panel[data-tile-size="small"]:not(.fullscreen) .repos-grid > :nth-child(n+4),
+.panel[data-tile-size="small"]:not(.fullscreen) .repos-inside,
+.panel[data-tile-size="small"]:not(.fullscreen) .user-btns,
+.panel[data-tile-size="small"]:not(.fullscreen) .bank-tagline,
+.panel[data-tile-size="small"]:not(.fullscreen) .tool-desc{display:none}
+.panel[data-tile-size="small"]:not(.fullscreen) .advert-strip{min-height:2.2rem}
+/* the icon-only tiles sit together in their own row at the top of the grid: an invisible
+   full-width line break (.tile-icon-break, added by embed/rvPanels.js) comes right after them */
+.universe-grid > .tile-icon-break{display:none;order:-1;flex:0 0 100%;height:0;margin-top:-6px}
+.universe-grid.tiles-have-icons > .tile-icon-break{display:block}
+.universe-grid > .panel[data-tile-size="icon"]:not(.fullscreen){
+  order:-2;flex:0 0 64px;width:64px;height:64px;padding:0;
+  align-items:center;justify-content:center;cursor:pointer;
+}
+.panel[data-tile-size="icon"]:not(.fullscreen) > .sf-pbody,
+.panel[data-tile-size="icon"]:not(.fullscreen) .panel__title,
+.panel[data-tile-size="icon"]:not(.fullscreen) .panel__head .sf-ptoggle,
+.panel[data-tile-size="icon"]:not(.fullscreen) .panel__head::after{display:none}
+.panel[data-tile-size="icon"]:not(.fullscreen) .panel__head{
+  margin:0;padding:0;border-bottom:0;width:100%;height:100%;justify-content:center;
+}
+.panel[data-tile-size="icon"]:not(.fullscreen) .panel__icon{font-size:1.9rem}
+.panel[data-tile-size="icon"]:not(.fullscreen):hover{transform:none}
+.panel[data-tile-size="icon"]:not(.fullscreen):focus-visible{outline:2px solid var(--sf-panel-accent,#888);outline-offset:2px}
+@media(max-width:900px){
+  .universe-grid > .panel{flex-basis:100%}
+  .universe-grid > .panel[data-tile-size="icon"]:not(.fullscreen){flex-basis:64px}
+}
+@media(max-width:480px){
+  .universe-grid > .panel[data-tile-size="icon"]:not(.fullscreen){flex:0 0 58px;width:58px;height:58px}
+}
 /* top panels: the header and the jump strip hide; tabs bring them back */
 .site-header > .sf-ptoggle{position:absolute;right:1rem;bottom:.8rem;--sf-panel-accent:#444;--sf-panel-text:#777}
 body.sf-hidden-header .site-header{display:none}
@@ -746,8 +779,6 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
 /* ─── MOBILE ─── */
 @media(max-width:900px){
   .universe-grid{
-    grid-template-columns:1fr;
-    grid-template-rows:auto;
     min-height:auto;
     padding:0 .5rem .5rem;
   }
