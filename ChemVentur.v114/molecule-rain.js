@@ -3,7 +3,7 @@
    ============================================
    
    Add this file AFTER main.js:
-   <script src="js/molecule-rain.js"></script>
+   <script src="molecule-rain.js"></script>
    
    This patch adds EPIC rain categories:
    💊 Medicine & Psychedelics
