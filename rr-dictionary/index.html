@@ -43,7 +43,7 @@ button:active,.tab:active{transform:scale(.98)}
 <h1>🔤 <b>RR</b> Dictionary</h1>
 <p class="sub">Every word we could find with a double r inside, from many languages. Pure open data, nothing invented. 🐭</p>
 <div class="tabs">
-<button class="tab on" id="tab-rr" type="button">Double R<small>words with “rr”</small></button>
+<button class="tab on" id="tab-rr" type="button">Double R<small>words with “rr”, “ρρ” or “рр”</small></button>
 <button class="tab" id="tab-rv" type="button">⚔️ Side quest<small>words with “rv”</small></button>
 </div>
 <div class="row">
@@ -71,24 +71,34 @@ button:active,.tab:active{transform:scale(.98)}
 var $=function(id){return document.getElementById(id)};
 var EMB=null;try{var t=document.getElementById('data').textContent.trim();if(t&&t!=='null')EMB=JSON.parse(t)}catch(e){}
 var DATA_DIR='rr-dictionary-data/';
+var DATA_V='?v=20261211-1'; /* new version whenever the word files change, so browsers fetch fresh data */
 var PAGE=300;
 var state={key:'rr',shown:PAGE,lang:'English'};
 var INDEX=null;            /* {rr:[{n:name,c:count,f:file}], rv:[...]} */
 var LOADED={};             /* key+'|'+name -> array of words */
 var results=[],resLang=[],timer=0,seq=0;
+/* the double r in Latin (rr), Greek (ρρ) and Cyrillic (рр) letters */
+function pairs(key){return key==='rr'?['rr','ρρ','рр']:[key]}
+function pairLabel(key){return key==='rr'?'rr / ρρ / рр':key}
+function hits(w,ps){
+  var h=[];
+  for(var a=0;a<ps.length;a++){var p=ps[a],i=w.indexOf(p);while(i!==-1){h.push([i,p.length]);i=w.indexOf(p,i+1)}}
+  h.sort(function(x,y){return x[0]-y[0]});
+  return h;
+}
 function fmt(n){return n.toLocaleString('en-GB')}
 function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function status(t){$('status').textContent=t||''}
 function getIndex(){
   if(INDEX)return Promise.resolve(INDEX);
   if(EMB){INDEX={};['rr','rv'].forEach(function(k){INDEX[k]=Object.keys(EMB[k]).map(function(n){return {n:n,c:EMB[k][n].n}}).sort(function(a,b){return b.c-a.c||(a.n<b.n?-1:1)})});return Promise.resolve(INDEX)}
-  return fetch(DATA_DIR+'index.json').then(function(r){if(!r.ok)throw new Error('index '+r.status);return r.json()}).then(function(j){INDEX=j;return j});
+  return fetch(DATA_DIR+'index.json'+DATA_V).then(function(r){if(!r.ok)throw new Error('index '+r.status);return r.json()}).then(function(j){INDEX=j;return j});
 }
 function getLang(key,e){
   var id=key+'|'+e.n;
   if(LOADED[id])return Promise.resolve(LOADED[id]);
   if(EMB){LOADED[id]=EMB[key][e.n].w.split(' ');return Promise.resolve(LOADED[id])}
-  return fetch(DATA_DIR+key+'/'+e.f).then(function(r){if(!r.ok)throw new Error(e.n+' '+r.status);return r.json()}).then(function(j){LOADED[id]=j.w.split(' ');return LOADED[id]});
+  return fetch(DATA_DIR+key+'/'+e.f+DATA_V).then(function(r){if(!r.ok)throw new Error(e.n+' '+r.status);return r.json()}).then(function(j){LOADED[id]=j.w.split(' ');return LOADED[id]});
 }
 function total(key){return INDEX[key].reduce(function(a,e){return a+e.c},0)}
 function fillSelects(){
@@ -99,20 +109,23 @@ function fillSelects(){
   var ok=sel==='*'||L.some(function(e){return e.n===sel});
   state.lang=ok?sel:'*';$('lang').value=state.lang;
   var w=$('where').value||'any';
-  $('where').innerHTML='<option value="any">“'+p+'” anywhere</option><option value="start">“'+p+'” at the start</option><option value="end">“'+p+'” at the end</option><option value="middle">“'+p+'” in the middle</option>';
+  var pl=pairLabel(p);
+  $('where').innerHTML='<option value="any">“'+pl+'” anywhere</option><option value="start">“'+pl+'” at the start</option><option value="end">“'+pl+'” at the end</option><option value="middle">“'+pl+'” in the middle</option>';
   $('where').value=w;
 }
-function matchWhere(w,p,mode){
+function matchWhere(w,ps,mode){
   if(mode==='any')return true;
-  var n=p.length;
-  if(mode==='start')return w.lastIndexOf(p,0)===0;
-  if(mode==='end')return w.length>=n&&w.indexOf(p,w.length-n)===w.length-n;
-  var i=w.indexOf(p,1);
-  while(i!==-1){if(i+n<w.length)return true;i=w.indexOf(p,i+1)}
+  var h=hits(w,ps);
+  for(var a=0;a<h.length;a++){
+    var i=h[a][0],n=h[a][1];
+    if(mode==='start'){if(i===0)return true}
+    else if(mode==='end'){if(i+n===w.length)return true}
+    else if(i>0&&i+n<w.length)return true;
+  }
   return false;
 }
 function run(){
-  var my=++seq,key=state.key,p=key;
+  var my=++seq,key=state.key,p=pairs(key);
   var q=$('q').value.trim().toLowerCase(),tm=$('textmode').value,wh=$('where').value;
   var L=INDEX[key],pick=state.lang==='*'?L:L.filter(function(e){return e.n===state.lang});
   var need=pick.filter(function(e){return !LOADED[key+'|'+e.n]});
@@ -143,10 +156,12 @@ function render(){
   var n=Math.min(state.shown,results.length),frag=document.createDocumentFragment();
   for(var k=0;k<n;k++){
     var w=results[k],el=document.createElement('span');el.className='w';
-    var pos=0,at;
-    while((at=w.indexOf(p,pos))!==-1){
+    var pos=0,h=hits(w,pairs(p));
+    for(var a=0;a<h.length;a++){
+      var at=h[a][0];
+      if(at<pos)continue;
       if(at>pos)el.appendChild(document.createTextNode(w.slice(pos,at)));
-      var m=document.createElement('mark');m.textContent=p;el.appendChild(m);pos=at+p.length;
+      var m=document.createElement('mark');m.textContent=w.substr(at,h[a][1]);el.appendChild(m);pos=at+h[a][1];
     }
     if(pos<w.length)el.appendChild(document.createTextNode(w.slice(pos)));
     if(all){var s=document.createElement('i');s.textContent=resLang[k];el.appendChild(s)}
@@ -176,7 +191,7 @@ $('rand').onclick=function(){
   var i=Math.floor(Math.random()*results.length);
   results=[results[i]];resLang=[resLang[i]];state.shown=1;render();
 };
-$('note').textContent='Words come from open Wiktionary extracts, spell-checker dictionaries and subtitle frequency lists, so a few odd names or typos can sneak in. Spanish, Catalan, Basque and Albanian treat “rr” as one sound or letter. Word files load on demand, one language at a time.';
+$('note').textContent='Words come from open Wiktionary extracts, spell-checker dictionaries and subtitle frequency lists, so a few odd names or typos can sneak in. Spanish, Catalan, Basque and Albanian treat “rr” as one sound or letter. Greek words with “ρρ” and Cyrillic words (Russian, Ukrainian, Bulgarian, Serbian and others) with “рр” are included too. Word files load on demand, one language at a time.';
 var tab0='rr';try{tab0=localStorage.getItem('rrdict-tab')||'rr'}catch(e){}
 getIndex().then(function(){setKey(tab0==='rv'?'rv':'rr')}).catch(function(err){status('Could not load the language list: '+err.message)});
 })();
