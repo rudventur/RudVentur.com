@@ -1133,12 +1133,15 @@
   }
 
   // ---------------------------------------------------------------- open / close
+  var backId = 0;
   function open() {
     build();
     isOpen = true;
     root.classList.add('open');
     document.documentElement.classList.add('rvp-open');
     document.documentElement.style.overflow = 'hidden';
+    // Back button closes the window (rvView.backPush, 2026-12-12); after sealing, Back does nothing here
+    if (!backId && window.rvView && rvView.backPush) backId = rvView.backPush(function () { backId = 0; if (!sealed) hideWindow(); else open(); });
     sizeDraw();
     if (!sealed) openPanel(ui.door);
     refresh();
@@ -1148,6 +1151,7 @@
   function hideWindow() {
     if (!built) return;
     isOpen = false;
+    if (backId) { var bid = backId; backId = 0; if (window.rvView && rvView.backDrop) rvView.backDrop(bid); }
     closeViewer(); closeType(); closePanels();
     root.classList.remove('open');
     document.documentElement.classList.remove('rvp-open');

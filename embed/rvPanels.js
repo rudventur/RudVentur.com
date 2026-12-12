@@ -2,15 +2,16 @@
    embed/panel-toggle.js, so they all hide and show the same way and remember
    it on this device (localStorage 'rv_panels').
 
-     header    the RUDVENTUR title            hidden → tab under the top edge
-     zones     the "→ The Map …" jump strip   hidden → tab under the top edge
+   EVERY panel has the same three sizes, cycled by its toggle button:
+        icon + title + full extension  →  icon + title  →  icon only  →  full again
+     (2026-12-12; the order is the CYCLE list below, flip it there if you prefer the other way round)
+
+     header    the RUDVENTUR title            full | title only | icon tab under the top edge
+     zones     the "→ The Map …" jump strip   full | icon + name | icons only
      map, bank, user, social, os, tools, chem, repos, advert
-               the tiles                       the tile's toggle button cycles
-                                               its size: extended → small →
-                                               icon only → extended (an
-                                               icon-only tile cycles when the
-                                               icon itself is clicked)
-     taskbar   rvDesk's bottom taskbar         hidden → 🎃 tab at the bottom
+               the tiles                       full | header (icon + title) | icon square
+                                               (an icon-only tile cycles when the icon itself is clicked)
+     taskbar   rvDesk's bottom taskbar         full (clock, camera) | windows icon + title | icons only
 
    Load after panel-toggle.js (no defer needed: it waits for the page and for
    rvDesk to build the taskbar). Nothing in rvDesk.js itself changes.
@@ -20,27 +21,17 @@
   var P = window.sfPanels;
   if (!P) return;
 
-  // a panel that is hidden by a body class (sf-hidden-<id>) rather than folded
-  function bodyPanel(id, el, label, side) {
-    P.register({
-      id: id, el: el, label: label, side: side,
-      read: function () { return !document.body.classList.contains('sf-hidden-' + id); },
-      apply: function (open) { document.body.classList.toggle('sf-hidden-' + id, !open); }
-    });
-    P.set(id, P.saved(id, true), { noSave: true });
-  }
-
-  // ── tiles: three sizes cycled by the tile's own toggle button ──
-  // Saved in the same localStorage entry ('rv_panels'): true = extended,
-  // 'small' = small tile, 'icon' = icon only. An old saved false (hidden,
-  // folded to the header) becomes 'icon'.
-  var SIZES = ['extended', 'small', 'icon'];
+  // ── one size system for everything: 'extended' (full) | 'title' (icon + title) | 'icon' ──
+  // Saved in localStorage 'rv_panels': true = full, 'title', 'icon'. Older saves:
+  // false (hidden) becomes 'icon', 'small' becomes 'title'.
+  var CYCLE = { extended: 'title', title: 'icon', icon: 'extended' };   // flip here to change the click order
   var SIZE_INFO = {
-    extended: { icon: '▣', label: 'big',   next: 'small',     words: 'Big tile',        nextWords: 'a small tile' },
-    small:    { icon: '▭', label: 'small', next: 'icon',      words: 'Small tile',      nextWords: 'the icon only' },
-    icon:     { icon: '◻', label: 'icon',  next: 'extended',  words: 'Icon only',       nextWords: 'the big tile' }
+    extended: { icon: '▣', label: 'full',  words: 'Full size',      next: CYCLE.extended, nextWords: 'icon and title' },
+    title:    { icon: '▭', label: 'title', words: 'Icon and title', next: CYCLE.title,    nextWords: 'the icon only' },
+    icon:     { icon: '◻', label: 'icon',  words: 'Icon only',      next: CYCLE.icon,     nextWords: 'full size' }
   };
-  var tileSize = {};   // id → current size
+  var SIZES = ['extended', 'title', 'icon'];
+  var tileSize = {};   // id → current size (tiles and body panels alike)
 
   function loadAll() {
     try { var v = JSON.parse(localStorage.getItem(P.STORE_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; }
@@ -49,13 +40,65 @@
   function savedSize(id) {
     var v = loadAll()[id];
     if (v === false || v === 'icon' || v === 'hidden') return 'icon';
-    if (v === 'small') return 'small';
+    if (v === 'title' || v === 'small') return 'title';
     return 'extended';
   }
   function saveSize(id, size) {
     var all = loadAll();
     all[id] = size === 'extended' ? true : size;
     try { localStorage.setItem(P.STORE_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+
+  // ── header, jump strip, taskbar: the same three sizes through body classes ──
+  //   body.sf-size-<id>-title     icon + title
+  //   body.sf-hidden-<id>         icon only (the tab at the edge carries the icon)
+  var BODY = {
+    header:  { label: 'the RUDVENTUR title', tabIcon: '🏠' },
+    zones:   { label: 'the jump strip',      tabIcon: '🧭', stays: true },   // icon size = a row of icons, not hidden
+    taskbar: { label: 'the taskbar',         tabIcon: '🎃' }
+  };
+  function isBody(id) { return Object.prototype.hasOwnProperty.call(BODY, id); }
+  function paintBody(id) {
+    var size = tileSize[id] || 'extended', info = SIZE_INFO[size], name = BODY[id].label;
+    document.body.classList.toggle('sf-size-' + id + '-title', size === 'title');
+    document.body.classList.toggle('sf-hidden-' + id, size === 'icon' && !BODY[id].stays);
+    document.body.classList.toggle('sf-size-' + id + '-icon', size === 'icon' && !!BODY[id].stays);
+    document.querySelectorAll('[data-panel-toggle="' + id + '"]').forEach(function (b) {
+      var icon = b.querySelector('.sf-pt-icon'), label = b.querySelector('.sf-pt-label');
+      if (b.classList.contains('sf-ptab')) {   // the tab is only on screen at icon size: icon, nothing else
+        if (icon) icon.textContent = BODY[id].tabIcon;
+        if (label) label.textContent = '';
+      } else {
+        if (icon) icon.textContent = info.icon;
+        if (label) label.textContent = info.label;
+      }
+      b.title = info.words + ' (' + name + '). Click for ' + info.nextWords + '. Remembered on this device.';
+      b.setAttribute('data-explain', name.charAt(0).toUpperCase() + name.slice(1) + ' is showing as: ' + info.words.toLowerCase() + '. Click to change it to ' + info.nextWords + '. Each click goes full → icon and title → icon only → full. Your choice is remembered on this device.');
+      b.setAttribute('aria-label', name + ': ' + info.words.toLowerCase() + '. Change to ' + info.nextWords + '.');
+      b.removeAttribute('aria-expanded');
+    });
+  }
+  function setBodySize(id, size, noSave) {
+    if (SIZES.indexOf(size) < 0) return;
+    tileSize[id] = size;
+    if (!noSave) saveSize(id, size);
+    paintBody(id);
+  }
+
+  // the jump strip's links get an icon + a name so they can show as icon only / icon and title
+  function dressZones() {
+    document.querySelectorAll('#zoneNav a[data-zone]').forEach(function (a) {
+      if (a.querySelector('.zn-t')) return;
+      var tile = document.querySelector('.panel--' + a.dataset.zone);
+      var ic = tile && tile.querySelector('.panel__icon');
+      var name = a.textContent.replace(/^\s*→\s*/, '').trim();
+      a.textContent = '';
+      var i = document.createElement('span'); i.className = 'zn-i'; i.textContent = ic ? ic.textContent.trim() : '•';
+      var ar = document.createElement('span'); ar.className = 'zn-a'; ar.textContent = ' →';
+      var t = document.createElement('span'); t.className = 'zn-t'; t.textContent = ' ' + name;
+      a.appendChild(i); a.appendChild(ar); a.appendChild(t);
+      a.title = name;
+    });
   }
 
   function tileEl(id) { return document.querySelector('.panel--' + id); }
@@ -68,13 +111,14 @@
     el.classList.remove('sf-panel-collapsed');
     el.dataset.tileSize = size;
     var tip = info.words + '. Click for ' + info.nextWords + '. Remembered on this device.';
+    var ti = el.querySelector('.panel__head .panel__icon'); if (ti && !ti.getAttribute('aria-hidden')) ti.setAttribute('aria-hidden', 'true');
     el.querySelectorAll('.panel__head [data-panel-toggle="' + id + '"]').forEach(function (b) {
       var icon = b.querySelector('.sf-pt-icon');
       var label = b.querySelector('.sf-pt-label');
       if (icon) icon.textContent = info.icon;
       if (label) label.textContent = info.label;
       b.title = tip;
-      b.setAttribute('data-explain', TILES[id] + ' is showing as: ' + info.words.toLowerCase() + '. Click to change it to ' + info.nextWords + '. Each click goes big → small → icon only → big. Your choice is remembered on this device.');
+      b.setAttribute('data-explain', TILES[id] + ' is showing as: ' + info.words.toLowerCase() + '. Click to change it to ' + info.nextWords + '. Each click goes full → icon and title → icon only → full. Your choice is remembered on this device.');
       b.setAttribute('aria-label', TILES[id] + ': ' + info.words.toLowerCase() + '. Change to ' + info.nextWords + '.');
       b.removeAttribute('aria-expanded');
     });
@@ -115,10 +159,10 @@
   }
   function cycleTile(id) {
     var size = tileSize[id] || 'extended';
-    setTileSize(id, SIZE_INFO[size].next);
+    if (isBody(id)) setBodySize(id, SIZE_INFO[size].next); else setTileSize(id, SIZE_INFO[size].next);
   }
 
-  function isTile(id) { return Object.prototype.hasOwnProperty.call(TILES, id) && !!tileEl(id); }
+  function isTile(id) { return (Object.prototype.hasOwnProperty.call(TILES, id) && !!tileEl(id)) || isBody(id); }
 
   // Take the tile toggle buttons over from embed/panel-toggle.js (capture phase,
   // before its own listener), so they cycle instead of hiding.
@@ -167,6 +211,8 @@
     '#rvd-taskbar .sf-ptoggle{margin-left:4px;height:28px;--sf-panel-accent:var(--rvd-neon,#00ff41);',
     '--sf-panel-text:var(--rvd-neon,#00ff41);--sf-panel-ink:#000;text-transform:uppercase;letter-spacing:1px}',
     'body.sf-hidden-taskbar #rvd-taskbar{display:none}',
+    /* icon + title size: window buttons only; the clock and camera go */
+    'body.sf-size-taskbar-title #rvd-clock,body.sf-size-taskbar-title #rvd-shot{display:none}',
     'body.sf-hidden-taskbar{padding-bottom:0}',
     'body.sf-hidden-taskbar .rvd-corner{bottom:16px}',
     '#rvd-taskbar-tab{display:none;position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:2000001;',
@@ -203,12 +249,12 @@
     tab.innerHTML = '<span class="sf-pt-icon"></span><span class="sf-pt-label" data-closed="🎃 taskbar"></span>';
     document.body.appendChild(tab);
 
-    bodyPanel('taskbar', bar, 'the taskbar', 'bottom');
+    setBodySize('taskbar', savedSize('taskbar'), true);
   }
 
   function start() {
-    if (document.getElementById('siteHeader')) bodyPanel('header', '#siteHeader', 'the RUDVENTUR title', 'top');
-    if (document.getElementById('zoneNav')) bodyPanel('zones', '#zoneNav', 'the jump strip', 'top');
+    if (document.getElementById('siteHeader')) setBodySize('header', savedSize('header'), true);
+    if (document.getElementById('zoneNav')) { dressZones(); setBodySize('zones', savedSize('zones'), true); }
     Object.keys(TILES).forEach(function (id) {
       var el = document.querySelector('.panel--' + id);
       if (!el) return;

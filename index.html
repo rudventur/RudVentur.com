@@ -671,24 +671,31 @@ button.tool-link{
 /* the full-screen mark sits after the toggle */
 .panel__head::after{margin-left:.2rem}
 .panel > .sf-pbody{flex:1;display:flex;flex-direction:column;min-height:0}
-/* ─── TILE SIZE CYCLE (embed/rvPanels.js) ───
-   Each tile's toggle button cycles it: extended (full, as always) → small (header plus a
-   short list) → icon only (a tiny square with the tile's icon) → extended again.
-   The tile carries data-tile-size="extended|small|icon"; the old folded class
-   .sf-panel-collapsed from embed/panel-toggle.js is no longer put on tiles. */
+/* ─── PANEL SIZE CYCLE (embed/rvPanels.js) ───
+   Every panel's toggle button cycles three sizes: full (icon + title + the whole panel) →
+   icon + title (header only) → icon only (a tiny square, or the tab at the edge) → full.
+   Tiles carry data-tile-size="extended|title|icon"; the header, jump strip and taskbar put
+   body classes (sf-size-<id>-title, sf-size-zones-icon, sf-hidden-<id>) on the page.
+   The old folded class .sf-panel-collapsed from embed/panel-toggle.js is not put on tiles. */
 .universe-grid > .panel{flex:0 0 calc((100% - 12px) / 3);min-width:0}
 .universe-grid > .panel--advert,
 .universe-grid > .panel--chem,
 .universe-grid > .panel--repos{flex-basis:100%}
-/* small tile: same width as the extended tile, but only its first few links */
-.panel[data-tile-size="small"]:not(.fullscreen) .tool-list > li:nth-child(n+3),
-.panel[data-tile-size="small"]:not(.fullscreen) .chem-grid > :nth-child(n+4),
-.panel[data-tile-size="small"]:not(.fullscreen) .repos-grid > :nth-child(n+4),
-.panel[data-tile-size="small"]:not(.fullscreen) .repos-inside,
-.panel[data-tile-size="small"]:not(.fullscreen) .user-btns,
-.panel[data-tile-size="small"]:not(.fullscreen) .bank-tagline,
-.panel[data-tile-size="small"]:not(.fullscreen) .tool-desc{display:none}
-.panel[data-tile-size="small"]:not(.fullscreen) .advert-strip{min-height:2.2rem}
+/* icon + title tile: the header with its icon and name, nothing underneath */
+.universe-grid > .panel[data-tile-size="title"]:not(.fullscreen){align-self:flex-start}
+.panel[data-tile-size="title"]:not(.fullscreen) > .sf-pbody{display:none}
+.panel[data-tile-size="title"]:not(.fullscreen) .panel__head{margin-bottom:0;border-bottom:0;padding-bottom:0}
+/* header (the RUDVENTUR title): title size keeps just the name */
+body.sf-size-header-title .site-header .tagline,
+body.sf-size-header-title .site-header .version{display:none}
+body.sf-size-header-title .site-header{padding-top:.6rem;padding-bottom:.6rem}
+/* jump strip: icon + name (title size) or the icons alone (icon size) */
+.zone-nav .zn-i{font-size:1rem;vertical-align:middle}
+body.sf-size-zones-title .zone-nav .zn-a,
+body.sf-size-zones-icon .zone-nav .zn-a,
+body.sf-size-zones-icon .zone-nav .zn-t{display:none}
+body.sf-size-zones-title .zone-nav,body.sf-size-zones-icon .zone-nav{gap:.8rem}
+body.sf-size-zones-icon .zone-nav a{font-size:1.2rem;padding:.2rem .35rem}
 /* the icon-only tiles sit together in their own row at the top of the grid: an invisible
    full-width line break (.tile-icon-break, added by embed/rvPanels.js) comes right after them */
 .universe-grid > .tile-icon-break{display:none;order:-1;flex:0 0 100%;height:0;margin-top:-6px}
@@ -841,22 +848,16 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
 <!-- LOGO VIEW MENU — placed as a direct child of <body>, not inside <header>, so it can't
      get trapped behind .universe-grid's stacking context (see .logo-menu CSS comment) -->
 <div id="logo-menu" class="logo-menu" role="menu">
-  <button role="menuitem" data-explain="Fills the whole screen in landscape (wide) orientation. Press Escape or pick Normal to go back." onclick="setView('horizontal')">Full Screen Horizontal</button>
-  <button role="menuitem" data-explain="Fills the screen in a wide panoramic layout, good for maps and the desktop." onclick="setView('panoramic')">Full Screen Panoramic</button>
-  <button role="menuitem" data-explain="Back to the normal browser view, not full screen." onclick="setView('normal')">Normal / Default Browser</button>
+  <button role="menuitem" data-rv-mode="horizontal" data-explain="Full screen, and the screen stays wide (landscape) even if you turn the phone. Press Escape or pick Normal to go back." onclick="setView('horizontal')">⛶ Full screen — Landscape (locked wide)</button>
+  <button role="menuitem" data-rv-mode="vertical" data-explain="Full screen, and the screen stays tall (portrait) even if you turn the phone." onclick="setView('vertical')">⛶ Full screen — Portrait (locked tall)</button>
+  <button role="menuitem" data-rv-mode="panoramic" data-explain="Full screen that follows the phone: tall when held tall, wide when turned on its side." onclick="setView('panoramic')">⛶ Full screen — Auto-rotate (follows phone)</button>
+  <button role="menuitem" data-rv-mode="normal" data-explain="Back to the normal browser view, not full screen." onclick="setView('normal')">Normal browser view</button>
   <!-- the popcorn window's full screen choices (embed/rvDesk.js) -->
   <div class="menu-sep"></div>
   <button role="menuitem" data-explain="Opens the Popcorn Hub window filling the page (the browser bars stay)." onclick="closeLogoMenu();window.rvDesk&&rvDesk.popcorn&&rvDesk.popcorn('max')">🍿 Popcorn — Fill the Screen</button>
   <button role="menuitem" data-explain="Opens the Popcorn Hub in true full screen, hiding the browser bars." onclick="closeLogoMenu();window.rvDesk&&rvDesk.popcorn&&rvDesk.popcorn('fullscreen')">🍿 Popcorn — True Full Screen</button>
   <button role="menuitem" data-explain="Opens the Popcorn Hub straight into the full screen camera for the PIX challenges." onclick="closeLogoMenu();window.rvDesk&&rvDesk.popcorn&&rvDesk.popcorn('camera')">📷 Popcorn — Full Screen Camera</button>
   <button role="menuitem" data-explain="Puts the Popcorn Hub window back to its normal size." onclick="closeLogoMenu();window.rvDesk&&rvDesk.popcorn&&rvDesk.popcorn('normal')">🍿 Popcorn — Normal Size</button>
-  <div class="menu-sep"></div>
-  <button class="settings-toggle" role="menuitem" data-explain="Shows more view choices: locked or rotating panoramic, and full screen vertical." onclick="toggleSettingsSubmenu(event)">Settings One</button>
-  <div id="logo-submenu" class="logo-submenu">
-    <button role="menuitem" data-explain="Panoramic full screen that stays wide even when the phone is turned." onclick="setView('panoramic-locked')">↳ Panoramic — Locked</button>
-    <button role="menuitem" data-explain="Panoramic full screen that follows the phone rotation." onclick="setView('panoramic-default')">↳ Panoramic — Default Rotation</button>
-    <button role="menuitem" data-explain="Fills the screen in portrait (tall) orientation." onclick="setView('vertical')">↳ Full Screen Vertical</button>
-  </div>
   <div class="menu-sep" data-rv-install style="display:none"></div>
   <button role="menuitem" data-rv-install style="display:none" data-explain="Installs RUDVENTUR on your home screen as an app." onclick="closeLogoMenu();rvView.install()">📲 Download the RUDVENTUR app</button>
 </div>
@@ -1119,19 +1120,25 @@ function toggleLogoMenu(e) {
   ) + 'px';
   // short screens: scroll inside the menu rather than run off the bottom
   menu.style.maxHeight = Math.max(160, window.innerHeight - rect.bottom - 18) + 'px';
+  markViewMode();
   menu.classList.add('open');
 }
 
 function closeLogoMenu() {
   document.getElementById('logo-menu').classList.remove('open');
-  document.getElementById('logo-submenu').classList.remove('open');
-  document.querySelector('.settings-toggle').classList.remove('open');
 }
 
-function toggleSettingsSubmenu(e) {
-  e.stopPropagation();
-  document.getElementById('logo-submenu').classList.toggle('open');
-  e.currentTarget.classList.toggle('open');
+// the old "Settings One" submenu only repeated the choices above under other names; kept as a no-op for old links
+function toggleSettingsSubmenu(e) { if (e) e.stopPropagation(); }
+
+// mark the view mode that is on now
+function markViewMode() {
+  const cur = (window.rvView && rvView.current && rvView.current()) || 'normal';
+  document.querySelectorAll('#logo-menu [data-rv-mode]').forEach(b => {
+    const on = b.dataset.rvMode === cur;
+    b.style.color = on ? '#00ff41' : '';
+    b.style.fontWeight = on ? '900' : '';
+  });
 }
 
 // close the menu on any click outside it
@@ -1205,15 +1212,23 @@ function toggleFullscreen(headEl, ev) {
   if (ev && ev.target.closest && ev.target.closest('[data-panel-toggle]')) return;
   const panel = headEl.closest('.panel');
   if (panel.classList.contains('fullscreen')) {
-    panel.classList.remove('fullscreen');
-    document.body.style.overflow = '';
+    leaveTileFullscreen(panel);
   } else {
     // close any other fullscreen panel first
-    document.querySelectorAll('.panel.fullscreen').forEach(p => p.classList.remove('fullscreen'));
+    document.querySelectorAll('.panel.fullscreen').forEach(p => leaveTileFullscreen(p));
     openTile(panel);
     panel.classList.add('fullscreen');
     document.body.style.overflow = 'hidden';
+    // the Back button leaves the full screen tile instead of leaving the site
+    if (window.rvView && rvView.backPush && !panel._rvBack) {
+      panel._rvBack = rvView.backPush(() => { panel._rvBack = 0; leaveTileFullscreen(panel, true); });
+    }
   }
+}
+function leaveTileFullscreen(panel, fromBack) {
+  panel.classList.remove('fullscreen');
+  if (!document.querySelector('.panel.fullscreen')) document.body.style.overflow = '';
+  if (panel._rvBack && !fromBack) { const id = panel._rvBack; panel._rvBack = 0; rvView.backDrop(id); }
 }
 
 // Jump to a panel (from the index strip): scroll to it and play its roll-in animation.
@@ -1221,7 +1236,7 @@ function toggleFullscreen(headEl, ev) {
 function focusPanel(name) {
   const panel = document.querySelector('.panel--' + name);
   if (!panel) return;
-  document.querySelectorAll('.panel.fullscreen').forEach(p => p.classList.remove('fullscreen'));
+  document.querySelectorAll('.panel.fullscreen').forEach(p => leaveTileFullscreen(p));
   document.body.style.overflow = '';
   openTile(panel);
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1231,7 +1246,7 @@ function focusPanel(name) {
 // ESC to close fullscreen panel / logo menu
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
-    document.querySelectorAll('.panel.fullscreen').forEach(p => p.classList.remove('fullscreen'));
+    document.querySelectorAll('.panel.fullscreen').forEach(p => leaveTileFullscreen(p));
     document.body.style.overflow = '';
     closeLogoMenu();
   }
