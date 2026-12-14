@@ -72,6 +72,31 @@ details p,details ul{margin:0 12px 12px;color:#c9ccd2;font-size:13px}
 #qr{display:inline-block;background:#fff;padding:8px;border-radius:8px;margin-top:8px}
 .center{text-align:center}
 @media(max-width:420px){.bal{font-size:36px}.grid2{grid-template-columns:1fr}}
+
+/* 👀 REAL crypto (watch only), moved from Unit Comparison */
+#v-crypto{--acc:#ffc83d;--good:#4ade80;--bad:#ff6b6b}
+#v-crypto .rc-intro{border-color:#3a6ea5}
+#v-crypto h3{margin:12px 0 6px;font-size:14px;color:var(--cyan)}
+#v-crypto .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+#v-crypto .card{background:#08090b;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0}
+#v-crypto .card h3{margin:0 0 4px;font-size:14px;color:var(--text)}
+#v-crypto .price{font-size:17px;color:var(--gold);margin:4px 0;font-weight:700}
+#v-crypto .card ul{margin:4px 0;padding-left:18px;font-size:13px;color:#c9ccd2}
+#v-crypto .pros li::marker{content:'👍 '}
+#v-crypto .cons li::marker{content:'👎 '}
+#v-crypto .soon{opacity:.75;border-style:dashed}
+#v-crypto .dim{color:var(--dim);font-size:12px}
+.wrap:has(#v-crypto.on){max-width:1120px}
+#v-crypto .warn{background:#2a0e10;border:1px solid #7a2027;border-left:2px solid var(--pink);padding:10px;border-radius:10px;margin:8px 0;font-weight:600}
+#v-crypto .row{display:flex;gap:6px;flex-wrap:wrap}
+#v-crypto .row>*{flex:0 1 auto}
+#v-crypto .msg{margin:8px 0;min-height:1em}
+#v-crypto label{text-transform:none}
+#v-crypto table{border-collapse:collapse;width:100%;min-width:760px;font-size:12px}
+#v-crypto th,#v-crypto td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+#v-crypto th{cursor:pointer;color:var(--gold);white-space:nowrap}
+#v-crypto td.num{text-align:right;white-space:nowrap}
+#v-crypto details p,#v-crypto details ul{margin:6px 0}
 </style>
 </head>
 <body>
@@ -83,6 +108,7 @@ details p,details ul{margin:0 12px 12px;color:#c9ccd2;font-size:13px}
     <button class="tab" data-v="real">🔗 REAL MINING</button>
     <button class="tab" data-v="swap">🔄 SWAP &amp; BUY</button>
     <button class="tab" data-v="banks">🏦 BANKS</button>
+    <button class="tab" data-v="crypto">👀 REAL CRYPTO</button>
   </div>
 
   <!-- ═══ WALLET ═══ -->
@@ -254,11 +280,65 @@ details p,details ul{margin:0 12px 12px;color:#c9ccd2;font-size:13px}
       </div>
     </div>
   </section>
+
+  <!-- ═══ REAL CRYPTO (WATCH ONLY) — moved from Unit Comparison ═══ -->
+  <section class="view" id="v-crypto">
+    <div class="card rc-intro">
+      <h2>👀 REAL crypto (watch only)</h2>
+      <div class="note">This part is about <b>real</b> cryptocurrencies, only for learning and looking. It is kept separate from your <b>FAKE popCornCoin</b>, which is just for fun. Nothing here can move real coins. Moved here from Unit Comparison.</div>
+    </div>
+    <div class="card rc-card"><h2>🪙 Top 20 coins, explained and compared</h2>
+<div class="rc-block" id="rc-coins">
+ <div class="note">The top 20 coins by market value (the total worth of all coins of that kind). Not money advice! Just plain facts with good and bad sides. Prices are in United States dollars. Our own FAKE popCornCoin is just for fun.</div>
+ <div class="msg dim" id="priceMsg">Loading live prices…</div>
+ <h3>📊 Top 20 side by side <span class="dim">(tap a heading to sort)</span></h3>
+ <div style="overflow-x:auto"><table id="coinTable"></table></div>
+ <h3>🃏 Coin cards</h3>
+ <div class="grid" id="coinGrid"></div>
+ <p class="dim">Prices from CoinGecko.</p>
+</div>
+    </div>
+    <div class="card rc-card"><h2>👀 Watch-only wallet</h2>
+<div class="rc-block" id="rc-watch">
+ <div class="warn">⚠️ Never paste your secret key or recovery words here. This wallet only LOOKS at public addresses. It can never move coins.</div>
+ <label>Public Bitcoin or Ethereum address<input id="addr" placeholder="bc1… or 0x…" autocomplete="off" spellcheck="false"></label>
+ <input id="label" placeholder="Nickname (optional)" style="margin-top:6px">
+ <div class="row"><button class="btn" id="addBtn">👀 Watch it</button></div>
+ <div class="msg" id="wMsg"></div>
+ <details><summary>🔒 Lock my list with a passphrase (optional)</summary>
+  <p class="dim">Your list is stored only on this device. With a passphrase it is encrypted, so others using this device can't read it. Forget the passphrase and the list is gone.</p>
+  <input id="pass" type="password" placeholder="Passphrase">
+  <div class="row"><button class="btn" id="lockBtn">🔒 Lock and save</button><button class="btn" id="unlockBtn">🔓 Unlock</button><button class="btn" id="plainBtn">Remove lock</button></div>
+ </details>
+ <div class="grid" id="watchList" style="margin-top:10px"></div>
+ <p class="dim">Balances from mempool.space for Bitcoin and PublicNode for Ethereum.</p>
 </div>
 
+    </div>
+    <div class="card rc-card"><h2>🏦 Having a real wallet</h2>
+<div class="rc-block" id="rc-explain">
+ <details open><summary>🏦 Having a real wallet, in plain words</summary>
+  <p>There are two main ways to own real coins. Neither is perfect. Not advice, just the good and bad sides.</p>
+  <div class="grid">
+  <div class="card"><h3>📱 An app or exchange holds them for you</h3><p class="dim">Like <a href="https://www.revolut.com/" target="_blank" rel="noopener">Revolut</a>, <a href="https://www.coinbase.com/" target="_blank" rel="noopener">Coinbase</a>, <a href="https://www.kraken.com/" target="_blank" rel="noopener">Kraken</a> or <a href="https://www.binance.com/" target="_blank" rel="noopener">Binance</a>. The company keeps the secret keys.</p>
+   <b>Good sides</b><ul class="pros"><li>Very easy, feels like a bank app</li><li>Buy with normal money from your bank card</li><li>Forgot your password? Support can help</li><li>Usually regulated in your country</li></ul>
+   <b>Bad sides</b><ul class="cons"><li>"Not your keys, not your coins": the company holds them</li><li>If it goes bust or gets hacked, coins can be lost</li><li>It can freeze your account or limit withdrawals</li><li>Fees and price spreads can be high</li><li>Some apps won't let you move coins out</li></ul></div>
+  <div class="card"><h3>🔑 You hold them yourself</h3><p class="dim">A software wallet on your phone, or a hardware wallet (a small device that keeps keys offline).</p>
+   <b>Good sides</b><ul class="pros"><li>You hold the keys, no one can freeze them</li><li>Works with any app or exchange</li><li>Hardware wallets keep keys away from the internet</li><li>No company in the middle</li></ul>
+   <b>Bad sides</b><ul class="cons"><li>Lose your recovery words and the coins are gone forever</li><li>No support desk to call</li><li>Fake wallet apps and scams target beginners</li><li>Usually you still need an exchange to buy with normal money</li><li>Hardware wallets cost money</li></ul></div>
+  </div>
+  <p class="dim">Golden rule: nobody real will ever ask for your recovery words. Not support, not a friend, not us.</p>
+ </details>
+</div>
+    </div>
+  </section>
+</div>
+
+<script src="../unit-comparison/coins.js?v=20261214-1"></script>
 <script src="config.js"></script>
 <script src="../embed/popcoin.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="crypto.js?v=20261214-1"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -274,6 +354,9 @@ details p,details ul{margin:0 12px 12px;color:#c9ccd2;font-size:13px}
     document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   }
   document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  // open a tab straight from the address, e.g. popcoin/#crypto (links from Unit Comparison)
+  const hashTab = () => { const h = (location.hash || '').replace('#', ''); if (h && document.getElementById('v-' + h)) show(h); };
+  hashTab(); window.addEventListener('hashchange', hashTab);
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); show(b.dataset.go); }));
 
   /* wallet */
