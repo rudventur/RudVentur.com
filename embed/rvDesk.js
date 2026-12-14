@@ -707,7 +707,32 @@
       if (lkState !== 0 || !lk[0].classList.contains('open')) return;
       lkState = 1;
       lk[1].appendChild(el('div', 'rvd-mi', 'Loading…'));
-      withLinks(buildLinks);
+      withLinks(function () { buildLinks(); rvLinks.loadCommunity(); });
+    });
+    // 🪪 REGISTER AS A CITIZEN: one row per country, every link goes straight to the official government site
+    var cz = group('🪪', 'REGISTER AS A CITIZEN');
+    ex(cz[0], 'Opens a list of countries. Each one links to that country\'s official government pages for visas, residence, registering your address and becoming a citizen.');
+    menu.appendChild(cz[0]); menu.appendChild(cz[1]);
+    var czState = 0;
+    function buildCitizen() {
+      var sub = cz[1]; sub.textContent = '';
+      sub.appendChild(el('div', 'rvl-empty', 'These open the official government sites. Rules differ and change: follow the official instructions.'));
+      rvLinks.countries.forEach(function (c) {
+        if (!c.cit || !c.cit.length) return;
+        var g = group(c.flag, c.name);
+        ex(g[0], 'Opens the official pages for visas, residence and citizenship in ' + c.name + '.');
+        g[0].addEventListener('click', function () {
+          if (!g[0].classList.contains('open')) return;
+          g[1].textContent = ''; rvLinks.fillCitizen(g[1], c.code, { open: realTab, done: closeNotch });
+        });
+        sub.appendChild(g[0]); sub.appendChild(g[1]);
+      });
+      czState = 2;
+    }
+    cz[0].addEventListener('click', function () {
+      if (czState !== 0 || !cz[0].classList.contains('open')) return;
+      czState = 1; cz[1].appendChild(el('div', 'rvd-mi', 'Loading…'));
+      withLinks(function () { rvLinks.ensureStyle(); buildCitizen(); });
     });
     // icon-only service menus (same builder the home page tiles use: rvDesk.mountIcons).
     // The free and public service groups (FREE_PUBLIC) sit together under one 🌐 FREE & PUBLIC row.

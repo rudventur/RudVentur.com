@@ -22,6 +22,8 @@
   'use strict';
   if (window.rvLinks) return;
 
+  var SELF = document.currentScript;
+  var HUB = SELF && SELF.src ? new URL('..', SELF.src).href : new URL('./', location.href).href;
   var VERSION = '2026-12-14';
   var KEY = 'rv_links_custom';
   var MAX_MINE = 200;
@@ -121,6 +123,55 @@
       day: [['SRF news', 'srf.ch'], ['MeteoSwiss', 'meteoswiss.admin.ch'], ['Migros', 'migros.ch'], ['Coop', 'coop.ch'], ['Swiss Post', 'post.ch'], ['Ricardo', 'ricardo.ch']],
       cit: [['State Secretariat for Migration', 'sem.admin.ch'], ['ch.ch (living in Switzerland)', 'ch.ch'], ['SwissID (digital ID)', 'swissid.ch'], ['Citizenship', 'sem.admin.ch']] },
 
+    { code: 'CZ', flag: '🇨🇿', name: 'Czechia', em: '112 · 155 ambulance · 158 police · 150 fire',
+      sos: [['Ministry of Health', 'mzcr.cz'], ['VZP (health insurance)', 'vzp.cz'], ['Policie ČR', 'policie.cz'], ['Czech Red Cross', 'cervenykriz.eu']],
+      gov: [['Portál občana (citizen portal)', 'portal.gov.cz'], ['Financial Administration (tax)', 'financnisprava.cz'], ['ČSSZ (social security)', 'cssz.cz'], ['Data box', 'mojedatovaschranka.cz'], ['Úřad práce (jobs)', 'uradprace.cz'], ['Parliament', 'psp.cz']],
+      go:  [['České dráhy (trains)', 'cd.cz'], ['IDOS (journey planner)', 'idos.cz'], ['Prague transport', 'dpp.cz'], ['RegioJet', 'regiojet.com'], ['FlixBus', 'flixbus.cz']],
+      day: [['ČT24 news', 'ct24.ceskatelevize.cz'], ['ČHMÚ weather', 'chmi.cz'], ['Albert', 'albert.cz'], ['Kaufland', 'kaufland.cz'], ['Česká pošta', 'ceskaposta.cz'], ['Alza', 'alza.cz'], ['Bazoš', 'bazos.cz']],
+      cit: [['Ministry of the Interior (visas and residence)', 'mv.gov.cz'], ['Ministry of Foreign Affairs (visas)', 'mzv.gov.cz'], ['Portál občana (digital identity)', 'portal.gov.cz'], ['Foreign police', 'policie.cz']] },
+
+    { code: 'AT', flag: '🇦🇹', name: 'Austria', em: '112 · 144 ambulance · 133 police · 122 fire',
+      sos: [['Gesundheit.gv.at', 'gesundheit.gv.at'], ['1450 (health helpline)', '1450.at'], ['Rotes Kreuz', 'roteskreuz.at'], ['Polizei', 'polizei.gv.at'], ['ÖGK (health insurance)', 'gesundheitskasse.at']],
+      gov: [['Oesterreich.gv.at', 'oesterreich.gv.at'], ['FinanzOnline (tax)', 'finanzonline.bmf.gv.at'], ['AMS (jobs)', 'ams.at'], ['USP (business)', 'usp.gv.at'], ['Parliament', 'parlament.gv.at']],
+      go:  [['ÖBB (trains)', 'oebb.at'], ['Wiener Linien', 'wienerlinien.at'], ['Westbahn', 'westbahn.at'], ['VOR', 'vor.at'], ['FlixBus', 'flixbus.at']],
+      day: [['ORF news', 'orf.at'], ['GeoSphere weather', 'geosphere.at'], ['Billa', 'billa.at'], ['Spar', 'spar.at'], ['Österreichische Post', 'post.at'], ['willhaben', 'willhaben.at']],
+      cit: [['Migration.gv.at', 'migration.gv.at'], ['Register your address (Meldezettel)', 'oesterreich.gv.at'], ['Ministry of the Interior', 'bmi.gv.at'], ['ID Austria (digital identity)', 'oesterreich.gv.at']] },
+
+    { code: 'DK', flag: '🇩🇰', name: 'Denmark', em: '112 · 114 police (not urgent)',
+      sos: [['Sundhed.dk (health)', 'sundhed.dk'], ['Danish Health Authority', 'sundhedsstyrelsen.dk'], ['Politi', 'politi.dk'], ['Røde Kors', 'rodekors.dk'], ['Apoteket', 'apoteket.dk']],
+      gov: [['Borger.dk', 'borger.dk'], ['Skat (tax)', 'skat.dk'], ['MitID (one login)', 'mitid.dk'], ['Virk (business)', 'virk.dk'], ['Jobnet (jobs)', 'jobnet.dk'], ['Folketinget', 'ft.dk']],
+      go:  [['DSB (trains)', 'dsb.dk'], ['Rejseplanen (journey planner)', 'rejseplanen.dk'], ['Movia', 'moviatrafik.dk'], ['Metro Copenhagen', 'm.dk'], ['FlixBus', 'flixbus.dk']],
+      day: [['DR news', 'dr.dk'], ['DMI weather', 'dmi.dk'], ['Netto', 'netto.dk'], ['Føtex', 'foetex.dk'], ['PostNord', 'postnord.dk'], ['DBA', 'dba.dk']],
+      cit: [['New to Denmark', 'nyidanmark.dk'], ['Borger.dk (address and CPR number)', 'borger.dk'], ['MitID (digital ID)', 'mitid.dk'], ['Ministry of Immigration and Integration', 'uim.dk']] },
+
+    { code: 'NO', flag: '🇳🇴', name: 'Norway', em: '112 police · 110 fire · 113 ambulance',
+      sos: [['Helsenorge (health)', 'helsenorge.no'], ['Norwegian Institute of Public Health', 'fhi.no'], ['Politiet', 'politiet.no'], ['Røde Kors', 'rodekors.no'], ['Apotek 1', 'apotek1.no']],
+      gov: [['Norge.no', 'norge.no'], ['Skatteetaten (tax)', 'skatteetaten.no'], ['NAV (work and benefits)', 'nav.no'], ['Altinn', 'altinn.no'], ['BankID', 'bankid.no'], ['Brønnøysund (business)', 'brreg.no'], ['Stortinget', 'stortinget.no']],
+      go:  [['Vy (trains)', 'vy.no'], ['Entur (journey planner)', 'entur.no'], ['Ruter Oslo', 'ruter.no'], ['Flytoget', 'flytoget.no'], ['Statens vegvesen (roads)', 'vegvesen.no']],
+      day: [['NRK news', 'nrk.no'], ['Yr weather', 'yr.no'], ['REMA 1000', 'rema.no'], ['Kiwi', 'kiwi.no'], ['Posten', 'posten.no'], ['FINN.no', 'finn.no']],
+      cit: [['UDI (Directorate of Immigration)', 'udi.no'], ['Skatteetaten (register as a resident, national ID number)', 'skatteetaten.no'], ['Police (residence permit appointments)', 'politiet.no'], ['Norge.no (moving to Norway)', 'norge.no']] },
+
+    { code: 'FI', flag: '🇫🇮', name: 'Finland', em: '112 · 116 117 doctor on call',
+      sos: [['Kanta (health records)', 'kanta.fi'], ['THL (health and welfare)', 'thl.fi'], ['Terveyskylä', 'terveyskyla.fi'], ['Poliisi', 'poliisi.fi'], ['Red Cross Finland', 'redcross.fi']],
+      gov: [['Suomi.fi', 'suomi.fi'], ['Vero (tax)', 'vero.fi'], ['Kela (social insurance)', 'kela.fi'], ['DVV (population register)', 'dvv.fi'], ['TE services (jobs)', 'te-palvelut.fi'], ['PRH (business)', 'prh.fi'], ['Eduskunta', 'eduskunta.fi']],
+      go:  [['VR (trains)', 'vr.fi'], ['HSL Helsinki', 'hsl.fi'], ['Matkahuolto (coaches)', 'matkahuolto.fi'], ['Finavia (airports)', 'finavia.fi']],
+      day: [['Yle news', 'yle.fi'], ['Finnish Meteorological Institute', 'ilmatieteenlaitos.fi'], ['K-Ruoka', 'k-ruoka.fi'], ['S-kaupat', 's-kaupat.fi'], ['Posti', 'posti.com'], ['Tori', 'tori.fi']],
+      cit: [['Migri (Finnish Immigration Service)', 'migri.fi'], ['DVV (register your address, personal identity code)', 'dvv.fi'], ['InfoFinland (moving to Finland)', 'infofinland.fi'], ['Suomi.fi (digital identification)', 'suomi.fi']] },
+
+    { code: 'GR', flag: '🇬🇷', name: 'Greece', em: '112 · 166 ambulance · 100 police · 199 fire',
+      sos: [['Ministry of Health', 'moh.gov.gr'], ['EODY (public health)', 'eody.gov.gr'], ['Civil Protection', 'civilprotection.gov.gr'], ['Hellenic Police', 'astynomia.gr'], ['Hellenic Red Cross', 'redcross.gr']],
+      gov: [['gov.gr', 'gov.gr'], ['AADE (tax)', 'aade.gr'], ['e-EFKA (social security)', 'efka.gov.gr'], ['DYPA (jobs)', 'dypa.gov.gr'], ['Business Portal', 'businessportal.gr'], ['Hellenic Parliament', 'hellenicparliament.gr']],
+      go:  [['Hellenic Train', 'hellenictrain.gr'], ['OASA Athens', 'oasa.gr'], ['Athens Metro (STASY)', 'stasy.gr'], ['KTEL (coaches)', 'ktel.org'], ['Ferryhopper (ferries)', 'ferryhopper.com']],
+      day: [['ERT news', 'ert.gr'], ['Meteo (National Observatory)', 'meteo.gr'], ['Sklavenitis', 'sklavenitis.gr'], ['AB Vassilopoulos', 'ab.gr'], ['ELTA (post)', 'elta.gr'], ['Skroutz', 'skroutz.gr']],
+      cit: [['Ministry of Migration and Asylum', 'migration.gov.gr'], ['Ministry of Interior (citizenship)', 'ypes.gr'], ['gov.gr (digital services)', 'gov.gr'], ['AADE (tax number, AFM)', 'aade.gr']] },
+
+    { code: 'CN', flag: '🇨🇳', name: 'China', em: '110 police · 120 ambulance · 119 fire · 122 traffic',
+      sos: [['National Health Commission', 'nhc.gov.cn'], ['Ministry of Emergency Management', 'mem.gov.cn'], ['Ministry of Public Security', 'mps.gov.cn'], ['Red Cross Society of China', 'redcross.org.cn']],
+      gov: [['Chinese government (English)', 'english.gov.cn'], ['gov.cn', 'gov.cn'], ['State Taxation Administration', 'chinatax.gov.cn'], ['National Immigration Administration', 'nia.gov.cn'], ['National People\'s Congress', 'npc.gov.cn']],
+      go:  [['China Railway 12306', '12306.cn'], ['Trip.com', 'trip.com'], ['Baidu Maps', 'map.baidu.com'], ['Amap (Gaode)', 'amap.com'], ['DiDi', 'didiglobal.com']],
+      day: [['Xinhua news', 'xinhuanet.com'], ['CCTV', 'cctv.com'], ['China Meteorological Administration', 'cma.gov.cn'], ['Baidu', 'baidu.com'], ['Taobao', 'taobao.com'], ['JD.com', 'jd.com'], ['Alipay', 'alipay.com'], ['Bilibili', 'bilibili.com']],
+      cit: [['National Immigration Administration (visas and residence)', 'nia.gov.cn'], ['Ministry of Foreign Affairs', 'mfa.gov.cn'], ['China Online Visa Application', 'cova.mfa.gov.cn'], ['Chinese government (English)', 'english.gov.cn']] },
+
     { code: 'EU', flag: '🇪🇺', name: 'European Union', em: '112 works in every EU country',
       sos: [['Your Europe (health abroad)', 'europa.eu', 'https://europa.eu/youreurope/'], ['European Centre for Disease Control', 'ecdc.europa.eu'], ['EU Travel', 'travel-europe.europa.eu']],
       gov: [['Europa (EU portal)', 'europa.eu'], ['EUR-Lex (EU law)', 'eur-lex.europa.eu'], ['European Parliament', 'europarl.europa.eu'], ['Eurostat', 'ec.europa.eu', 'https://ec.europa.eu/eurostat'], ['Europass (CV and skills)', 'europass.europa.eu']],
@@ -180,6 +231,97 @@
     return saveMine(clean) ? clean.length : -1;
   }
 
+
+  // ── shared suggestions (Firebase Realtime Database, same project as the popCornCoin wallet) ──
+  // Visitors can suggest a link for everyone; it waits in links/suggestions until an admin approves it into
+  // links/approved, which every visitor then sees as a ★ link. Rules: popcoin/database.rules.json ("links").
+  // If Firebase is not reachable everything still works on this device; only suggesting needs it.
+  var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var community = [];          // approved links from everyone (validated again here, never trusted)
+  var fbp = null;              // promise of { db, uid, ts }
+  function loadScript(src) {
+    return new Promise(function (ok, bad) {
+      var t = document.createElement('script'); t.src = src; t.async = true;
+      t.onload = ok; t.onerror = function () { bad(new Error('could not load ' + src)); };
+      document.head.appendChild(t);
+    });
+  }
+  function fbConfig() {
+    if (window.POPCOIN_FIREBASE) return Promise.resolve(window.POPCOIN_FIREBASE);
+    return loadScript(HUB + 'popcoin/config.js').then(function () { return window.POPCOIN_FIREBASE || null; });
+  }
+  function fb() {
+    if (fbp) return fbp;
+    fbp = fbConfig().then(function (cfg) {
+      if (!cfg || !cfg.apiKey || !cfg.databaseURL) throw new Error('Shared suggestions are not switched on yet.');
+      if (window.firebase && firebase.database && firebase.auth) return cfg;
+      return loadScript(SDK + 'firebase-app-compat.js')
+        .then(function () { return loadScript(SDK + 'firebase-auth-compat.js'); })
+        .then(function () { return loadScript(SDK + 'firebase-database-compat.js'); })
+        .then(function () { return cfg; });
+    }).then(function (cfg) {
+      var app = firebase.apps.filter(function (a) { return a.name === 'rvlinks'; })[0] || firebase.initializeApp(cfg, 'rvlinks');
+      var auth = app.auth(), db = app.database();
+      return new Promise(function (ok, bad) {
+        var off = auth.onAuthStateChanged(function (u) {
+          off();
+          if (u) ok(u); else auth.signInAnonymously().then(function (c) { ok(c.user); }, bad);
+        }, bad);
+      }).then(function (u) { return { db: db, uid: u.uid, ts: firebase.database.ServerValue.TIMESTAMP }; });
+    });
+    fbp.catch(function () { fbp = null; }); // try again next time
+    return fbp;
+  }
+  var CAT_KEYS = CATS.map(function (c) { return c[0]; });
+  function cleanRecord(v) {
+    if (!v || typeof v.n !== 'string') return null;
+    var h = safeUrl(v.u); if (!h) return null;
+    var c = String(v.c || ''), k = String(v.k || '');
+    if (!country(c) || CAT_KEYS.indexOf(k) < 0) return null;
+    return { n: v.n.replace(/\s+/g, ' ').trim().slice(0, 60), u: h, c: c, k: k };
+  }
+  // fetch the approved links; calls back again when they arrive (so lists can redraw)
+  function loadCommunity() {
+    return fb().then(function (f) { return f.db.ref('links/approved').limitToLast(300).once('value'); }).then(function (snap) {
+      var out = [], seen = {};
+      snap.forEach(function (ch) { var r = cleanRecord(ch.val()); if (r && !seen[r.u]) { seen[r.u] = 1; out.push(r); } });
+      community = out; return out.length;
+    }).catch(function () { return 0; });
+  }
+  function suggest(name, url, code, cat) {
+    var r = cleanRecord({ n: name, u: url, c: code, k: cat });
+    if (!r) return Promise.reject(new Error('Pick a country and a section first.'));
+    return fb().then(function (f) {
+      var id = f.db.ref('links/suggestions/' + f.uid).push().key, upd = {};
+      upd['links/suggestions/' + f.uid + '/' + id] = { n: r.n, u: r.u, c: r.c, k: r.k, at: f.ts };
+      upd['links/last/' + f.uid] = f.ts;
+      return f.db.ref().update(upd);
+    });
+  }
+  // admin side: who am I, what is waiting, approve, reject
+  function adminState() {
+    return fb().then(function (f) {
+      return f.db.ref('links/admins/' + f.uid).once('value').then(function (s) { return { uid: f.uid, admin: s.val() === true }; });
+    });
+  }
+  function pending() {
+    return fb().then(function (f) { return f.db.ref('links/suggestions').once('value'); }).then(function (snap) {
+      var out = [];
+      snap.forEach(function (u) { u.forEach(function (ch) { var r = cleanRecord(ch.val()); if (r) { r.uid = u.key; r.id = ch.key; out.push(r); } }); });
+      return out;
+    });
+  }
+  function approve(rec) {
+    return fb().then(function (f) {
+      var upd = {};
+      upd['links/approved/' + rec.id] = { n: rec.n, u: rec.u, c: rec.c, k: rec.k, by: f.uid, at: f.ts };
+      upd['links/suggestions/' + rec.uid + '/' + rec.id] = null;
+      return f.db.ref().update(upd);
+    });
+  }
+  function reject(rec) { return fb().then(function (f) { return f.db.ref('links/suggestions/' + rec.uid + '/' + rec.id).remove(); }); }
+  function unapprove(id) { return fb().then(function (f) { return f.db.ref('links/approved/' + id).remove(); }); }
+
   // ── building blocks ──
   var openLink = function (href) { window.open(href, '_blank', 'noopener'); };
 
@@ -222,14 +364,30 @@
     container.appendChild(em);
     CATS.forEach(function (cat) {
       var items = c[cat[0]];
-      var mine = getMine().filter(function (m) { return m.c === code && m.k === cat[0]; })
-        .map(function (m) { return [m.n, hostOf(m.u), m.u]; });
+      var mine = extras(code, cat[0]);
       if (items && items.length || mine.length) container.appendChild(section(cat, (items || []).concat(mine), opts));
     });
     return true;
   }
 
+  // the visitor's own links and the community's approved links for one country section
+  function extras(code, cat) {
+    var a = getMine().filter(function (m) { return m.c === code && m.k === cat; }).map(function (m) { return [m.n, hostOf(m.u), m.u]; });
+    var seen = {}; a.forEach(function (i) { seen[i[2]] = 1; });
+    community.forEach(function (m) { if (m.c === code && m.k === cat && !seen[m.u]) { seen[m.u] = 1; a.push(['★ ' + m.n, hostOf(m.u), m.u]); } });
+    return a;
+  }
   function hostOf(u) { try { return new URL(u).hostname; } catch (e) { return ''; } }
+
+  // only the "register as a citizen / resident" links of one country: they go straight to the official sites
+  function fillCitizen(container, code, opts) {
+    var c = country(code); if (!c) return false;
+    ensureStyle();
+    var grid = el('div', 'rvl-grid');
+    (c.cit || []).concat(extras(code, 'cit')).forEach(function (it) { grid.appendChild(itemChip(it, opts)); });
+    container.appendChild(grid);
+    return true;
+  }
 
   // the visitor's own links that are not filed under a country section
   function fillMine(container, opts) {
@@ -263,6 +421,7 @@
       '.rvl-in:focus{outline:none;border-color:#00ff41}.rvl-in:disabled{opacity:.45}',
       '.rvl-btn{min-height:38px;padding:6px 12px;background:#052;color:#00ff41;border:1px solid #00ff41;border-radius:8px;font:700 12px ui-monospace,monospace;cursor:pointer}',
       '.rvl-msg{min-height:16px;font:11px ui-monospace,monospace;color:#9ab}.rvl-msg.ok{color:#00ff41}.rvl-msg.bad{color:#ff8a8a}',
+      '.rvl-chk{display:flex;gap:6px;align-items:flex-start;font:11px/1.35 ui-monospace,monospace;color:#9ab}.rvl-chk input{margin-top:2px}',
       '.rvl-empty{padding:8px 10px;color:#789;font:11px ui-monospace,monospace}',
       '@media (pointer:coarse){.rvl-chip{min-height:46px}.rvl-grid{gap:8px}}'
     ].join('\n');
@@ -281,18 +440,28 @@
     COUNTRIES.forEach(function (c) { var o = el('option', '', c.flag + ' ' + c.name); o.value = c.code; cs.appendChild(o); });
     var ks = el('select', 'rvl-in'); ks.setAttribute('aria-label', 'Section');
     CATS.forEach(function (k) { var o = el('option', '', k[1] + ' ' + k[2]); o.value = k[0]; ks.appendChild(o); });
-    function sync() { ks.disabled = !cs.value; }
+    var sg = el('label', 'rvl-chk'), sgBox = el('input'); sgBox.type = 'checkbox';
+    sg.appendChild(sgBox); sg.appendChild(document.createTextNode(' Also suggest it for everyone (needs a country; the site owner approves it)'));
+    function sync() { ks.disabled = !cs.value; sgBox.disabled = !cs.value; if (!cs.value) sgBox.checked = false; }
     cs.addEventListener('change', sync); sync();
     var go = el('button', 'rvl-btn', 'Add'); go.type = 'submit';
     var msg = el('div', 'rvl-msg'); msg.setAttribute('role', 'status');
-    [nm, ad, cs, ks, go, msg].forEach(function (n) { form.appendChild(n); });
+    [nm, ad, cs, ks, sg, go, msg].forEach(function (n) { form.appendChild(n); });
     form.addEventListener('click', function (e) { e.stopPropagation(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var r = addMine(nm.value, ad.value, cs.value, cs.value ? ks.value : '');
       msg.textContent = r.ok ? '✔ Added.' : r.error;
       msg.className = 'rvl-msg ' + (r.ok ? 'ok' : 'bad');
-      if (r.ok) { nm.value = ''; ad.value = ''; if (onAdded) onAdded(); }
+      if (r.ok) {
+        var wantShare = sgBox.checked, sn = nm.value, su = ad.value, sc = cs.value, sk = ks.value;
+        nm.value = ''; ad.value = ''; if (onAdded) onAdded();
+        if (wantShare) {
+          msg.textContent = '✔ Added. Sending your suggestion…';
+          suggest(sn, su, sc, sk).then(function () { msg.textContent = '✔ Added, and suggested for everyone. Thank you!'; sgBox.checked = false; },
+            function (err) { msg.textContent = '✔ Added here. Could not send the suggestion: ' + (err && err.message || 'try again later'); msg.className = 'rvl-msg bad'; });
+        }
+      }
     });
     return form;
   }
@@ -312,6 +481,60 @@
     var form = addForm(function () { renderMine(); renderList(); });
     form.id = 'add'; form.classList.add('lp-box');
     root.appendChild(form);
+
+    // 🪪 register as a citizen: every country's official sites in one place
+    var cit = el('details', 'lp-country lp-cit'); cit.id = 'citizen';
+    cit.appendChild(el('summary', '', '🪪 Register as a citizen or resident'));
+    cit.appendChild(el('p', 'lp-sub', 'These open the official government sites of each country. Rules differ, change often, and each town hall has its own page for registering an address, so always follow the official instructions.'));
+    var citBody = el('div'); cit.appendChild(citBody);
+    root.appendChild(cit);
+    function renderCit() {
+      citBody.textContent = '';
+      COUNTRIES.forEach(function (c) {
+        citBody.appendChild(el('div', 'rvl-sec', c.flag + ' ' + c.name));
+        fillCitizen(citBody, c.code);
+      });
+    }
+    renderCit();
+    if (location.hash === '#citizen') cit.open = true;
+
+    var adminWrap = el('section', 'lp-box'); adminWrap.style.display = 'none'; adminWrap.id = 'admin';
+    root.appendChild(adminWrap);
+    function renderAdmin() {
+      if (location.hash !== '#admin') return;
+      adminWrap.style.display = ''; adminWrap.textContent = '';
+      adminWrap.appendChild(el('h2', '', '🛡️ Suggestions waiting for approval'));
+      var info = el('p', 'lp-sub', 'Checking…'); adminWrap.appendChild(info);
+      adminState().then(function (st) {
+        if (!st.admin) { info.textContent = 'You are not an admin on this device. Your ID is ' + st.uid + '. To become one: in the Firebase console add links/admins/' + st.uid + ' = true.'; return; }
+        return pending().then(function (list) {
+          info.textContent = list.length ? list.length + ' waiting.' : 'Nothing waiting.';
+          list.forEach(function (rec) {
+            var row = el('div', 'lp-mine');
+            var cn = country(rec.c), ck = CATS.filter(function (k) { return k[0] === rec.k; })[0];
+            row.appendChild(el('div', 'lp-sub', (cn ? cn.flag + ' ' + cn.name : rec.c) + ' · ' + (ck ? ck[1] + ' ' + ck[2] : rec.k)));
+            row.appendChild(chip(rec.n, hostOf(rec.u), rec.u));
+            row.appendChild(el('div', 'lp-sub', rec.u));
+            var ok = el('button', 'lp-btn lp-gold', 'Approve'); ok.type = 'button';
+            var no = el('button', 'lp-btn', 'Reject'); no.type = 'button';
+            ok.addEventListener('click', function () { ok.disabled = no.disabled = true; approve(rec).then(function () { row.remove(); loadCommunity().then(renderList); }, function (e) { info.textContent = 'Could not approve: ' + e.message; ok.disabled = no.disabled = false; }); });
+            no.addEventListener('click', function () { ok.disabled = no.disabled = true; reject(rec).then(function () { row.remove(); }, function (e) { info.textContent = 'Could not reject: ' + e.message; ok.disabled = no.disabled = false; }); });
+            row.appendChild(ok); row.appendChild(no); adminWrap.appendChild(row);
+          });
+          // approved list, so a wrong one can be taken down
+          return fb().then(function (f) { return f.db.ref('links/approved').once('value'); }).then(function (snap) {
+            var h = el('h2', '', '★ Approved (' + snap.numChildren() + ')'); adminWrap.appendChild(h);
+            snap.forEach(function (ch) {
+              var r = cleanRecord(ch.val()); if (!r) return;
+              var row = el('div', 'lp-mine'); row.appendChild(chip(r.n, hostOf(r.u), r.u));
+              var rm = el('button', 'lp-btn', 'Remove'); rm.type = 'button';
+              rm.addEventListener('click', function () { rm.disabled = true; unapprove(ch.key).then(function () { row.remove(); loadCommunity().then(renderList); }); });
+              row.appendChild(rm); adminWrap.appendChild(row);
+            });
+          });
+        });
+      }).catch(function (e) { info.textContent = 'Could not reach the shared database: ' + (e && e.message || e); });
+    }
 
     var mineWrap = el('section', 'lp-box'); mineWrap.id = 'mine';
     root.appendChild(mineWrap);
@@ -367,7 +590,7 @@
         d.appendChild(el('div', 'rvl-em', '🚨 ' + c.em));
         var hits = 0;
         CATS.forEach(function (cat) {
-          var items = (c[cat[0]] || []).concat(getMine().filter(function (m) { return m.c === c.code && m.k === cat[0]; }).map(function (m) { return [m.n, hostOf(m.u), m.u]; }));
+          var items = (c[cat[0]] || []).concat(extras(c.code, cat[0]));
           if (term) items = items.filter(function (it) { return (it[0] + ' ' + it[1]).toLowerCase().indexOf(term) >= 0; });
           if (!items.length) return;
           hits += items.length;
@@ -385,13 +608,14 @@
     q.addEventListener('input', renderList);
     openAll.addEventListener('click', function () { COUNTRIES.forEach(function (c) { openSet[c.code] = true; }); wanted = ''; renderList(); });
     closeAll.addEventListener('click', function () { openSet = {}; wanted = '-'; renderList(); });
-    renderMine(); renderList();
+    renderMine(); renderList(); renderAdmin();
+    loadCommunity().then(function (n) { if (n) { renderList(); renderCit(); } });
     if (location.hash === '#add') setTimeout(function () { var f = form.querySelector('input'); if (f) f.focus(); }, 50);
   }
 
   window.rvLinks = {
     version: VERSION, countries: COUNTRIES, cats: CATS,
-    fillCountry: fillCountry, fillMine: fillMine, mountPage: mountPage, ensureStyle: ensureStyle,
+    fillCountry: fillCountry, fillCitizen: fillCitizen, loadCommunity: loadCommunity, suggest: suggest, approve: approve, reject: reject, pending: pending, adminState: adminState, fillMine: fillMine, mountPage: mountPage, ensureStyle: ensureStyle,
     getMine: getMine, addMine: addMine, addForm: addForm, removeMine: removeMine, replaceMine: replaceMine, safeUrl: safeUrl
   };
 })();
