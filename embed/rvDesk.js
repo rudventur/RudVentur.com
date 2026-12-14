@@ -135,6 +135,65 @@
         ['Leisure Lakes Bikes','leisurelakesbikes.com'],['Sigma Sports','sigmasports.com'],['Rutland Cycling','rutlandcycling.com'],['Rose Bikes','rosebikes.com']]],
       ['🔧', [['Park Tool','parktool.com','https://www.parktool.com/en-us/blog/repair-help'],['Sheldon Brown','sheldonbrown.com'],['Shimano','shimano.com','https://si.shimano.com/']]]
     ], 'bikes'],
+    // ── free and public services (added 2026-12-14): all free to use, no account needed to look ──
+    ['🔎 SEARCH & ANSWERS', [
+      ['🔍', [['Google','google.com'],['Bing','bing.com'],['DuckDuckGo','duckduckgo.com'],['Brave Search','search.brave.com'],
+        ['Startpage','startpage.com'],['Ecosia','ecosia.org'],['Qwant','qwant.com']]],
+      ['📖', [['Wikipedia','wikipedia.org'],['Wiktionary','wiktionary.org'],['Wikimedia Commons','commons.wikimedia.org'],
+        ['Internet Archive','archive.org'],['Wayback Machine','web.archive.org'],['Wolfram Alpha','wolframalpha.com'],
+        ['Project Gutenberg','gutenberg.org'],['Google Scholar','scholar.google.com']]]
+    ], 'search'],
+    ['🚆 MAPS & TRANSPORT', [
+      ['🇬🇧', [['Transport for London','tfl.gov.uk'],['National Rail','nationalrail.co.uk'],['Trainline','thetrainline.com'],
+        ['Citymapper','citymapper.com'],['Traveline (buses)','traveline.info']]],
+      ['🇵🇱', [['PKP Intercity','intercity.pl'],['Jakdojade','jakdojade.pl'],['ZTM Warszawa','ztm.waw.pl'],['PolRegio','polregio.pl']]],
+      ['🌍', [['OpenStreetMap','openstreetmap.org'],['Google Maps','maps.google.com'],['Waze','waze.com'],['Moovit','moovitapp.com'],
+        ['Rome2Rio','rome2rio.com'],['Flightradar24','flightradar24.com'],['MarineTraffic','marinetraffic.com'],
+        ['OpenRailwayMap','openrailwaymap.org']]]
+    ], 'transport'],
+    ['🏛️ PUBLIC SERVICES', [
+      ['🇬🇧', [['GOV.UK','gov.uk'],['NHS','nhs.uk'],['MoneyHelper','moneyhelper.org.uk'],
+        ['Royal Mail','royalmail.com'],['UK Parliament','parliament.uk'],['Office for National Statistics','ons.gov.uk'],
+        ['The National Archives','nationalarchives.gov.uk'],['British Library','bl.uk'],['BBC','bbc.co.uk']]],
+      ['🇵🇱', [['gov.pl','gov.pl'],['mObywatel','mobywatel.gov.pl'],['ZUS','zus.pl'],['Poczta Polska','poczta-polska.pl'],
+        ['Wikipedia PL','pl.wikipedia.org']]],
+      ['🇪🇺', [['Europa (EU)','europa.eu'],['Eurostat','ec.europa.eu','https://ec.europa.eu/eurostat']]],
+      ['🌍', [['United Nations','un.org'],['World Health Organization','who.int'],['Red Cross','icrc.org'],['UNHCR','unhcr.org']]]
+    ], 'public'],
+    ['🆘 FREE HELP', [
+      ['🇬🇧', [['Citizens Advice','citizensadvice.org.uk'],['Shelter','shelter.org.uk'],['StepChange (free debt advice)','stepchange.org'],
+        ['National Debtline','nationaldebtline.org'],['Age UK','ageuk.org.uk'],['Mind','mind.org.uk'],['Samaritans','samaritans.org']]]
+    ], 'help'],
+    ['🎓 LEARN FREE', [
+      ['📚', [['Khan Academy','khanacademy.org'],['MIT OpenCourseWare','ocw.mit.edu'],['edX','edx.org'],['Coursera','coursera.org'],
+        ['Duolingo','duolingo.com'],['TED','ted.com'],['OpenLearn (Open University)','open.edu','https://www.open.edu/openlearn/']]],
+      ['💻', [['freeCodeCamp','freecodecamp.org'],['MDN Web Docs','developer.mozilla.org'],['W3Schools','w3schools.com'],
+        ['Can I use','caniuse.com'],['DevDocs','devdocs.io'],['Stack Overflow','stackoverflow.com']]],
+      ['🇬🇧', [['Oak National Academy','thenational.academy']]]
+    ], 'learn'],
+    ['🧠 TOOLS & AI', [
+      ['🤖', [['Claude','claude.ai'],['ChatGPT','chatgpt.com'],['Gemini','gemini.google.com'],['Copilot','copilot.microsoft.com'],
+        ['Perplexity','perplexity.ai'],['Mistral Le Chat','chat.mistral.ai']]],
+      ['🌐', [['DeepL','deepl.com'],['Google Translate','translate.google.com']]],
+      ['🛠️', [['Canva','canva.com'],['Photopea','photopea.com'],['Remove.bg','remove.bg'],['TinyPNG','tinypng.com'],['Squoosh','squoosh.app'],
+        ['iLovePDF','ilovepdf.com'],['CloudConvert','cloudconvert.com'],['Excalidraw','excalidraw.com'],['diagrams.net','app.diagrams.net'],
+        ['CyberChef','gchq.github.io','https://gchq.github.io/CyberChef/'],['regex101','regex101.com']]]
+    ], 'toolsai'],
+    ['💾 FREE SOFTWARE', [
+      ['🎞️', [['VLC','videolan.org'],['OBS Studio','obsproject.com'],['Audacity','audacityteam.org'],['HandBrake','handbrake.fr'],
+        ['Blender','blender.org'],['GIMP','gimp.org'],['Krita','krita.org'],['Inkscape','inkscape.org']]],
+      ['🗂️', [['Firefox','mozilla.org','https://www.mozilla.org/firefox/'],['Thunderbird','thunderbird.net'],['LibreOffice','libreoffice.org'],
+        ['7-Zip','7-zip.org'],['KeePassXC','keepassxc.org'],['Notepad++','notepad-plus-plus.org']]],
+      ['⌨️', [['VS Code','code.visualstudio.com'],['Git','git-scm.com'],['GitHub','github.com'],['Node.js','nodejs.org'],['Python','python.org'],
+        ['Firebase','firebase.google.com']]],
+      ['📦', [['Ninite','ninite.com'],['F-Droid','f-droid.org'],['Flathub','flathub.org'],['Microsoft Store','apps.microsoft.com'],['Google Play','play.google.com']]]
+    ], 'software'],
+    ['📡 NETWORK & WIFI', [
+      ['⚡', [['Speedtest','speedtest.net'],['Fast.com','fast.com'],['Cloudflare Speed Test','speed.cloudflare.com'],
+        ['Ofcom broadband and mobile checker','checker.ofcom.org.uk'],['Downdetector','downdetector.co.uk'],['Cloudflare Radar','radar.cloudflare.com']]],
+      ['🗺️', [['WiGLE (WiFi map)','wigle.net'],['OpenCelliD','opencellid.org'],['ipinfo','ipinfo.io']]],
+      ['🛡️', [['Have I Been Pwned','haveibeenpwned.com'],['VirusTotal','virustotal.com']]]
+    ], 'network'],
     ['🧩 WEBSITES', [
       ['🌍', ['alphabets','unitcmp','unitarch','rrdict','universe']],
       ['🛠️', ['wifi','camerabg','golden']],
@@ -524,7 +583,7 @@
       into.appendChild(grid);
     });
   }
-  // put one icon set ('banks' | 'weather' | 'social' | 'bikes' | 'websites') into any element on any page
+  // put one icon set ('banks' | 'weather' | 'social' | 'bikes' | 'search' | 'transport' | 'public' | 'help' | 'learn' | 'toolsai' | 'software' | 'network' | 'websites') into any element on any page
   function mountIcons(container, key) {
     ensureStyle();
     for (var i = 0; i < ICONSETS.length; i++) {
