@@ -82,6 +82,7 @@
     rrdict:     { icon: '📖', title: 'RR Dictionary', src: 'rr-dictionary/rr-dictionary.html', w: 900, h: 680 },
     owe1:       { icon: '🧾', title: 'Peoples Bank — Ownings Only', src: 'owe2owe1.html', w: 800, h: 680 },
     player:     { icon: '🎬', title: 'RudVentur Player — double-language subtitles', src: 'media-player/index.html', w: 900, h: 700 },
+    links:      { icon: '🔗', title: 'Links by country', src: 'links.html', w: 900, h: 700 },
     owe2:       { icon: '🤝', title: 'Lending System — The File You Own', src: 'owe2owe2.html', w: 800, h: 680 }
   };
   // The notch menu (top-left). To add a link: add it to APPS above (icon, title, src),
@@ -657,6 +658,57 @@
     inst.addEventListener('click', function () { closeNotch(); if (window.rvView && rvView.install) rvView.install(); });
     if (window.rvView && rvView.installed && rvView.installed()) inst.style.display = 'none';
     menu.appendChild(inst);
+    // 🔗 LINKS: the most important links of each country (embed/rvLinks.js, loaded the first time the row opens),
+    // an inline "add my link" form, and the visitor's own links (kept in this browser only)
+    var lk = group('🔗', 'LINKS');
+    ex(lk[0], 'Opens the links tab: the most important links by country (emergency and health, government and tax, transport, everyday, and how to register as a citizen), plus your own links.');
+    menu.appendChild(lk[0]); menu.appendChild(lk[1]);
+    var lkState = 0; // 0 = not loaded, 1 = loading, 2 = built
+    function withLinks(cb) {
+      if (window.rvLinks) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = url('embed/rvLinks.js?v=20261214-1');
+      s.onload = cb;
+      s.onerror = function () { lkState = 0; lk[1].textContent = ''; lk[1].appendChild(el('div', 'rvd-mi', 'Could not load the links. Check your connection and try again.')); };
+      document.head.appendChild(s);
+    }
+    function buildLinks() {
+      var sub = lk[1]; sub.textContent = '';
+      var pageBtn = labelled('rvd-mi rvd-gold', '📄', 'Open the full Links page');
+      ex(pageBtn, 'Opens the Links page in a window: every country, a search box and your own links.');
+      pageBtn.addEventListener('click', function () { closeNotch(); open('links'); });
+      sub.appendChild(pageBtn);
+      // + add my link (inline form)
+      var addG = group('➕', 'ADD MY LINK');
+      ex(addG[0], 'Opens a small form to save a link of your own. It is kept in this browser only.');
+      addG[1].appendChild(rvLinks.addForm(function () { /* the lists below redraw when they are opened */ }));
+      sub.appendChild(addG[0]); sub.appendChild(addG[1]);
+      // ⭐ my links
+      var mineG = group('⭐', 'MY LINKS');
+      ex(mineG[0], 'Your own links, kept in this browser only.');
+      mineG[0].addEventListener('click', function () {
+        if (!mineG[0].classList.contains('open')) return;
+        mineG[1].textContent = ''; rvLinks.fillMine(mineG[1], { open: realTab, done: closeNotch });
+      });
+      sub.appendChild(mineG[0]); sub.appendChild(mineG[1]);
+      // one row per country, filled when it is opened (so the menu stays quick)
+      rvLinks.countries.forEach(function (c) {
+        var g = group(c.flag, c.name);
+        ex(g[0], 'Opens the most important links for ' + c.name + '.');
+        g[0].addEventListener('click', function () {
+          if (!g[0].classList.contains('open')) return;
+          g[1].textContent = ''; rvLinks.fillCountry(g[1], c.code, { open: realTab, done: closeNotch });
+        });
+        sub.appendChild(g[0]); sub.appendChild(g[1]);
+      });
+      lkState = 2;
+    }
+    lk[0].addEventListener('click', function () {
+      if (lkState !== 0 || !lk[0].classList.contains('open')) return;
+      lkState = 1;
+      lk[1].appendChild(el('div', 'rvd-mi', 'Loading…'));
+      withLinks(buildLinks);
+    });
     // icon-only service menus (same builder the home page tiles use: rvDesk.mountIcons).
     // The free and public service groups (FREE_PUBLIC) sit together under one 🌐 FREE & PUBLIC row.
     var fpGroup = null;
