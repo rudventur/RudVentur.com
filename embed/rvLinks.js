@@ -172,6 +172,111 @@
       day: [['Xinhua news', 'xinhuanet.com'], ['CCTV', 'cctv.com'], ['China Meteorological Administration', 'cma.gov.cn'], ['Baidu', 'baidu.com'], ['Taobao', 'taobao.com'], ['JD.com', 'jd.com'], ['Alipay', 'alipay.com'], ['Bilibili', 'bilibili.com']],
       cit: [['National Immigration Administration (visas and residence)', 'nia.gov.cn'], ['Ministry of Foreign Affairs', 'mfa.gov.cn'], ['China Online Visa Application', 'cova.mfa.gov.cn'], ['Chinese government (English)', 'english.gov.cn']] },
 
+    { code: 'US', flag: '🇺🇸', name: 'United States', em: '911',
+      sos: [['HealthCare.gov', 'healthcare.gov'], ['CDC', 'cdc.gov'], ['MedlinePlus', 'medlineplus.gov'], ['988 Lifeline', '988lifeline.org'], ['FEMA', 'fema.gov'], ['American Red Cross', 'redcross.org']],
+      gov: [['USA.gov', 'usa.gov'], ['IRS (tax)', 'irs.gov'], ['Social Security', 'ssa.gov'], ['Login.gov', 'login.gov'], ['USPS', 'usps.com'], ['Congress', 'congress.gov']],
+      go:  [['Amtrak', 'amtrak.com'], ['Google Maps', 'maps.google.com'], ['Greyhound', 'greyhound.com'], ['MTA New York', 'mta.info'], ['BART', 'bart.gov'], ['TSA', 'tsa.gov']],
+      day: [['NPR news', 'npr.org'], ['National Weather Service', 'weather.gov'], ['Walmart', 'walmart.com'], ['Target', 'target.com'], ['Amazon', 'amazon.com'], ['Craigslist', 'craigslist.org'], ['Chase', 'chase.com']],
+      cit: [['USCIS (immigration and citizenship)', 'uscis.gov'], ['Become a citizen', 'uscis.gov', 'https://www.uscis.gov/citizenship'], ['Register to vote', 'vote.gov'], ['Visas and passports (State Department)', 'travel.state.gov'], ['Social Security number', 'ssa.gov']] },
+
+    { code: 'CA', flag: '🇨🇦', name: 'Canada', em: '911',
+      sos: [['Canada.ca: health', 'canada.ca', 'https://www.canada.ca/en/services/health.html'], ['Public Health Agency', 'phac-aspc.gc.ca'], ['Canadian Red Cross', 'redcross.ca'], ['RCMP', 'rcmp-grc.gc.ca'], ['Weather alerts', 'weather.gc.ca']],
+      gov: [['Canada.ca', 'canada.ca'], ['CRA (tax)', 'canada.ca', 'https://www.canada.ca/en/revenue-agency.html'], ['Service Canada', 'canada.ca', 'https://www.canada.ca/en/employment-social-development/corporate/portfolio/service-canada.html'], ['Canada Post', 'canadapost.ca'], ['Parliament', 'parl.ca']],
+      go:  [['VIA Rail', 'viarail.ca'], ['TTC Toronto', 'ttc.ca'], ['STM Montréal', 'stm.info'], ['TransLink Vancouver', 'translink.ca'], ['Air Canada', 'aircanada.com']],
+      day: [['CBC news', 'cbc.ca'], ['Environment Canada weather', 'weather.gc.ca'], ['Loblaws', 'loblaws.ca'], ['Canadian Tire', 'canadiantire.ca'], ['Kijiji', 'kijiji.ca'], ['RBC', 'rbc.com']],
+      cit: [['IRCC (immigration, refugees, citizenship)', 'canada.ca', 'https://www.canada.ca/en/immigration-refugees-citizenship.html'], ['Apply for citizenship', 'canada.ca', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship.html'], ['Social Insurance Number', 'canada.ca', 'https://www.canada.ca/en/employment-social-development/services/sin.html'], ['Register to vote', 'elections.ca']] },
+
+    { code: 'AU', flag: '🇦🇺', name: 'Australia', em: '000 (112 from a mobile)',
+      sos: [['Healthdirect', 'healthdirect.gov.au'], ['Department of Health', 'health.gov.au'], ['Lifeline', 'lifeline.org.au'], ['Australian Red Cross', 'redcross.org.au'], ['Australian Federal Police', 'afp.gov.au']],
+      gov: [['Australia.gov.au', 'australia.gov.au'], ['myGov', 'my.gov.au'], ['ATO (tax)', 'ato.gov.au'], ['Services Australia (Medicare, Centrelink)', 'servicesaustralia.gov.au'], ['Australia Post', 'auspost.com.au'], ['Parliament', 'aph.gov.au']],
+      go:  [['Transport for NSW', 'transportnsw.info'], ['PTV Victoria', 'ptv.vic.gov.au'], ['TransLink Queensland', 'translink.com.au'], ['Qantas', 'qantas.com'], ['Greyhound Australia', 'greyhound.com.au']],
+      day: [['ABC news', 'abc.net.au'], ['Bureau of Meteorology', 'bom.gov.au'], ['Woolworths', 'woolworths.com.au'], ['Coles', 'coles.com.au'], ['Gumtree', 'gumtree.com.au'], ['Commonwealth Bank', 'commbank.com.au']],
+      cit: [['Home Affairs (visas and citizenship)', 'homeaffairs.gov.au'], ['Australian citizenship', 'immi.homeaffairs.gov.au', 'https://immi.homeaffairs.gov.au/citizenship'], ['Enrol to vote', 'aec.gov.au'], ['Tax file number', 'ato.gov.au'], ['Medicare enrolment', 'servicesaustralia.gov.au']] },
+
+    { code: 'NZ', flag: '🇳🇿', name: 'New Zealand', em: '111',
+      sos: [['Health NZ', 'info.health.nz'], ['Ministry of Health', 'health.govt.nz'], ['NZ Police', 'police.govt.nz'], ['NZ Red Cross', 'redcross.org.nz'], ['Civil Defence', 'civildefence.govt.nz']],
+      gov: [['NZ Government', 'govt.nz'], ['Inland Revenue (tax)', 'ird.govt.nz'], ['Work and Income', 'workandincome.govt.nz'], ['RealMe (one login)', 'realme.govt.nz'], ['NZ Post', 'nzpost.co.nz'], ['Parliament', 'parliament.nz']],
+      go:  [['Metlink Wellington', 'metlink.org.nz'], ['Auckland Transport', 'at.govt.nz'], ['KiwiRail', 'kiwirail.co.nz'], ['InterCity', 'intercity.co.nz'], ['NZTA (roads)', 'nzta.govt.nz']],
+      day: [['RNZ news', 'rnz.co.nz'], ['MetService weather', 'metservice.com'], ['Woolworths NZ', 'woolworths.co.nz'], ['PAK\'nSAVE', 'paknsave.co.nz'], ['Trade Me', 'trademe.co.nz'], ['ANZ', 'anz.co.nz']],
+      cit: [['Immigration New Zealand', 'immigration.govt.nz'], ['Citizenship (Internal Affairs)', 'dia.govt.nz'], ['Enrol to vote', 'vote.nz'], ['IRD number', 'ird.govt.nz'], ['RealMe (digital identity)', 'realme.govt.nz']] },
+
+    { code: 'JP', flag: '🇯🇵', name: 'Japan', em: '110 police · 119 fire and ambulance',
+      sos: [['Ministry of Health, Labour and Welfare', 'mhlw.go.jp'], ['JMA (weather and earthquakes)', 'jma.go.jp'], ['Japanese Red Cross', 'jrc.or.jp'], ['National Police Agency', 'npa.go.jp'], ['Fire and Disaster Management Agency', 'fdma.go.jp']],
+      gov: [['Japan.go.jp', 'japan.go.jp'], ['e-Gov', 'e-gov.go.jp'], ['National Tax Agency', 'nta.go.jp'], ['Digital Agency (My Number)', 'digital.go.jp'], ['Japan Pension Service', 'nenkin.go.jp']],
+      go:  [['JR East', 'jreast.co.jp'], ['JR Central', 'jr-central.co.jp'], ['Tokyo Metro', 'tokyometro.jp'], ['Navitime', 'navitime.co.jp'], ['Jorudan', 'jorudan.co.jp'], ['JAL', 'jal.co.jp']],
+      day: [['NHK news', 'nhk.or.jp'], ['Rakuten', 'rakuten.co.jp'], ['Amazon Japan', 'amazon.co.jp'], ['Japan Post', 'post.japanpost.jp'], ['Mercari', 'mercari.com']],
+      cit: [['Immigration Services Agency', 'isa.go.jp'], ['Ministry of Foreign Affairs (visas)', 'mofa.go.jp'], ['Ministry of Justice (nationality)', 'moj.go.jp'], ['Digital Agency (My Number)', 'digital.go.jp']] },
+
+    { code: 'KR', flag: '🇰🇷', name: 'South Korea', em: '112 police · 119 fire and ambulance',
+      sos: [['Ministry of Health and Welfare', 'mohw.go.kr'], ['KDCA (disease control)', 'kdca.go.kr'], ['NHIS (health insurance)', 'nhis.or.kr'], ['Police', 'police.go.kr'], ['Korean Red Cross', 'redcross.or.kr']],
+      gov: [['Government24', 'gov.kr'], ['National Tax Service', 'nts.go.kr'], ['National Pension Service', 'nps.or.kr'], ['Work24 (jobs)', 'work24.go.kr'], ['National Assembly', 'assembly.go.kr']],
+      go:  [['Korail', 'letskorail.com'], ['Seoul Metro', 'seoulmetro.co.kr'], ['Naver Map', 'map.naver.com'], ['Kakao Map', 'map.kakao.com'], ['Korean Air', 'koreanair.com']],
+      day: [['KBS news', 'kbs.co.kr'], ['KMA weather', 'kma.go.kr'], ['Naver', 'naver.com'], ['Coupang', 'coupang.com'], ['Korea Post', 'koreapost.go.kr'], ['Daangn', 'daangn.com']],
+      cit: [['HiKorea (visas and residence)', 'hikorea.go.kr'], ['Korea Immigration Service', 'immigration.go.kr'], ['Visa Portal', 'visa.go.kr'], ['Ministry of Justice', 'moj.go.kr']] },
+
+    { code: 'IN', flag: '🇮🇳', name: 'India', em: '112 · 100 police · 102 ambulance · 101 fire',
+      sos: [['Ministry of Health', 'mohfw.gov.in'], ['Ayushman Bharat Digital Mission', 'abdm.gov.in'], ['NDMA (disasters)', 'ndma.gov.in'], ['Indian Red Cross', 'indianredcross.org'], ['IMD (weather)', 'mausam.imd.gov.in']],
+      gov: [['India.gov.in', 'india.gov.in'], ['Income Tax', 'incometax.gov.in'], ['Aadhaar (UIDAI)', 'uidai.gov.in'], ['DigiLocker', 'digilocker.gov.in'], ['EPFO', 'epfindia.gov.in'], ['MyGov', 'mygov.in'], ['Parliament', 'sansad.in']],
+      go:  [['IRCTC (trains)', 'irctc.co.in'], ['Indian Railways', 'indianrailways.gov.in'], ['Delhi Metro', 'delhimetrorail.com'], ['redBus', 'redbus.in'], ['MakeMyTrip', 'makemytrip.com']],
+      day: [['DD News', 'ddnews.gov.in'], ['Flipkart', 'flipkart.com'], ['BigBasket', 'bigbasket.com'], ['India Post', 'indiapost.gov.in'], ['SBI', 'onlinesbi.sbi'], ['NPCI (UPI)', 'npci.org.in']],
+      cit: [['Ministry of Home Affairs (citizenship)', 'mha.gov.in'], ['Indian Visa Online', 'indianvisaonline.gov.in'], ['Passport Seva', 'passportindia.gov.in'], ['Voter Services', 'voters.eci.gov.in'], ['Aadhaar enrolment', 'uidai.gov.in'], ['Bureau of Immigration', 'boi.gov.in']] },
+
+    { code: 'BR', flag: '🇧🇷', name: 'Brazil', em: '190 police · 192 ambulance · 193 fire',
+      sos: [['Ministério da Saúde', 'gov.br', 'https://www.gov.br/saude'], ['Cruz Vermelha', 'cruzvermelha.org.br'], ['Polícia Federal', 'gov.br', 'https://www.gov.br/pf'], ['INMET (weather)', 'inmet.gov.br']],
+      gov: [['Gov.br', 'gov.br'], ['Receita Federal (tax)', 'gov.br', 'https://www.gov.br/receitafederal'], ['Meu INSS', 'meu.inss.gov.br'], ['Correios', 'correios.com.br'], ['Câmara dos Deputados', 'camara.leg.br']],
+      go:  [['Moovit', 'moovitapp.com'], ['Metrô São Paulo', 'metro.sp.gov.br'], ['CPTM', 'cptm.sp.gov.br'], ['Buser', 'buser.com.br'], ['LATAM', 'latamairlines.com'], ['Waze', 'waze.com']],
+      day: [['G1 news', 'g1.globo.com'], ['Mercado Livre', 'mercadolivre.com.br'], ['Magazine Luiza', 'magazineluiza.com.br'], ['Nubank', 'nubank.com.br'], ['OLX', 'olx.com.br']],
+      cit: [['Polícia Federal (visas, residence)', 'gov.br', 'https://www.gov.br/pf'], ['Ministry of Justice (naturalisation)', 'gov.br', 'https://www.gov.br/mj'], ['CPF (tax number)', 'gov.br', 'https://www.gov.br/receitafederal'], ['Itamaraty (consular services)', 'gov.br', 'https://www.gov.br/mre'], ['Register to vote', 'tse.jus.br']] },
+
+    { code: 'MX', flag: '🇲🇽', name: 'Mexico', em: '911',
+      sos: [['Secretaría de Salud', 'gob.mx', 'https://www.gob.mx/salud'], ['IMSS', 'imss.gob.mx'], ['Cruz Roja Mexicana', 'cruzrojamexicana.org.mx'], ['CENAPRED (civil protection)', 'cenapred.unam.mx'], ['SMN (weather)', 'smn.conagua.gob.mx']],
+      gov: [['Gob.mx', 'gob.mx'], ['SAT (tax)', 'sat.gob.mx'], ['CURP', 'gob.mx', 'https://www.gob.mx/curp'], ['Correos de México', 'correosdemexico.gob.mx'], ['Cámara de Diputados', 'diputados.gob.mx']],
+      go:  [['ADO (coaches)', 'ado.com.mx'], ['Metro CDMX', 'metro.cdmx.gob.mx'], ['Metrobús', 'metrobus.cdmx.gob.mx'], ['Aeroméxico', 'aeromexico.com'], ['Google Maps', 'maps.google.com']],
+      day: [['El Universal', 'eluniversal.com.mx'], ['Walmart México', 'walmart.com.mx'], ['Mercado Libre', 'mercadolibre.com.mx'], ['OXXO', 'oxxo.com'], ['BBVA México', 'bbva.mx']],
+      cit: [['INM (National Migration Institute)', 'inm.gob.mx'], ['SRE (visas and nationality)', 'gob.mx', 'https://www.gob.mx/sre'], ['CURP (population ID)', 'gob.mx', 'https://www.gob.mx/curp'], ['INE (voter ID)', 'ine.mx']] },
+
+    { code: 'ZA', flag: '🇿🇦', name: 'South Africa', em: '112 from a mobile · 10111 police · 10177 ambulance',
+      sos: [['Department of Health', 'health.gov.za'], ['NICD', 'nicd.ac.za'], ['SAPS (police)', 'saps.gov.za'], ['Red Cross', 'redcross.org.za'], ['SA Weather Service', 'weathersa.co.za']],
+      gov: [['SA Government', 'gov.za'], ['SARS (tax)', 'sars.gov.za'], ['SASSA (social grants)', 'sassa.gov.za'], ['Home Affairs', 'dha.gov.za'], ['SA Post Office', 'postoffice.co.za'], ['Parliament', 'parliament.gov.za']],
+      go:  [['Gautrain', 'gautrain.co.za'], ['Intercape (coaches)', 'intercape.co.za'], ['PRASA', 'prasa.com'], ['FlySafair', 'flysafair.co.za'], ['Google Maps', 'maps.google.com']],
+      day: [['News24', 'news24.com'], ['Shoprite', 'shoprite.co.za'], ['Pick n Pay', 'pnp.co.za'], ['Takealot', 'takealot.com'], ['FNB', 'fnb.co.za'], ['Gumtree', 'gumtree.co.za']],
+      cit: [['Home Affairs (visas, citizenship, ID)', 'dha.gov.za'], ['eHome Affairs', 'ehome.dha.gov.za'], ['SARS (tax number)', 'sars.gov.za'], ['Register to vote', 'elections.org.za']] },
+
+    { code: 'AE', flag: '🇦🇪', name: 'United Arab Emirates', em: '999 police · 998 ambulance · 997 fire · 112',
+      sos: [['MOHAP (health ministry)', 'mohap.gov.ae'], ['Dubai Health Authority', 'dha.gov.ae'], ['Dubai Police', 'dubaipolice.gov.ae'], ['Emirates Red Crescent', 'rcuae.ae'], ['National Centre of Meteorology', 'ncm.gov.ae']],
+      gov: [['u.ae (government portal)', 'u.ae'], ['UAE Pass (one login)', 'uaepass.ae'], ['Federal Tax Authority', 'tax.gov.ae'], ['Ministry of Human Resources', 'mohre.gov.ae'], ['Emirates Post', 'emiratespost.ae']],
+      go:  [['Dubai RTA', 'rta.ae'], ['Etihad Rail', 'etihadrail.ae'], ['Emirates', 'emirates.com'], ['Etihad Airways', 'etihad.com'], ['Careem', 'careem.com']],
+      day: [['The National', 'thenationalnews.com'], ['Noon', 'noon.com'], ['Carrefour UAE', 'carrefouruae.com'], ['Lulu', 'luluhypermarket.com'], ['Emirates NBD', 'emiratesnbd.com']],
+      cit: [['ICP (identity, residency and borders)', 'icp.gov.ae'], ['GDRFA Dubai (residency)', 'gdrfad.gov.ae'], ['UAE Pass (digital identity)', 'uaepass.ae'], ['Visas (u.ae)', 'u.ae']] },
+
+    { code: 'TR', flag: '🇹🇷', name: 'Türkiye', em: '112',
+      sos: [['Ministry of Health', 'saglik.gov.tr'], ['e-Nabız (health record)', 'enabiz.gov.tr'], ['AFAD (disasters)', 'afad.gov.tr'], ['Kızılay (Red Crescent)', 'kizilay.org.tr'], ['MGM (weather)', 'mgm.gov.tr']],
+      gov: [['e-Devlet', 'turkiye.gov.tr'], ['GİB (tax)', 'gib.gov.tr'], ['SGK (social security)', 'sgk.gov.tr'], ['İŞKUR (jobs)', 'iskur.gov.tr'], ['PTT (post)', 'ptt.gov.tr'], ['TBMM (parliament)', 'tbmm.gov.tr']],
+      go:  [['TCDD Taşımacılık (trains)', 'tcddtasimacilik.gov.tr'], ['İETT Istanbul', 'iett.istanbul'], ['Turkish Airlines', 'turkishairlines.com'], ['Obilet (coaches)', 'obilet.com'], ['Moovit', 'moovitapp.com']],
+      day: [['TRT Haber', 'trthaber.com'], ['Migros', 'migros.com.tr'], ['BİM', 'bim.com.tr'], ['Trendyol', 'trendyol.com'], ['Hepsiburada', 'hepsiburada.com'], ['Sahibinden', 'sahibinden.com']],
+      cit: [['Presidency of Migration Management', 'goc.gov.tr'], ['e-Devlet (digital services)', 'turkiye.gov.tr'], ['Population and Citizenship Affairs', 'nvi.gov.tr'], ['e-Visa', 'evisa.gov.tr']] },
+
+    { code: 'UA', flag: '🇺🇦', name: 'Ukraine', em: '112 · 101 fire · 102 police · 103 ambulance',
+      sos: [['Ministry of Health', 'moz.gov.ua'], ['Public Health Center', 'phc.org.ua'], ['State Emergency Service', 'dsns.gov.ua'], ['Red Cross', 'redcross.org.ua'], ['Air alerts map', 'alerts.in.ua'], ['National Police', 'npu.gov.ua']],
+      gov: [['Diia', 'diia.gov.ua'], ['Cabinet of Ministers', 'kmu.gov.ua'], ['State Tax Service', 'tax.gov.ua'], ['Pension Fund', 'pfu.gov.ua'], ['Ukrposhta', 'ukrposhta.ua'], ['Verkhovna Rada', 'rada.gov.ua']],
+      go:  [['Ukrzaliznytsia (railways)', 'uz.gov.ua'], ['Kyiv Digital', 'kyivdigital.ua'], ['FlixBus', 'flixbus.ua'], ['Google Maps', 'maps.google.com']],
+      day: [['Suspilne news', 'suspilne.media'], ['Weather (Hydrometcentre)', 'meteo.gov.ua'], ['Silpo', 'silpo.ua'], ['ATB', 'atbmarket.com'], ['OLX', 'olx.ua'], ['Nova Poshta', 'novaposhta.ua'], ['PrivatBank', 'privatbank.ua']],
+      cit: [['State Migration Service', 'dmsu.gov.ua'], ['Diia (digital documents)', 'diia.gov.ua'], ['Ministry of Foreign Affairs (consular services)', 'mfa.gov.ua']] },
+
+    { code: 'RO', flag: '🇷🇴', name: 'Romania', em: '112',
+      sos: [['Ministry of Health', 'ms.ro'], ['Red Cross', 'crucearosie.ro'], ['Police', 'politiaromana.ro'], ['IGSU (emergency inspectorate)', 'igsu.ro'], ['ANM (weather)', 'meteoromania.ro'], ['CNAS (health insurance)', 'cnas.ro']],
+      gov: [['Gov.ro', 'gov.ro'], ['ANAF (tax)', 'anaf.ro'], ['Ghișeul.ro (pay taxes online)', 'ghiseul.ro'], ['CNPP (pensions)', 'cnpp.ro'], ['Poșta Română', 'posta-romana.ro'], ['Parliament', 'cdep.ro']],
+      go:  [['CFR Călători (trains)', 'cfrcalatori.ro'], ['Bucharest Metro', 'metrorex.ro'], ['STB Bucharest', 'stb.ro'], ['Tarom', 'tarom.ro'], ['Autogari (coaches)', 'autogari.ro']],
+      day: [['Digi24 news', 'digi24.ro'], ['Kaufland', 'kaufland.ro'], ['Carrefour', 'carrefour.ro'], ['eMAG', 'emag.ro'], ['OLX', 'olx.ro'], ['BCR', 'bcr.ro']],
+      cit: [['General Inspectorate for Immigration', 'igi.mai.gov.ro'], ['Ministry of Foreign Affairs (visas)', 'mae.ro'], ['National Authority for Citizenship', 'cetatenie.just.ro']] },
+
+    { code: 'HU', flag: '🇭🇺', name: 'Hungary', em: '112',
+      sos: [['NNGYK (public health)', 'nnk.gov.hu'], ['EESZT (health record)', 'eeszt.gov.hu'], ['Police', 'police.hu'], ['Hungarian Red Cross', 'voroskereszt.hu'], ['Disaster management', 'katasztrofavedelem.hu'], ['HungaroMet (weather)', 'met.hu']],
+      gov: [['Magyarország.hu', 'magyarorszag.hu'], ['NAV (tax)', 'nav.gov.hu'], ['Magyar Államkincstár', 'allamkincstar.gov.hu'], ['Magyar Posta', 'posta.hu'], ['Parliament', 'parlament.hu']],
+      go:  [['MÁV (trains)', 'mav.hu'], ['BKK Budapest', 'bkk.hu'], ['Volánbusz', 'volanbusz.hu'], ['FlixBus', 'flixbus.hu'], ['Wizz Air', 'wizzair.com']],
+      day: [['Híradó news', 'hirado.hu'], ['Tesco', 'tesco.hu'], ['Spar', 'spar.hu'], ['Jófogás', 'jofogas.hu'], ['OTP Bank', 'otpbank.hu']],
+      cit: [['Immigration Office', 'oif.gov.hu'], ['Consular Service (visas)', 'konzuliszolgalat.kormany.hu'], ['Magyarország.hu (digital identity)', 'magyarorszag.hu'], ['Government (citizenship)', 'kormany.hu']] },
+
     { code: 'EU', flag: '🇪🇺', name: 'European Union', em: '112 works in every EU country',
       sos: [['Your Europe (health abroad)', 'europa.eu', 'https://europa.eu/youreurope/'], ['European Centre for Disease Control', 'ecdc.europa.eu'], ['EU Travel', 'travel-europe.europa.eu']],
       gov: [['Europa (EU portal)', 'europa.eu'], ['EUR-Lex (EU law)', 'eur-lex.europa.eu'], ['European Parliament', 'europarl.europa.eu'], ['Eurostat', 'ec.europa.eu', 'https://ec.europa.eu/eurostat'], ['Europass (CV and skills)', 'europass.europa.eu']],
@@ -322,6 +427,31 @@
   function reject(rec) { return fb().then(function (f) { return f.db.ref('links/suggestions/' + rec.uid + '/' + rec.id).remove(); }); }
   function unapprove(id) { return fb().then(function (f) { return f.db.ref('links/approved/' + id).remove(); }); }
 
+
+  // ── link health ──
+  // embed/links-status.json is written every week by tools/check-links.mjs (.github/workflows/check-links.yml).
+  // Links listed there as down are shown grey and cannot be opened: the list shows the truth.
+  var down = {};            // address -> reason
+  var downDate = '';
+  var statusP = null;
+  function loadStatus() {
+    if (statusP) return statusP;
+    statusP = fetch(HUB + 'embed/links-status.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.down && typeof j.down === 'object') { down = j.down; downDate = String(j.checked || ''); }
+      return Object.keys(down).length;
+    }).catch(function () { return 0; });
+    return statusP;
+  }
+  // can this address be reached at all? (a wrong or non-existent site fails; a page that answers 404 cannot be told apart
+  // from here, which is what the weekly check is for). Resolves true when unsure, so a bad connection never blocks anyone.
+  function probe(href) {
+    if (typeof fetch !== 'function' || (navigator.onLine === false)) return Promise.resolve(true);
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
+    return fetch(href, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function () { clearTimeout(timer); return true; }, function (e) { clearTimeout(timer); return !!(e && e.name === 'AbortError'); }); // a slow answer counts as alive; only a failed connection or unknown site is refused
+  }
+
   // ── building blocks ──
   var openLink = function (href) { window.open(href, '_blank', 'noopener'); };
 
@@ -329,6 +459,11 @@
   function chip(name, dom, href, opts) {
     var b = el('button', 'rvl-chip'); b.type = 'button';
     b.title = name; b.setAttribute('aria-label', name + ' (opens in a new tab)');
+    if (down[href]) {
+      b.classList.add('rvl-down'); b.disabled = true;
+      b.title = name + ' — not working right now' + (downDate ? ' (checked ' + downDate + ')' : '');
+      b.setAttribute('aria-label', name + ' (not working right now)');
+    }
     var ico = el('span', 'rvl-fav');
     var img = document.createElement('img');
     img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
@@ -413,6 +548,8 @@
       '.rvl-chip{display:flex;align-items:center;gap:7px;min-width:0;min-height:38px;padding:4px 7px;background:#101417;border:1px solid #1f3a26;',
       'border-radius:9px;color:#cfe;font:11px ui-monospace,monospace;text-align:left;cursor:pointer}',
       '.rvl-chip:hover,.rvl-chip:focus-visible{background:#052;border-color:#00ff41;outline:none;color:#fff}',
+      '.rvl-chip.rvl-down{filter:grayscale(1);opacity:.45;cursor:not-allowed;border-style:dashed;color:#889}',
+      '.rvl-chip.rvl-down .rvl-nm{text-decoration:line-through}',
       '.rvl-fav{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;border-radius:5px;background:#0b0d0e;color:#9ab;font-weight:900;font-size:12px}',
       '.rvl-fav img{width:20px;height:20px;border-radius:4px;object-fit:contain;pointer-events:none}',
       '.rvl-nm{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2;overflow-wrap:anywhere}',
@@ -450,6 +587,15 @@
     form.addEventListener('click', function (e) { e.stopPropagation(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var href = safeUrl(ad.value);
+      if (!href) { msg.textContent = 'That is not a web address. Try something like example.com'; msg.className = 'rvl-msg bad'; return; }
+      go.disabled = true; msg.textContent = 'Checking that the site answers…'; msg.className = 'rvl-msg';
+      probe(href).then(function (alive) {
+        go.disabled = false;
+        if (!alive) { msg.textContent = 'That site does not answer, so it is not added. Check the spelling.'; msg.className = 'rvl-msg bad'; return; }
+        finishAdd();
+      });
+      function finishAdd() {
       var r = addMine(nm.value, ad.value, cs.value, cs.value ? ks.value : '');
       msg.textContent = r.ok ? '✔ Added.' : r.error;
       msg.className = 'rvl-msg ' + (r.ok ? 'ok' : 'bad');
@@ -461,6 +607,7 @@
           suggest(sn, su, sc, sk).then(function () { msg.textContent = '✔ Added, and suggested for everyone. Thank you!'; sgBox.checked = false; },
             function (err) { msg.textContent = '✔ Added here. Could not send the suggestion: ' + (err && err.message || 'try again later'); msg.className = 'rvl-msg bad'; });
         }
+      }
       }
     });
     return form;
@@ -515,6 +662,8 @@
             row.appendChild(el('div', 'lp-sub', (cn ? cn.flag + ' ' + cn.name : rec.c) + ' · ' + (ck ? ck[1] + ' ' + ck[2] : rec.k)));
             row.appendChild(chip(rec.n, hostOf(rec.u), rec.u));
             row.appendChild(el('div', 'lp-sub', rec.u));
+            var pr = el('div', 'lp-sub', 'Checking the address…'); row.appendChild(pr);
+            probe(rec.u).then(function (alive) { pr.textContent = alive ? '✔ The site answers.' : '✖ The site does not answer: do not approve.'; });
             var ok = el('button', 'lp-btn lp-gold', 'Approve'); ok.type = 'button';
             var no = el('button', 'lp-btn', 'Reject'); no.type = 'button';
             ok.addEventListener('click', function () { ok.disabled = no.disabled = true; approve(rec).then(function () { row.remove(); loadCommunity().then(renderList); }, function (e) { info.textContent = 'Could not approve: ' + e.message; ok.disabled = no.disabled = false; }); });
@@ -610,12 +759,13 @@
     closeAll.addEventListener('click', function () { openSet = {}; wanted = '-'; renderList(); });
     renderMine(); renderList(); renderAdmin();
     loadCommunity().then(function (n) { if (n) { renderList(); renderCit(); } });
+    loadStatus().then(function (n) { if (n) { renderList(); renderCit(); renderMine(); } });
     if (location.hash === '#add') setTimeout(function () { var f = form.querySelector('input'); if (f) f.focus(); }, 50);
   }
 
   window.rvLinks = {
     version: VERSION, countries: COUNTRIES, cats: CATS,
-    fillCountry: fillCountry, fillCitizen: fillCitizen, loadCommunity: loadCommunity, suggest: suggest, approve: approve, reject: reject, pending: pending, adminState: adminState, fillMine: fillMine, mountPage: mountPage, ensureStyle: ensureStyle,
+    fillCountry: fillCountry, loadStatus: loadStatus, probe: probe, isDown: function (h) { return !!down[h]; }, fillCitizen: fillCitizen, loadCommunity: loadCommunity, suggest: suggest, approve: approve, reject: reject, pending: pending, adminState: adminState, fillMine: fillMine, mountPage: mountPage, ensureStyle: ensureStyle,
     getMine: getMine, addMine: addMine, addForm: addForm, removeMine: removeMine, replaceMine: replaceMine, safeUrl: safeUrl
   };
 })();
