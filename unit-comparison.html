@@ -45,13 +45,41 @@ a{color:#7ecbff}details{margin:6px 0}summary{cursor:pointer;font-weight:600}
 .moved{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .moved .btn{text-decoration:none;display:inline-block}
 @media(max-width:420px){.pgrid{grid-template-columns:repeat(2,1fr);gap:6px}.pcard{padding:8px 4px}.pcard canvas{width:120px;height:120px}.ptime{font-size:1.1rem}.bar .n{width:100px}.cmp .bar .n{width:76px}.pcard h3,.cmp .bar .n{white-space:nowrap}}
+
+/* 📅 planet dates and 🎂 birthday calculator */
+.pdform{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.pdbox{background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:10px}
+.pdbox h4{margin:0 0 6px;font-size:1rem}
+.pdbox label{display:block;font-size:.8rem;color:var(--dim);margin:6px 0 2px}
+.pdbox .two{display:grid;grid-template-columns:3fr 2fr;gap:6px}
+.pdbox.pa{border-color:#ffd23f88}.pdbox.pb{border-color:#7ecbff88}
+.pdrow{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:#0c0e13}
+.pdh{font-weight:700;margin-bottom:4px}
+.pdline{display:flex;align-items:center;gap:8px;margin:3px 0;flex-wrap:wrap}
+.pdwho{width:92px;flex:none;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdline .track{flex:1;min-width:80px;height:14px;background:#12151c;border-radius:6px;display:flex}
+.pdline .b{display:block;height:100%;border-radius:6px}
+.pa{--c:#ffd23f}.pb{--c:#7ecbff}
+.pdwho.pa{color:#ffd23f}.pdwho.pb{color:#7ecbff}
+.pdline .b.pa{background:#ffd23f}.pdline .b.pb{background:#7ecbff}
+.pdline .v{font-size:.82rem;min-width:0}
+.pddiff{margin-top:4px;font-size:.85rem;color:var(--dim)}
+.pdwarn{background:#2a1010;border:1px solid #6a2a2a;border-radius:10px;padding:8px 10px}
+.bdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:8px}
+.bdcard{background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.bdcard h4{margin:0 0 4px;font-size:1rem}.bdage{margin-bottom:2px}
+.bdcard.hot{border-color:var(--acc);background:#1d1a0b}
+.bdtag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;background:#2a2408;border:1px solid var(--acc);color:var(--acc);margin-left:4px}
+.bdsoon{margin:8px 0}
+.pdbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pdbtns .btn{margin:0}
+@media(max-width:700px){.pdform{grid-template-columns:1fr}.pdwho{width:100%}}
 </style></head><body>
 <header><h1>⚖️ Unit Comparison</h1><p>🪐 Planet clocks and day and year lengths, plus 🌍 world economies, side by side.</p></header>
-<nav><button data-t="planets" class="on">🪐 Planets</button><button data-t="world">🌍 World economies</button><a class="navlink" href="popcoin/?v=20261214-2#crypto">🍿 Crypto and watch wallet →</a></nav>
+<nav><button data-t="planets" class="on">🪐 Planets</button><button data-t="world">🌍 World economies</button><a class="navlink" href="popcoin/?v=20261215-1#crypto">🍿 Crypto and watch wallet →</a></nav>
 
 <section id="planets" class="on">
  <div class="note moved"><div>🪙 <b>Coins, the top 20 crypto and the watch-only wallet moved</b> to the FAKE popCornCoin Wallet, under "REAL crypto (watch only)". Your saved watch list is still there.</div>
-  <a class="btn" href="popcoin/?v=20261214-2#crypto">🍿 Open crypto in the wallet</a></div>
+  <a class="btn" href="popcoin/?v=20261215-1#crypto">🍿 Open crypto in the wallet</a></div>
 
  <div class="ctl">
   <label for="speed">⏩ Time speed: <b id="speedTxt">real time (1×)</b></label>
@@ -74,6 +102,37 @@ a{color:#7ecbff}details{margin:6px 0}summary{cursor:pointer;font-weight:600}
   <p class="dim" id="cmpHint"></p>
   <div id="cmpBars"></div>
  </div>
+
+ <div class="card" id="pdcard" style="margin-top:14px">
+  <h3 style="margin:0">📅 Compare two dates on every planet</h3>
+  <p class="dim" style="margin:4px 0 0">Pick two start dates, for example two birthdays, and an end date. You will see how many years and days passed on each world, side by side. Your choices are remembered on this device.</p>
+  <div class="pdform">
+   <div class="pdbox pa"><h4>🟡 Start date A</h4>
+    <label for="pdALabel">Name (optional)</label><input id="pdALabel" type="text" maxlength="30" placeholder="Person A" autocomplete="off">
+    <div class="two"><div><label for="pdADate">Date</label><input id="pdADate" type="date"></div><div><label for="pdATime">Time (optional)</label><input id="pdATime" type="time"></div></div></div>
+   <div class="pdbox pb"><h4>🔵 Start date B</h4>
+    <label for="pdBLabel">Name (optional)</label><input id="pdBLabel" type="text" maxlength="30" placeholder="Person B" autocomplete="off">
+    <div class="two"><div><label for="pdBDate">Date</label><input id="pdBDate" type="date"></div><div><label for="pdBTime">Time (optional)</label><input id="pdBTime" type="time"></div></div></div>
+   <div class="pdbox"><h4>🏁 End date</h4>
+    <label>&nbsp;</label><div class="pdbtns"><button class="btn" id="pdNowBtn" type="button">⏱️ Now</button><span class="dim" id="pdEndNote"></span></div>
+    <div class="two"><div><label for="pdEndDate">Date</label><input id="pdEndDate" type="date"></div><div><label for="pdEndTime">Time</label><input id="pdEndTime" type="time"></div></div></div>
+  </div>
+  <div class="pdbtns"><button class="btn" id="pdExample" type="button">✨ Try an example</button><button class="btn" id="pdClear" type="button">🧹 Clear my dates</button>
+   <span class="dim">Bars show:</span><span class="seg" id="pdUnitSeg"><button data-u="years" class="on" type="button">🔁 Years</button><button data-u="days" type="button">☀️ Days</button></span></div>
+  <div id="pdOut" aria-live="polite"></div>
+ </div>
+
+ <div class="card" id="bdcard" style="margin-top:14px">
+  <h3 style="margin:0">🎂 Alternative birthday calculator</h3>
+  <p class="dim" style="margin:4px 0 0">How old are you on every planet, and when is your next birthday there? Ages are counted up to the end date above, which is today unless you change it.</p>
+  <div class="pdform" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+   <div class="pdbox"><label for="bdLabel">Name (optional)</label><input id="bdLabel" type="text" maxlength="30" placeholder="You" autocomplete="off"></div>
+   <div class="pdbox"><div class="two"><div><label for="bdDate">Birth date</label><input id="bdDate" type="date"></div><div><label for="bdTime">Time (optional)</label><input id="bdTime" type="time"></div></div></div>
+  </div>
+  <div class="pdbtns"><button class="btn" id="bdUseA" type="button">⬆️ Use date A</button><button class="btn" id="bdUseB" type="button">⬆️ Use date B</button></div>
+  <div id="bdOut" aria-live="polite"></div>
+ </div>
+
  <p class="dim">Source: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA National Space Science Data Center, Planetary Fact Sheet</a> (solar day = "Length of Day", year = sidereal orbital period). Mars clock: Mars Coordinated Time, from the Mars24 algorithm (Allison and McEwen). Other worlds have no official time zones, so their clocks start at noon on 1 January 2000 and count local days from there, just to compare speeds. The year progress is counted the same way and is approximate.</p>
 </section>
 
@@ -91,7 +150,7 @@ a{color:#7ecbff}details{margin:6px 0}summary{cursor:pointer;font-weight:600}
  <p class="dim">Source: World Bank open data, latest year available for each country (year shown beside each value).</p>
 </section>
 
-<script src="unit-comparison/planets.js?v=20261214-2"></script>
+<script src="unit-comparison/planets.js?v=20261215-1"></script>
 <script>
 const $=s=>document.querySelector(s);
 function showTab(t){document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));const b=document.querySelector('nav button[data-t="'+t+'"]');if(b)b.classList.add('on');$('#'+t).classList.add('on');if(t==='world')loadWorld();}
@@ -213,4 +272,6 @@ drawBars();
 window.UC_PLANET_STATE=()=>({sim,speed,paused});
 })();
 if(location.hash==='#world')showTab('world');
-</script></body></html>
+</script>
+<script src="unit-comparison/planet-dates.js?v=20261215-1"></script>
+</body></html>
