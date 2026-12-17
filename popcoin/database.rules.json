@@ -2,6 +2,38 @@
   "rules": {
     ".read": false,
     ".write": false,
+    "links": {
+      "admins": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      },
+      "approved": {
+        ".read": "auth != null",
+        "$id": {
+          ".write": "auth != null && root.child('links').child('admins').child(auth.uid).val() === true",
+          ".validate": "newData.hasChildren(['n', 'u', 'c', 'k']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 60 && newData.child('u').isString() && newData.child('u').val().matches(/^https?:\\/\\/[^ ]{4,300}$/) && newData.child('c').isString() && newData.child('c').val().length === 2 && newData.child('k').isString() && newData.child('k').val().matches(/^(sos|gov|go|day|cit)$/)"
+        }
+      },
+      "suggestions": {
+        ".read": "auth != null && root.child('links').child('admins').child(auth.uid).val() === true",
+        "$uid": {
+          "$id": {
+            ".write": "auth != null && ((auth.uid === $uid && !data.exists() && newData.exists() && (!root.child('links').child('last').child($uid).exists() || now - root.child('links').child('last').child($uid).val() >= 60000)) || (!newData.exists() && (auth.uid === $uid || root.child('links').child('admins').child(auth.uid).val() === true)))",
+            ".validate": "newData.hasChildren(['n', 'u', 'c', 'k', 'at']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 60 && newData.child('u').isString() && newData.child('u').val().matches(/^https?:\\/\\/[^ ]{4,300}$/) && newData.child('c').isString() && newData.child('c').val().length === 2 && newData.child('k').isString() && newData.child('k').val().matches(/^(sos|gov|go|day|cit)$/) && newData.child('at').val() === now",
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "last": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isNumber() && newData.val() === now && (!data.exists() || now - data.val() >= 60000)"
+        }
+      }
+    },
     "popcoin": {
       "names": {
         ".read": "auth != null",

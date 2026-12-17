@@ -82,6 +82,7 @@
     rrdict:     { icon: '📖', title: 'RR Dictionary', src: 'rr-dictionary/rr-dictionary.html', w: 900, h: 680 },
     owe1:       { icon: '🧾', title: 'Peoples Bank — Ownings Only', src: 'owe2owe1.html', w: 800, h: 680 },
     player:     { icon: '🎬', title: 'RudVentur Player — double-language subtitles', src: 'media-player/index.html', w: 900, h: 700 },
+    links:      { icon: '🔗', title: 'Links by country', src: 'links.html', w: 900, h: 700 },
     owe2:       { icon: '🤝', title: 'Lending System — The File You Own', src: 'owe2owe2.html', w: 800, h: 680 }
   };
   // The notch menu (top-left). To add a link: add it to APPS above (icon, title, src),
@@ -314,6 +315,13 @@
     '.rvd-win:fullscreen{border:0;border-radius:0}',
     '@media (max-width:640px){#rvd-notch{font-size:11px;padding:6px 10px}.rvd-cbtn{width:42px;height:42px;font-size:19px}',
     '#rvd-start{padding:0 8px}}',
+    /* search by us */
+    '#rvd-menu .rvd-search{padding:4px 4px 6px}',
+    '#rvd-menu .rvd-search input{width:100%;min-height:40px;padding:8px 10px;background:#0b0d0e;color:#cfe;border:1px solid #1f3a26;border-radius:10px;font:13px ui-monospace,monospace}',
+    '#rvd-menu .rvd-search input:focus{outline:none;border-color:var(--rvd-neon)}',
+    '#rvd-menu .rvd-sres{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:5px;padding:6px 0 2px}',
+    '#rvd-menu .rvd-sres .rvl-chip.rvd-own{border-color:#6b5a14;background:#17140a}',
+    '#rvd-menu .rvd-sres .rvd-sinfo{grid-column:1/-1;color:#789;font:11px ui-monospace,monospace;padding:2px 4px}',
     /* icon grids inside the notch menu */
     '.rvd-iconbox .rvd-sec,#rvd-menu .rvd-sec{padding:4px 6px 0;color:#4a6;font-size:15px;line-height:1}',
     '.rvd-iconbox .rvd-grid,#rvd-menu .rvd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;padding:6px 4px 8px}',
@@ -656,6 +664,97 @@
       g.addEventListener('click', function (e) { e.stopPropagation(); g.classList.toggle('open'); sub.classList.toggle('open'); });
       return [g, sub];
     }
+    // 🔎 search by us: one box over every service of the site, every icon menu and every country link
+    var sbox = el('div', 'rvd-search');
+    var sin = el('input'); sin.type = 'search'; sin.placeholder = '🔎 Search every service and link…';
+    sin.setAttribute('aria-label', 'Search every service and link'); sin.autocomplete = 'off';
+    var sres = el('div', 'rvd-sres');
+    ex(sin, 'Searches all RudVentur services, the icon menus and the links of every country, so you do not need a search engine. Try: tax poland, bank, train, visa.');
+    sbox.appendChild(sin); sbox.appendChild(sres);
+    sbox.addEventListener('click', function (e) { e.stopPropagation(); });
+    menu.appendChild(sbox);
+    var sidx = null;
+    var SECTION_WORDS = { sos: 'emergency health', gov: 'government tax', go: 'transport maps travel', day: 'everyday', cit: 'citizen register visa residence citizenship' };
+    function isOwn(a) { return !/^https?:/.test(a.src) || /rudventur\.github\.io/.test(a.src) || a.via; }
+    function buildIndex() {
+      var seen = {}, out = [];
+      Object.keys(APPS).forEach(function (id) {
+        var a = APPS[id]; if (a.tab && !isOwn(a)) return;
+        out.push({ n: a.title, h: (a.title + ' ' + id + ' rudventur').toLowerCase(), own: isOwn(a), icon: a.icon, id: id });
+        seen['app:' + id] = 1;
+      });
+      ICONSETS.forEach(function (set) {
+        var label = set[0].replace(/^\S+\s/, '');
+        set[1].forEach(function (sec) { sec[1].forEach(function (it) {
+          if (typeof it === 'string') return;
+          var href = it[2] || ('https://' + it[1] + '/'); if (seen[href]) return; seen[href] = 1;
+          out.push({ n: it[0], h: (it[0] + ' ' + it[1] + ' ' + label).toLowerCase(), href: href, dom: it[1] });
+        }); });
+      });
+      if (window.rvLinks) {
+        rvLinks.countries.forEach(function (c) {
+          rvLinks.cats.forEach(function (cat) {
+            (c[cat[0]] || []).forEach(function (it) {
+              var href = it[2] || ('https://' + it[1] + '/'); if (seen[href]) return; seen[href] = 1;
+              out.push({ n: it[0], h: (it[0] + ' ' + it[1] + ' ' + c.name + ' ' + c.code + ' ' + SECTION_WORDS[cat[0]]).toLowerCase(), href: href, dom: it[1], tag: c.flag });
+            });
+          });
+        });
+        rvLinks.getMine().forEach(function (m) {
+          if (seen[m.u]) return; seen[m.u] = 1;
+          var host = ''; try { host = new URL(m.u).hostname; } catch (e) {}
+          out.push({ n: m.n, h: (m.n + ' ' + host + ' my').toLowerCase(), href: m.u, dom: host, tag: '⭐' });
+        });
+      }
+      return out;
+    }
+    function resChip(r) {
+      var b = el('button', 'rvl-chip' + (r.own ? ' rvd-own' : '')); b.type = 'button';
+      b.title = r.n; b.setAttribute('aria-label', r.n);
+      var ico = el('span', 'rvl-fav');
+      if (r.icon) ico.textContent = r.icon;
+      else {
+        var img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+        img.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(r.dom);
+        img.addEventListener('error', function () { img.remove(); ico.textContent = r.n.charAt(0); });
+        ico.appendChild(img);
+      }
+      b.appendChild(ico); b.appendChild(el('span', 'rvl-nm', (r.tag ? r.tag + ' ' : '') + r.n));
+      if (r.href && window.rvLinks && rvLinks.isDown(r.href)) { b.classList.add('rvl-down'); b.disabled = true; b.title = r.n + ' — not working right now'; }
+      b.addEventListener('click', function () { closeNotch(); if (r.id) open(r.id); else realTab(r.href); });
+      return b;
+    }
+    function runSearch() {
+      var q = sin.value.trim().toLowerCase();
+      sres.textContent = '';
+      if (!q) return;
+      if (!window.rvLinks) { sres.appendChild(el('div', 'rvd-sinfo', 'Loading the links…')); return; }
+      rvLinks.ensureStyle();
+      var toks = q.split(/\s+/);
+      var hits = sidx.filter(function (r) { return toks.every(function (t) { return r.h.indexOf(t) >= 0; }); });
+      function inName(r) { var n = r.n.toLowerCase(); return toks.filter(function (t) { return n.indexOf(t) >= 0; }).length; }
+      hits.sort(function (a, b) {
+        return (b.own ? 1 : 0) - (a.own ? 1 : 0) || inName(b) - inName(a) ||
+          (b.n.toLowerCase().indexOf(toks[0]) === 0 ? 1 : 0) - (a.n.toLowerCase().indexOf(toks[0]) === 0 ? 1 : 0);
+      });
+      hits.slice(0, 40).forEach(function (r) { sres.appendChild(resChip(r)); });
+      sres.appendChild(el('div', 'rvd-sinfo', hits.length ? (hits.length > 40 ? 'Showing 40 of ' + hits.length + '. Add a word to narrow it down.' : hits.length + ' found.') : 'Nothing found here yet.'));
+      var web = resChip({ n: 'Not here? Search the web for “' + sin.value.trim().slice(0, 40) + '”', h: '', dom: 'duckduckgo.com', href: 'https://duckduckgo.com/?q=' + encodeURIComponent(sin.value.trim()) });
+      web.classList.add('rvd-web'); sres.appendChild(web);
+    }
+    var stimer = 0;
+    sin.addEventListener('focus', function () {
+      if (sidx) return;
+      sidx = buildIndex();                       // our services and the icon menus at once
+      withLinks(function () { sidx = buildIndex(); if (sin.value.trim()) runSearch(); rvLinks.loadStatus().then(function () { if (sin.value.trim()) runSearch(); }); });
+    });
+    sin.addEventListener('input', function () { clearTimeout(stimer); stimer = setTimeout(function () { if (!sidx) sidx = buildIndex(); runSearch(); }, 120); });
+    // 🎃 every RudVentur service by icon
+    var ownIds = Object.keys(APPS).filter(function (id) { var a = APPS[id]; return isOwn(a) && !a.via || id === 'keyboard' || id === 'chat'; });
+    var allG = group('🎃', 'ALL RUDVENTUR SERVICES');
+    ex(allG[0], 'Every RudVentur service as an icon. Hover or long-press an icon to see its name.');
+    fillIcons(allG[1], [['🎃', ownIds]], closeNotch);
+    menu.appendChild(allG[0]); menu.appendChild(allG[1]);
     MENU.forEach(function (grp) {
       var parts = grp[0].split(' ');
       var gs = group(parts[0], parts.slice(1).join(' '));
@@ -676,6 +775,82 @@
     inst.addEventListener('click', function () { closeNotch(); if (window.rvView && rvView.install) rvView.install(); });
     if (window.rvView && rvView.installed && rvView.installed()) inst.style.display = 'none';
     menu.appendChild(inst);
+    // 🔗 LINKS: the most important links of each country (embed/rvLinks.js, loaded the first time the row opens),
+    // an inline "add my link" form, and the visitor's own links (kept in this browser only)
+    var lk = group('🔗', 'LINKS');
+    ex(lk[0], 'Opens the links tab: the most important links by country (emergency and health, government and tax, transport, everyday, and how to register as a citizen), plus your own links.');
+    menu.appendChild(lk[0]); menu.appendChild(lk[1]);
+    var lkState = 0; // 0 = not loaded, 1 = loading, 2 = built
+    function withLinks(cb) {
+      if (window.rvLinks) { cb(); return; }
+      var s = document.createElement('script');
+      s.src = url('embed/rvLinks.js?v=20261214-1');
+      s.onload = cb;
+      s.onerror = function () { lkState = 0; lk[1].textContent = ''; lk[1].appendChild(el('div', 'rvd-mi', 'Could not load the links. Check your connection and try again.')); };
+      document.head.appendChild(s);
+    }
+    function buildLinks() {
+      var sub = lk[1]; sub.textContent = '';
+      var pageBtn = labelled('rvd-mi rvd-gold', '📄', 'Open the full Links page');
+      ex(pageBtn, 'Opens the Links page in a window: every country, a search box and your own links.');
+      pageBtn.addEventListener('click', function () { closeNotch(); open('links'); });
+      sub.appendChild(pageBtn);
+      // + add my link (inline form)
+      var addG = group('➕', 'ADD MY LINK');
+      ex(addG[0], 'Opens a small form to save a link of your own. It is kept in this browser only.');
+      addG[1].appendChild(rvLinks.addForm(function () { /* the lists below redraw when they are opened */ }));
+      sub.appendChild(addG[0]); sub.appendChild(addG[1]);
+      // ⭐ my links
+      var mineG = group('⭐', 'MY LINKS');
+      ex(mineG[0], 'Your own links, kept in this browser only.');
+      mineG[0].addEventListener('click', function () {
+        if (!mineG[0].classList.contains('open')) return;
+        mineG[1].textContent = ''; rvLinks.fillMine(mineG[1], { open: realTab, done: closeNotch });
+      });
+      sub.appendChild(mineG[0]); sub.appendChild(mineG[1]);
+      // one row per country, filled when it is opened (so the menu stays quick)
+      rvLinks.countries.forEach(function (c) {
+        var g = group(c.flag, c.name);
+        ex(g[0], 'Opens the most important links for ' + c.name + '.');
+        g[0].addEventListener('click', function () {
+          if (!g[0].classList.contains('open')) return;
+          g[1].textContent = ''; rvLinks.fillCountry(g[1], c.code, { open: realTab, done: closeNotch });
+        });
+        sub.appendChild(g[0]); sub.appendChild(g[1]);
+      });
+      lkState = 2;
+    }
+    lk[0].addEventListener('click', function () {
+      if (lkState !== 0 || !lk[0].classList.contains('open')) return;
+      lkState = 1;
+      lk[1].appendChild(el('div', 'rvd-mi', 'Loading…'));
+      withLinks(function () { rvLinks.loadStatus().then(function () { buildLinks(); rvLinks.loadCommunity(); }); });
+    });
+    // 🪪 REGISTER AS A CITIZEN: one row per country, every link goes straight to the official government site
+    var cz = group('🪪', 'REGISTER AS A CITIZEN');
+    ex(cz[0], 'Opens a list of countries. Each one links to that country\'s official government pages for visas, residence, registering your address and becoming a citizen.');
+    menu.appendChild(cz[0]); menu.appendChild(cz[1]);
+    var czState = 0;
+    function buildCitizen() {
+      var sub = cz[1]; sub.textContent = '';
+      sub.appendChild(el('div', 'rvl-empty', 'These open the official government sites. Rules differ and change: follow the official instructions.'));
+      rvLinks.countries.forEach(function (c) {
+        if (!c.cit || !c.cit.length) return;
+        var g = group(c.flag, c.name);
+        ex(g[0], 'Opens the official pages for visas, residence and citizenship in ' + c.name + '.');
+        g[0].addEventListener('click', function () {
+          if (!g[0].classList.contains('open')) return;
+          g[1].textContent = ''; rvLinks.fillCitizen(g[1], c.code, { open: realTab, done: closeNotch });
+        });
+        sub.appendChild(g[0]); sub.appendChild(g[1]);
+      });
+      czState = 2;
+    }
+    cz[0].addEventListener('click', function () {
+      if (czState !== 0 || !cz[0].classList.contains('open')) return;
+      czState = 1; cz[1].appendChild(el('div', 'rvd-mi', 'Loading…'));
+      withLinks(function () { rvLinks.ensureStyle(); rvLinks.loadStatus().then(buildCitizen); });
+    });
     // icon-only service menus (same builder the home page tiles use: rvDesk.mountIcons).
     // The free and public service groups (FREE_PUBLIC) sit together under one 🌐 FREE & PUBLIC row.
     var fpGroup = null;

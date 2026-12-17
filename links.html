@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Links by country — RudVentur</title>
+<meta name="description" content="The most important links of each country: emergency and health, government and tax, transport, everyday life, and how to register as a citizen. Plus your own links.">
+<link rel="icon" href="favicon.ico">
+<script src="embed/rvView.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--neon:#00ff41;--line:#1f3a26;--gold:#ffd447}
+body{background:var(--bg);color:#cfe;font:14px/1.45 ui-monospace,'DM Mono',monospace;min-height:100vh;padding-bottom:70px}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px 14px}
+header{padding:10px 0 14px}
+h1{font-size:clamp(26px,6vw,40px);letter-spacing:2px;color:#fff}
+h1 span{color:var(--neon)}
+.lede{color:#9ab;margin-top:6px;max-width:62ch}
+a.back{display:inline-block;margin-bottom:10px;color:#777;text-decoration:none;font-size:12px;border:1px solid #2a2a2a;padding:6px 12px;border-radius:6px}
+a.back:hover{color:var(--neon);border-color:var(--neon)}
+html.in-frame a.back{display:none}
+.lp-bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.lp-bar .lp-in{flex:1;min-width:200px}
+.lp-in{min-height:40px;padding:8px 10px;background:#0b0d0e;color:#cfe;border:1px solid var(--line);border-radius:8px;font:13px ui-monospace,monospace}
+.lp-in:focus{outline:none;border-color:var(--neon)}
+.lp-ta{width:100%;min-height:90px;margin:8px 0;font-size:11px}
+.lp-btn{min-height:40px;padding:8px 14px;background:#101417;color:#cfe;border:1px solid var(--line);border-radius:8px;font:700 12px ui-monospace,monospace;cursor:pointer}
+.lp-gold{background:#052;color:var(--neon);border-color:var(--neon)}
+.lp-btn:hover{border-color:var(--neon);color:#fff}
+.lp-box{margin:0 0 14px;padding:12px;background:#0b0d0e;border:1px solid var(--line);border-radius:12px}
+.lp-box h2{font-size:15px;margin-bottom:6px;color:#fff;letter-spacing:1px}
+.lp-sub{color:#789;font-size:12px}
+.lp-msg{font-size:12px;color:#9ab;margin-left:8px}
+.lp-det{margin-top:10px}.lp-det summary{cursor:pointer;color:#9ab}
+.lp-mine{position:relative}.lp-mine .rvl-chip{width:100%;padding-right:30px}
+.lp-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:#9ab;cursor:pointer}
+.lp-x:hover{background:#2a0e0e;color:#ff8a8a}
+.lp-list{display:flex;flex-direction:column;gap:8px}
+.lp-country{background:#0b0d0e;border:1px solid var(--line);border-radius:12px;padding:0 10px 6px}
+.lp-country>summary{cursor:pointer;padding:12px 4px;font-size:16px;letter-spacing:1px;color:#fff;list-style:none;display:flex;align-items:center;gap:8px}
+.lp-country>summary::-webkit-details-marker{display:none}
+.lp-country>summary::after{content:'\25B8';margin-left:auto;color:#4a6;transition:transform .2s}
+.lp-country[open]>summary::after{transform:rotate(90deg)}
+.lp-country[open]{border-color:#2f5a3b}
+.lp-cit>.lp-sub{margin-bottom:6px}
+.lp-mine .lp-btn{margin:4px 6px 4px 0;min-height:34px}
+.lp-note{color:#789;font-size:12px;margin-top:18px}
+@media (max-width:640px){main{padding:12px 10px}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← RudVentur</a>
+  <header>
+    <h1>🔗 LINKS <span>by country</span></h1>
+    <p class="lede">The most important links of each country: emergency and health, government and tax, transport, everyday life, and how to register as a citizen. The most important come first. Add your own below.</p>
+  </header>
+  <div id="root"></div>
+  <p class="lp-note">Rules and web addresses change. These are starting points: always check the official page before you rely on it. Your own links stay in this browser and are never sent anywhere.</p>
+</main>
+<noscript><p style="padding:20px">This page needs JavaScript to show the links.</p></noscript>
+<script src="embed/rvLinks.js"></script>
+<script>
+  if (window.top !== window.self) document.documentElement.classList.add('in-frame');
+  rvLinks.mountPage(document.getElementById('root'));
+</script>
+</body>
+</html>
