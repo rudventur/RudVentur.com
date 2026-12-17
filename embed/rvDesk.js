@@ -289,9 +289,24 @@
   function isFront(w) {
     return w.task.classList.contains('front') && !w.el.classList.contains('min');
   }
-  function minimise(w) { w.el.classList.add('min'); w.task.classList.add('min'); w.task.classList.remove('front'); }
-  function restore(w) { w.el.classList.remove('min'); w.task.classList.remove('min'); front(w); }
+  // Back button (rvView.backPush, 2026-12-12): Back minimises the window you are looking at,
+  // to the taskbar, so nothing is lost; the page itself stays where it is
+  function backOn(w) {
+    if (w.backId || !window.rvView || !rvView.backPush) return;
+    w.backId = rvView.backPush(function () { w.backId = 0; minimise(w, true); });
+  }
+  function backOff(w) {
+    if (!w.backId) return;
+    var id = w.backId; w.backId = 0;
+    if (window.rvView && rvView.backDrop) rvView.backDrop(id);
+  }
+  function minimise(w, fromBack) {
+    if (!fromBack) backOff(w);
+    w.el.classList.add('min'); w.task.classList.add('min'); w.task.classList.remove('front');
+  }
+  function restore(w) { w.el.classList.remove('min'); w.task.classList.remove('min'); front(w); backOn(w); }
   function close(w) {
+    backOff(w);
     w.el.remove(); w.task.remove();
     delete wins[w.id];
   }
@@ -428,12 +443,16 @@
     win.appendChild(bar); win.appendChild(fr); win.appendChild(grip);
     document.body.appendChild(win);
 
-    var task = el('button', 'rvd-task', app.icon + ' ' + app.title);
+    var task = el('button', 'rvd-task', '');
+    task.appendChild(el('span', 'rvd-ti', app.icon));
+    task.appendChild(el('span', 'rvd-tt', ' ' + app.title));
+    task.title = app.title;
     task.type = 'button'; ex(task, 'Brings the ' + app.title + ' window to the front, or minimises it if it is already in front.');
     tasksEl.appendChild(task);
 
     var rec = { id: id, el: win, frame: fr, task: task };
     wins[id] = rec;
+    backOn(rec);
 
     bOut.addEventListener('click', function () {
       var href = fr.src;
@@ -586,8 +605,8 @@
     var v = labelled('rvd-mi rvd-grp', '🖥️', 'VIEW');
     ex(v, 'Shows the view choices: full screen layouts and popcorn window sizes.');
     var vs = el('div', 'rvd-sub');
-    [['horizontal', 'Full Screen Horizontal'], ['panoramic', 'Full Screen Panoramic'],
-     ['vertical', 'Full Screen Vertical'], ['normal', 'Normal / Default Browser']].forEach(function (m) {
+    [['horizontal', 'Full screen — Landscape (locked wide)'], ['vertical', 'Full screen — Portrait (locked tall)'],
+     ['panoramic', 'Full screen — Auto-rotate (follows phone)'], ['normal', 'Normal browser view']].forEach(function (m) {
       var b = labelled('rvd-mi', '🖥️', m[1]);
       ex(b, 'Switches the page view to ' + m[1] + '. The choice is remembered on this device.');
       b.addEventListener('click', function () { closeNotch(); if (window.rvView) rvView.set(m[0]); });
@@ -704,7 +723,8 @@
     cornerBtn(br, 'popcorn');
 
     var bar = el('div'); bar.id = 'rvd-taskbar';
-    var start = el('button', '', '🎃 RUDVENTUR'); start.id = 'rvd-start'; start.type = 'button';
+    var start = el('button', '', ''); start.id = 'rvd-start'; start.type = 'button';
+    start.appendChild(el('span', 'rvd-ti', '🎃')); start.appendChild(el('span', 'rvd-tt', ' RUDVENTUR'));
     start.title = 'RUDVENTUR menu'; ex(start, 'Opens the RUDVENTUR menu: view choices, popcorn window sizes and support links.');
     start.addEventListener('click', function (e) { e.stopPropagation(); toggleNotch(); });
     tasksEl = el('div'); tasksEl.id = 'rvd-tasks';

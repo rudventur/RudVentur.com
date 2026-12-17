@@ -539,6 +539,24 @@
 
 
     q('#iconUser').onclick = function () { useRbox.classList.toggle('hidden'); };
+    // Back button closes the box (rvView.backPush, 2026-12-12). Watching the two classes covers
+    // every way the box opens or closes (R tab, ✕, rvUserbox.open/close, the popcorn button).
+    (function () {
+      var backId = 0;
+      function sync() {
+        var shown = root.classList.contains('open') && !useRbox.classList.contains('hidden');
+        if (!window.rvView || !rvView.backPush) return;
+        if (shown && !backId) backId = rvView.backPush(function () {
+          backId = 0; useRbox.classList.add('hidden'); root.classList.remove('open');
+        });
+        else if (!shown && backId) { var id = backId; backId = 0; rvView.backDrop(id); }
+      }
+      if (window.MutationObserver) {
+        var mo = new MutationObserver(sync);
+        mo.observe(useRbox, { attributes: true, attributeFilter: ['class'] });
+        mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+      }
+    })();
     q('#closeUser').onclick = function () {
       useRbox.classList.add('hidden');
       root.classList.remove('open');

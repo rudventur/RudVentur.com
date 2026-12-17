@@ -64,7 +64,7 @@
   var KEY = 'rvViewMode';
   var ALIASES = { 'panoramic-locked': 'horizontal', 'panoramic-default': 'panoramic' };
   var MODES = { horizontal: 1, panoramic: 1, vertical: 1, normal: 1 };
-  var VERSION = '2026-10-09';
+  var VERSION = '2026-12-12';
 
   // Only these addresses may open inside the full-screen layer. Everything else
   // opens as a normal new tab, so outside sites never run inside RUDVENTUR.
@@ -262,7 +262,53 @@
     return installed() || (!!m && m !== 'normal');
   }
   var nativeOpen = window.open;
-  var layers = [], ignorePop = 0, layerCss = false;
+  var layers = [], layerCss = false;
+
+  // ── back stack (added 2026-12-12) ──────────────────────────────────────
+  // ONE place that turns the phone's / browser's Back button into "close the
+  // top thing" for every overlay on the page (layers, full-screen tiles, the
+  // Popcorn window, the useRbox, desktop windows).
+  //   var id = rvView.backPush(function () { …close it… });   when it opens
+  //   rvView.backDrop(id);                                    when it closes by itself
+  // Back closes the newest entry first. Closing an entry yourself (✕, Escape)
+  // calls backDrop, which removes its history step too, so Back never needs a
+  // "dead" extra press, and a stray step can never leave Back stuck.
+  var backStack = [], backSeq = 0, quiet = 0, quietT = 0;
+  function quietly(fn) {            // run history.back() without our own popstate reacting
+    quiet++;
+    clearTimeout(quietT);
+    quietT = setTimeout(function () { quiet = 0; }, 700);   // never stay muted if no popstate comes
+    try { fn(); } catch (e) { quiet = Math.max(0, quiet - 1); }
+  }
+  function backPush(closer) {
+    var id = ++backSeq;
+    backStack.push({ id: id, close: closer });
+    try { history.pushState({ rvBack: id }, ''); } catch (e) {}
+    return id;
+  }
+  function backDrop(id) {
+    var i = -1, k;
+    for (k = 0; k < backStack.length; k++) if (backStack[k].id === id) { i = k; break; }
+    if (i < 0) return;
+    var wasTop = i === backStack.length - 1;
+    backStack.splice(i, 1);
+    // only the newest entry's history step can be undone safely; an older one
+    // is skipped automatically the moment Back lands on it (see popstate)
+    if (wasTop && history.state && history.state.rvBack === id) quietly(function () { history.back(); });
+  }
+  window.addEventListener('popstate', function (e) {
+    if (quiet) { quiet--; if (!quiet) clearTimeout(quietT); return; }
+    var st = e.state, top = backStack[backStack.length - 1];
+    if (top && !(st && st.rvBack >= top.id)) {   // Back moved below the newest overlay: close it
+      backStack.pop();
+      try { top.close(true); } catch (err) {}
+      return;
+    }
+    // landed on a step whose overlay is already gone (or Forward onto one): hop over it
+    if (st && st.rvBack && !backStack.some(function (b) { return b.id === st.rvBack; })) {
+      quietly(function () { history.back(); });
+    }
+  });
   var LAYER_CSS =
     '.rv-layer{position:fixed;inset:0;z-index:2147483645;background:#000}' +
     '.rv-layer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}' +
@@ -330,8 +376,8 @@
     }
     document.body.appendChild(wrap);
     layers.push(wrap);
+    wrap._rvBack = backPush(function () { closeLayer(true); });
     document.documentElement.style.overflow = 'hidden';
-    try { history.pushState({ rvLayer: layers.length }, ''); } catch (e) {}
     return fr;
   }
   function closeLayer(fromPop) {
@@ -340,12 +386,8 @@
     if (!w) return;
     w.parentNode.removeChild(w);
     if (!layers.length) document.documentElement.style.overflow = '';
-    if (!fromPop) { ignorePop++; try { history.back(); } catch (e) { ignorePop--; } }
+    if (!fromPop && w._rvBack) backDrop(w._rvBack);
   }
-  window.addEventListener('popstate', function () {
-    if (ignorePop) { ignorePop--; return; }
-    if (layers.length) closeLayer(true);
-  });
   // pages with their own view menu (translator, snout-first, the map) only save
   // the mode themselves; inside a layer, pass it to the top page in the same tap
   if (topRv) {
@@ -466,15 +508,17 @@
     // fingers: bigger tap targets on touch screens
     '@media (pointer:coarse){.rv-fab{width:40px;height:48px}.rv-fab-install{top:calc(50% + 28px)}' +
     '.rv-menu button{min-height:44px}}';
-  var ITEMS = [
-    ['horizontal', 'Full Screen Horizontal'], ['panoramic', 'Full Screen Panoramic'],
-    ['normal', 'Normal / Default Browser']
-  ];
-  var SUB = [
-    ['horizontal', '↳ Panoramic — Locked'], ['panoramic', '↳ Panoramic — Default Rotation'],
-    ['vertical', '↳ Full Screen Vertical']
-  ];
-  var menu, sub, subBtn, goBtn, goHref = '';
+  // Labels say what the phone does. Mode names stay horizontal / panoramic /
+  // vertical / normal (saved choices and ?view= links keep working).
+  var LABELS = {
+    horizontal: '\u26F6 Full screen \u2014 Landscape (locked wide)',
+    vertical:   '\u26F6 Full screen \u2014 Portrait (locked tall)',
+    panoramic:  '\u26F6 Full screen \u2014 Auto-rotate (follows phone)',
+    normal:     'Normal browser view'
+  };
+  var ITEMS = [['horizontal', LABELS.horizontal], ['vertical', LABELS.vertical],
+    ['panoramic', LABELS.panoramic], ['normal', LABELS.normal]];
+  var menu, goBtn, goHref = '';
   // extra choices a page adds (rvView.addMenuItem), shown under Normal
   var EXTRAS = [], extrasBox = null;
   function renderExtras() {
@@ -516,7 +560,7 @@
   }
   function closeMenu() {
     if (!menu) return;
-    menu.classList.remove('open'); sub.classList.remove('open'); subBtn.classList.remove('open');
+    menu.classList.remove('open');
   }
   function pick(mode) { return function (e) { e.stopPropagation(); closeMenu(); set(mode); }; }
   function buildMenu() {
@@ -530,21 +574,12 @@
     // a logo that is also a link keeps its link as the first menu item
     goBtn = btn(menu, '', function (e) { e.stopPropagation(); closeMenu(); location.href = goHref; });
     goBtn.setAttribute('data-explain', 'Follows the page logo link, the same as clicking the logo normally.');
-    ITEMS.forEach(function (it) { btn(menu, it[1], pick(it[0])).setAttribute('data-explain', 'Switches the page view to ' + it[1] + '. The choice is remembered on this device.'); });
+    ITEMS.forEach(function (it) { var b = btn(menu, it[1], pick(it[0])); b.setAttribute('data-rv-mode', it[0]); b.setAttribute('data-explain', 'Switches the page view to ' + it[1].replace(/^\W+\s*/, '') + '. The choice is remembered on this device.'); });
     extrasBox = document.createElement('div');
     extrasBox.className = 'rv-extras';
     menu.appendChild(extrasBox);
     renderExtras();
     menu.appendChild(Object.assign(document.createElement('div'), { className: 'rv-sep' }));
-    subBtn = btn(menu, 'Settings One', function (e) {
-      e.stopPropagation(); sub.classList.toggle('open'); subBtn.classList.toggle('open');
-    });
-    subBtn.className = 'rv-set';
-    subBtn.setAttribute('data-explain', 'Shows more view choices: locked or rotating panoramic, and full screen vertical.');
-    sub = document.createElement('div');
-    sub.className = 'rv-sub';
-    SUB.forEach(function (it) { btn(sub, it[1], pick(it[0])).setAttribute('data-explain', 'Switches the page view to ' + it[1].replace(/^\W+\s*/, '') + '.'); });
-    menu.appendChild(sub);
     var isep = Object.assign(document.createElement('div'), { className: 'rv-sep' });
     isep.setAttribute('data-rv-install', '');
     menu.appendChild(isep);
@@ -566,6 +601,10 @@
     goBtn.textContent = '\u21A9 ' + (link ? (link.textContent || '').trim().slice(0, 30) || 'Open' : '');
     var r = e.currentTarget.getBoundingClientRect();
     syncInstall();
+    Array.prototype.forEach.call(menu.querySelectorAll('[data-rv-mode]'), function (b) {
+      var on = b.getAttribute('data-rv-mode') === (current() || 'normal');
+      b.style.color = on ? '#00ff41' : ''; b.style.fontWeight = on ? '900' : '';
+    });
     menu.classList.add('open');
     var w = menu.offsetWidth, h = menu.offsetHeight;
     var top = r.bottom + 8;
@@ -627,6 +666,8 @@
     redirect: redirect, layerAllowed: layerAllowed, permissionsFor: permissionsFor,
     MODES: ['horizontal', 'panoramic', 'vertical', 'normal'], version: VERSION,
     // added 2026-10-09
-    addMenuItem: addMenuItem, removeMenuItem: removeMenuItem
+    addMenuItem: addMenuItem, removeMenuItem: removeMenuItem,
+    // added 2026-12-12
+    backPush: backPush, backDrop: backDrop, LABELS: LABELS
   };
 })();
