@@ -102,6 +102,8 @@
   // or an APPS id string (opens that app, in a window where it has one). The picture is the site's
   // own favicon; if it can't load, the first letter is shown. No words, so nothing needs translating
   // (the name is only the hover/screen-reader label).
+  // the groups that live under the single 🌐 FREE & PUBLIC row of the menu (they all still work with mountIcons)
+  var FREE_PUBLIC = ['search', 'transport', 'public', 'help', 'learn', 'toolsai', 'software', 'network'];
   var ICONSETS = [
     ['🏦 BANKS', [
       ['🇬🇧', [['Barclays','barclays.co.uk'],['HSBC','hsbc.co.uk'],['Lloyds','lloydsbank.com'],['NatWest','natwest.com'],
@@ -135,6 +137,87 @@
         ['Leisure Lakes Bikes','leisurelakesbikes.com'],['Sigma Sports','sigmasports.com'],['Rutland Cycling','rutlandcycling.com'],['Rose Bikes','rosebikes.com']]],
       ['🔧', [['Park Tool','parktool.com','https://www.parktool.com/en-us/blog/repair-help'],['Sheldon Brown','sheldonbrown.com'],['Shimano','shimano.com','https://si.shimano.com/']]]
     ], 'bikes'],
+    // ── free and public services (added 2026-12-14): all free to use, no account needed to look ──
+    ['🔎 SEARCH & ANSWERS', [
+      ['🔍', [['Google','google.com'],['Bing','bing.com'],['DuckDuckGo','duckduckgo.com'],['Brave Search','search.brave.com'],
+        ['Startpage','startpage.com'],['Ecosia','ecosia.org'],['Qwant','qwant.com']]],
+      ['📖', [['Wikipedia','wikipedia.org'],['Wiktionary','wiktionary.org'],['Wikimedia Commons','commons.wikimedia.org'],
+        ['Internet Archive','archive.org'],['Wayback Machine','web.archive.org'],['Wolfram Alpha','wolframalpha.com'],
+        ['Project Gutenberg','gutenberg.org'],['Google Scholar','scholar.google.com']]]
+    ], 'search'],
+    ['🚆 MAPS & TRANSPORT', [
+      ['🇬🇧', [['Transport for London','tfl.gov.uk'],['National Rail','nationalrail.co.uk'],['Trainline','thetrainline.com'],
+        ['Citymapper','citymapper.com'],['Traveline (buses)','traveline.info']]],
+      ['🇵🇱', [['PKP Intercity','intercity.pl'],['Jakdojade','jakdojade.pl'],['ZTM Warszawa','ztm.waw.pl'],['PolRegio','polregio.pl']]],
+      ['🇪🇺', [['Eurostar','eurostar.com'],['Interrail','interrail.eu'],['Eurail','eurail.com'],['FlixBus','flixbus.com'],['Omio','omio.com'],
+        ['The Man in Seat 61','seat61.com']]],
+      ['🇩🇪', [['Deutsche Bahn','bahn.de'],['BVG Berlin','bvg.de']]],
+      ['🇫🇷', [['SNCF Connect','sncf-connect.com'],['RATP Paris','ratp.fr']]],
+      ['🇪🇸', [['Renfe','renfe.com'],['Metro de Madrid','metromadrid.es'],['TMB Barcelona','tmb.cat']]],
+      ['🇮🇹', [['Trenitalia','trenitalia.com'],['Italo','italotreno.it'],['ATM Milano','atm.it'],['ATAC Roma','atac.roma.it']]],
+      ['🇳🇱', [['NS','ns.nl'],['9292','9292.nl'],['GVB Amsterdam','gvb.nl']]],
+      ['🇮🇪', [['Irish Rail','irishrail.ie'],['Bus Éireann','buseireann.ie'],['Luas','luas.ie'],['Transport for Ireland','transportforireland.ie']]],
+      ['🇸🇪', [['SJ','sj.se'],['SL Stockholm','sl.se']]],
+      ['🇵🇹', [['CP Comboios','cp.pt'],['Metro Lisboa','metrolisboa.pt'],['Carris','carris.pt']]],
+      ['🇧🇪', [['SNCB','belgiantrain.be'],['STIB-MIVB','stib-mivb.be'],['De Lijn','delijn.be']]],
+      ['🇨🇭', [['SBB','sbb.ch'],['ZVV Zürich','zvv.ch']]],
+      ['🌍', [['OpenStreetMap','openstreetmap.org'],['Google Maps','maps.google.com'],['Waze','waze.com'],['Moovit','moovitapp.com'],
+        ['Rome2Rio','rome2rio.com'],['Flightradar24','flightradar24.com'],['MarineTraffic','marinetraffic.com'],
+        ['OpenRailwayMap','openrailwaymap.org']]]
+    ], 'transport'],
+    ['🏛️ PUBLIC SERVICES', [
+      ['🇬🇧', [['GOV.UK','gov.uk'],['NHS','nhs.uk'],['MoneyHelper','moneyhelper.org.uk'],
+        ['Royal Mail','royalmail.com'],['UK Parliament','parliament.uk'],['Office for National Statistics','ons.gov.uk'],
+        ['The National Archives','nationalarchives.gov.uk'],['British Library','bl.uk'],['BBC','bbc.co.uk']]],
+      ['🇵🇱', [['gov.pl','gov.pl'],['mObywatel','mobywatel.gov.pl'],['ZUS','zus.pl'],['Poczta Polska','poczta-polska.pl'],
+        ['Wikipedia PL','pl.wikipedia.org']]],
+      ['🇩🇪', [['Bund.de','bund.de'],['Gesund.bund.de (health)','gesund.bund.de'],['Deutsche Post','deutschepost.de'],['Destatis','destatis.de']]],
+      ['🇫🇷', [['Service-Public','service-public.fr'],['Ameli (health)','ameli.fr'],['La Poste','laposte.fr'],['Impots.gouv','impots.gouv.fr'],['INSEE','insee.fr']]],
+      ['🇪🇸', [['Administración (gob.es)','administracion.gob.es'],['Agencia Tributaria','agenciatributaria.es'],['Seguridad Social','seg-social.es'],['Sanidad','sanidad.gob.es'],['Correos','correos.es']]],
+      ['🇮🇹', [['Italia.it','italia.it'],['INPS','inps.it'],['Agenzia delle Entrate','agenziaentrate.gov.it'],['Ministero della Salute','salute.gov.it'],['Poste Italiane','poste.it']]],
+      ['🇳🇱', [['Overheid.nl','overheid.nl'],['Rijksoverheid','rijksoverheid.nl'],['Belastingdienst','belastingdienst.nl'],['PostNL','postnl.nl']]],
+      ['🇮🇪', [['gov.ie','gov.ie'],['HSE (health)','hse.ie'],['Citizens Information','citizensinformation.ie'],['Revenue','revenue.ie'],['An Post','anpost.com']]],
+      ['🇸🇪', [['Sverige.se','sverige.se'],['1177 (health)','1177.se'],['Skatteverket','skatteverket.se'],['Försäkringskassan','forsakringskassan.se'],['PostNord','postnord.se']]],
+      ['🇵🇹', [['Portugal.gov.pt','portugal.gov.pt'],['ePortugal','eportugal.gov.pt'],['SNS (health)','sns.gov.pt'],['CTT','ctt.pt']]],
+      ['🇧🇪', [['Belgium.be','belgium.be'],['Social Security','socialsecurity.be'],['bpost','bpost.be']]],
+      ['🇨🇭', [['ch.ch','ch.ch'],['admin.ch','admin.ch'],['Swiss Post','post.ch']]],
+      ['🇪🇺', [['Europa (EU)','europa.eu'],['Eurostat','ec.europa.eu','https://ec.europa.eu/eurostat']]],
+      ['🌍', [['United Nations','un.org'],['World Health Organization','who.int'],['Red Cross','icrc.org'],['UNHCR','unhcr.org']]]
+    ], 'public'],
+    ['🆘 FREE HELP', [
+      ['🇬🇧', [['Citizens Advice','citizensadvice.org.uk'],['Shelter','shelter.org.uk'],['StepChange (free debt advice)','stepchange.org'],
+        ['National Debtline','nationaldebtline.org'],['Age UK','ageuk.org.uk'],['Mind','mind.org.uk'],['Samaritans','samaritans.org']]]
+    ], 'help'],
+    ['🎓 LEARN FREE', [
+      ['📚', [['Khan Academy','khanacademy.org'],['MIT OpenCourseWare','ocw.mit.edu'],['edX','edx.org'],['Coursera','coursera.org'],
+        ['Duolingo','duolingo.com'],['TED','ted.com'],['OpenLearn (Open University)','open.edu','https://www.open.edu/openlearn/']]],
+      ['💻', [['freeCodeCamp','freecodecamp.org'],['MDN Web Docs','developer.mozilla.org'],['W3Schools','w3schools.com'],
+        ['Can I use','caniuse.com'],['DevDocs','devdocs.io'],['Stack Overflow','stackoverflow.com']]],
+      ['🇬🇧', [['Oak National Academy','thenational.academy']]]
+    ], 'learn'],
+    ['🧠 TOOLS & AI', [
+      ['🤖', [['Claude','claude.ai'],['ChatGPT','chatgpt.com'],['Gemini','gemini.google.com'],['Copilot','copilot.microsoft.com'],
+        ['Perplexity','perplexity.ai'],['Mistral Le Chat','chat.mistral.ai']]],
+      ['🌐', [['DeepL','deepl.com'],['Google Translate','translate.google.com']]],
+      ['🛠️', [['Canva','canva.com'],['Photopea','photopea.com'],['Remove.bg','remove.bg'],['TinyPNG','tinypng.com'],['Squoosh','squoosh.app'],
+        ['iLovePDF','ilovepdf.com'],['CloudConvert','cloudconvert.com'],['Excalidraw','excalidraw.com'],['diagrams.net','app.diagrams.net'],
+        ['CyberChef','gchq.github.io','https://gchq.github.io/CyberChef/'],['regex101','regex101.com']]]
+    ], 'toolsai'],
+    ['💾 FREE SOFTWARE', [
+      ['🎞️', [['VLC','videolan.org'],['OBS Studio','obsproject.com'],['Audacity','audacityteam.org'],['HandBrake','handbrake.fr'],
+        ['Blender','blender.org'],['GIMP','gimp.org'],['Krita','krita.org'],['Inkscape','inkscape.org']]],
+      ['🗂️', [['Firefox','mozilla.org','https://www.mozilla.org/firefox/'],['Thunderbird','thunderbird.net'],['LibreOffice','libreoffice.org'],
+        ['7-Zip','7-zip.org'],['KeePassXC','keepassxc.org'],['Notepad++','notepad-plus-plus.org']]],
+      ['⌨️', [['VS Code','code.visualstudio.com'],['Git','git-scm.com'],['GitHub','github.com'],['Node.js','nodejs.org'],['Python','python.org'],
+        ['Firebase','firebase.google.com']]],
+      ['📦', [['Ninite','ninite.com'],['F-Droid','f-droid.org'],['Flathub','flathub.org'],['Microsoft Store','apps.microsoft.com'],['Google Play','play.google.com']]]
+    ], 'software'],
+    ['📡 NETWORK & WIFI', [
+      ['⚡', [['Speedtest','speedtest.net'],['Fast.com','fast.com'],['Cloudflare Speed Test','speed.cloudflare.com'],
+        ['Ofcom broadband and mobile checker','checker.ofcom.org.uk'],['Downdetector','downdetector.co.uk'],['Cloudflare Radar','radar.cloudflare.com']]],
+      ['🗺️', [['WiGLE (WiFi map)','wigle.net'],['OpenCelliD','opencellid.org'],['ipinfo','ipinfo.io']]],
+      ['🛡️', [['Have I Been Pwned','haveibeenpwned.com'],['VirusTotal','virustotal.com']]]
+    ], 'network'],
     ['🧩 WEBSITES', [
       ['🌍', ['alphabets','unitcmp','unitarch','rrdict','universe']],
       ['🛠️', ['wifi','camerabg','golden']],
@@ -543,7 +626,7 @@
       into.appendChild(grid);
     });
   }
-  // put one icon set ('banks' | 'weather' | 'social' | 'bikes' | 'websites') into any element on any page
+  // put one icon set ('banks' | 'weather' | 'social' | 'bikes' | 'search' | 'transport' | 'public' | 'help' | 'learn' | 'toolsai' | 'software' | 'network' | 'websites') into any element on any page
   function mountIcons(container, key) {
     ensureStyle();
     for (var i = 0; i < ICONSETS.length; i++) {
@@ -593,12 +676,23 @@
     inst.addEventListener('click', function () { closeNotch(); if (window.rvView && rvView.install) rvView.install(); });
     if (window.rvView && rvView.installed && rvView.installed()) inst.style.display = 'none';
     menu.appendChild(inst);
-    // icon-only service menus (same builder the home page tiles use: rvDesk.mountIcons)
+    // icon-only service menus (same builder the home page tiles use: rvDesk.mountIcons).
+    // The free and public service groups (FREE_PUBLIC) sit together under one 🌐 FREE & PUBLIC row.
+    var fpGroup = null;
     ICONSETS.forEach(function (set) {
       var parts = set[0].split(' ');
       var gs = group(parts[0], parts.slice(1).join(' '));
       fillIcons(gs[1], set[1], closeNotch);
-      menu.appendChild(gs[0]); menu.appendChild(gs[1]);
+      if (FREE_PUBLIC.indexOf(set[2]) >= 0) {
+        if (!fpGroup) {
+          fpGroup = group('🌐', 'FREE & PUBLIC');
+          ex(fpGroup[0], 'Opens or closes the free and public services: search, transport, public services, free help, learning, tools, software, network.');
+          menu.appendChild(fpGroup[0]); menu.appendChild(fpGroup[1]);
+        }
+        fpGroup[1].appendChild(gs[0]); fpGroup[1].appendChild(gs[1]);
+      } else {
+        menu.appendChild(gs[0]); menu.appendChild(gs[1]);
+      }
     });
     menu.appendChild(el('div', 'rvd-sep'));
     // view modes, same as the logo menu
