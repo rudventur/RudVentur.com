@@ -1515,6 +1515,7 @@ html.embedded #topRightUser { display: none !important; }
 .pl-icon.pl-dict { --pl-c: #5cc8ff; }
 .pl-icon.pl-player { --pl-c: #d77bff; }
 .pl-icon.pl-alpha { --pl-c: #ffcc66; }
+.pl-icon.pl-rubik { --pl-c: #ff7ad9; }
 /* wide: six columns, each icon two wide, so the second row of two icons sits centred under the first row of three */
 @media (min-width: 461px) {
   .pl-grid { grid-template-columns: repeat(6, 1fr); }
@@ -1603,6 +1604,7 @@ html.embedded #topRightUser { display: none !important; }
 #view-fireroom.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
 #view-units.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
 #view-golden.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
+#view-rubik.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
 .gf-frame { flex: 1; min-height: 420px; width: 100%; border: 0; display: block; background: #050607; }
 
 /* 🎬 Bunker view: the bunker card, inside the popcorn window */
@@ -2139,6 +2141,10 @@ html.pp-max #popcorn-trigger { display: none !important; }
           <span class="pl-emoji" aria-hidden="true">📖</span>
           <span class="pl-text"><span class="pl-name">RR Dictionary</span><span class="pl-desc">Every double R word, plus the RV side quest</span></span>
         </button>
+        <button type="button" class="pl-icon pl-rubik" data-view="rubik" onclick="openView('rubik')">
+          <span class="pl-emoji" aria-hidden="true">🧩</span>
+          <span class="pl-text"><span class="pl-name">RubiKsolver</span><span class="pl-desc">Scan a Rubik's cube with the camera and follow the steps</span></span>
+        </button>
         <button type="button" class="pl-icon pl-player" data-view="player" onclick="openView('player')">
           <span class="pl-emoji" aria-hidden="true">🎶</span>
           <span class="pl-text"><span class="pl-name">Player</span><span class="pl-desc">Music and video player with a playlist</span></span>
@@ -2216,6 +2222,12 @@ html.pp-max #popcorn-trigger { display: none !important; }
     <!-- 📖 RR DICTIONARY: every word with a double R in all languages, plus the RV side quest (rr-dictionary/) -->
     <div class="tab-view gf-view" id="view-dict">
       <iframe class="gf-frame" id="dict-frame" title="RR Dictionary" allow="fullscreen" allowfullscreen></iframe>
+    </div>
+
+    <!-- 🧩 RUBIKSOLVER: scan a Rubik's cube with the camera and follow the solution step by step (punk-script/rubiksolver.html, live at https://rudventur.github.io/punk-script/rubiksolver.html) -->
+    <div class="tab-view gf-view" id="view-rubik">
+      <iframe class="gf-frame" id="rubik-frame" title="RubiKsolver, camera cube solver" allow="camera; fullscreen" allowfullscreen
+        data-src="https://rudventur.github.io/punk-script/rubiksolver.html"></iframe>
     </div>
 
     <!-- 🎶 PLAYER: the multimedia player (media-player/index.html) -->
@@ -2639,6 +2651,7 @@ const VIEW_TITLES = {
   dict: '📖 RR Dictionary · double R words and the RV side quest',
   player: '🎶 Player · music and video',
   alpha: '🔤 World Alphabets · writing systems of the world',
+  rubik: '🧩 RubiKsolver · scan a cube and follow the steps',
   maker: '✍️ Describer',
   cookies: '🍪 Cookies',
   launch: '🚀 Tools'
@@ -2676,6 +2689,7 @@ function switchToTab(tabName) {
   if (tabName === 'dict') dictLoad();
   if (tabName === 'player') playerLoad();
   if (tabName === 'alpha') alphaLoad();
+  if (tabName === 'rubik') rubikLoad();
   view.scrollTop = 0;
 }
 function openView(name) {
@@ -2782,6 +2796,13 @@ function goldenLoad() {
   fr.src = src;
 }
 
+
+// 🧩 RubiKsolver: the punk-script solver page loads the first time its view opens (camera allowed for the cube scan)
+function rubikLoad() {
+  const fr = document.getElementById('rubik-frame');
+  if (!fr || fr.getAttribute('src')) return;
+  fr.src = fr.dataset.src;
+}
 
 function alphaLoad() {
   const fr = document.getElementById('alpha-frame');
