@@ -477,6 +477,215 @@
       '(a screen with a down arrow), or open the browser menu (⋮) → "Cast, save and share" → "Install page as app".' + tail;
   }
 
+  // 7. screen choices (added 2026-12-24): title bars, zoom and fit to width.
+  //    Remembered per device in localStorage:
+  //      rvScreenBars  'hide' | 'show' | 'small'   (missing = automatic)
+  //      rvScreenZoom  a number, 1 = normal
+  //      rvScreenFit   'width'                     (missing = normal)
+  //    Automatic: a page opened inside another RUDVENTUR page (a desktop window,
+  //    the popcorn window, a full-screen layer) hides its own big title, because
+  //    the window around it already shows the name in its top bar.
+  var BARS_KEY = 'rvScreenBars', ZOOM_KEY = 'rvScreenZoom', FIT_KEY = 'rvScreenFit';
+  var ZOOM_MIN = 0.5, ZOOM_MAX = 2, ZOOM_STEP = 0.1;
+  function framedByOurs() {
+    if (!IN_FRAME) return false;
+    try {
+      var fo = window.frameElement;          // same site: we can see our own frame
+      if (fo) return true;
+      var ref = document.referrer;
+      if (!ref) return false;
+      var h = new URL(ref).hostname;
+      return h === location.hostname || LAYER_HOSTS[h] === 1 || h === 'localhost' || h === '127.0.0.1';
+    } catch (e) { return false; }           // framed by another site: leave it alone
+  }
+  var IN_OURS = framedByOurs();
+  function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { if (v === '' || v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function barsChoice() { var v = lsGet(BARS_KEY); return (v === 'hide' || v === 'show' || v === 'small') ? v : 'auto'; }
+  function zoomChoice() { var z = parseFloat(lsGet(ZOOM_KEY)); return (z >= ZOOM_MIN && z <= ZOOM_MAX) ? Math.round(z * 100) / 100 : 1; }
+  function fitChoice() { return lsGet(FIT_KEY) === 'width' ? 'width' : 'normal'; }
+
+  var SCREEN_CSS =
+    // big titles hidden (the controls in the same bar stay)
+    'html.rv-bars-hide header h1,html.rv-bars-hide header .title-row,html.rv-bars-hide header .tagline,' +
+    'html.rv-bars-hide header .version,html.rv-bars-hide #header>h1,html.rv-bars-hide .pp-header .pp-title,' +
+    'html.rv-bars-hide body>h1,html.rv-bars-hide body>.title,html.rv-bars-hide .sfu-header h1,' +
+    'html.rv-bars-hide [data-rv-title]{display:none!important}' +
+    'html.rv-bars-hide header,html.rv-bars-hide #header,html.rv-bars-hide .pp-header{padding-top:4px!important;padding-bottom:4px!important}' +
+    // smaller title bars
+    'html.rv-bars-small header h1,html.rv-bars-small #header>h1,html.rv-bars-small .pp-header .pp-title,' +
+    'html.rv-bars-small body>h1,html.rv-bars-small [data-rv-title]{font-size:1rem!important;letter-spacing:1px!important;margin:0!important}' +
+    'html.rv-bars-small header .tagline,html.rv-bars-small header .version{font-size:.6rem!important;margin:0!important}' +
+    'html.rv-bars-small header,html.rv-bars-small #header,html.rv-bars-small .pp-header{padding-top:3px!important;padding-bottom:3px!important}' +
+    'html.rv-bars-small .rvd-bar{height:26px!important}html.rv-bars-small .rvd-bar button{height:22px!important}' +
+    'html.rv-bars-hide .rvd-title{display:none}' +
+    // fit to width
+    'html.rv-fit-width body{max-width:100vw!important;overflow-x:hidden}' +
+    'html.rv-fit-width img,html.rv-fit-width video,html.rv-fit-width canvas,html.rv-fit-width iframe,html.rv-fit-width table{max-width:100%!important}' +
+    // screen choices group in the menus
+    '.rv-menu .rv-screen-head,.rv-screen-group .rv-screen-head{font-size:10px;letter-spacing:2px;color:#00ff41;opacity:.7;padding:6px 11px 2px;text-transform:uppercase}' +
+    '.rv-menu button.rv-on{color:#00ff41;font-weight:900}' +
+    '.rv-screen-group button.rv-on{color:#00ff41;font-weight:900}';
+  var screenCssOn = false;
+  function screenCss() {
+    if (screenCssOn) return;
+    var st = document.createElement('style');
+    st.id = 'rv-screen-css';
+    st.textContent = SCREEN_CSS;
+    (document.head || document.documentElement).appendChild(st);
+    screenCssOn = true;
+  }
+  function applyBars() {
+    var root = document.documentElement, c = barsChoice();
+    var hide = c === 'hide' || (c === 'auto' && IN_OURS);
+    root.classList.toggle('rv-bars-hide', hide);
+    root.classList.toggle('rv-bars-small', c === 'small');
+  }
+  var fitZoom = 1;
+  function applyZoom() {
+    var z = zoomChoice() * fitZoom;
+    var root = document.documentElement;
+    if (Math.abs(z - 1) < 0.001) root.style.removeProperty('zoom');
+    else root.style.zoom = String(Math.round(z * 1000) / 1000);
+    // the R tab list and the page's own full screen lists keep their own size,
+    // so the choices stay easy to read and tap when the page is bigger or smaller
+    var inv = Math.abs(z - 1) < 0.001 ? '' : String(Math.round(1000 / z) / 1000);
+    [menu, document.getElementById('logo-menu'), document.getElementById('viewMenu')].forEach(function (m) {
+      if (!m) return;
+      if (inv) m.style.zoom = inv; else m.style.removeProperty('zoom');
+    });
+  }
+  function measureFit() {
+    document.documentElement.classList.toggle('rv-fit-width', fitChoice() === 'width');
+    if (fitChoice() !== 'width') { if (fitZoom !== 1) { fitZoom = 1; applyZoom(); } return; }
+    fitZoom = 1; applyZoom();
+    var root = document.documentElement;
+    // let layout settle, then shrink just enough that nothing sticks out sideways
+    setTimeout(function () {
+      var wide = Math.max(root.scrollWidth, document.body ? document.body.scrollWidth : 0);
+      var view = root.clientWidth;
+      if (wide > view + 2) { fitZoom = Math.max(ZOOM_MIN, Math.floor(view / wide * 100) / 100); applyZoom(); }
+    }, 60);
+  }
+  function applyScreen() { screenCss(); applyBars(); applyZoom(); measureFit(); markScreen(); }
+  function screen(what) {
+    var z = zoomChoice();
+    if (what === 'bars-hide') lsSet(BARS_KEY, 'hide');
+    else if (what === 'bars-show') lsSet(BARS_KEY, IN_OURS ? 'show' : '');
+    else if (what === 'bars-small') lsSet(BARS_KEY, 'small');
+    else if (what === 'bars-auto') lsSet(BARS_KEY, '');
+    else if (what === 'bigger') { lsSet(ZOOM_KEY, String(Math.min(ZOOM_MAX, Math.round((z + ZOOM_STEP) * 100) / 100))); }
+    else if (what === 'smaller') { lsSet(ZOOM_KEY, String(Math.max(ZOOM_MIN, Math.round((z - ZOOM_STEP) * 100) / 100))); }
+    else if (what === 'fit-width') lsSet(FIT_KEY, fitChoice() === 'width' ? '' : 'width');
+    else if (what === 'true-fullscreen') {
+      if (isFS()) exitFS(); else requestFS();
+    }
+    else if (what === 'normal') { lsSet(ZOOM_KEY, ''); lsSet(FIT_KEY, ''); fitZoom = 1; }
+    else if (what === 'reset') { lsSet(ZOOM_KEY, ''); lsSet(FIT_KEY, ''); lsSet(BARS_KEY, ''); fitZoom = 1; }
+    applyScreen();
+    if ((!IN_FRAME || IN_OURS) && /^bars-/.test(what)) tellFrames(what);
+    applyScreen();
+    try { window.dispatchEvent(new CustomEvent('rv-screen', { detail: screenState() })); } catch (e) {}
+  }
+  function screenState() {
+    return { bars: barsChoice(), zoom: zoomChoice(), fit: fitChoice(), inside: IN_OURS, compact: document.documentElement.classList.contains('rv-bars-hide') };
+  }
+  var SCREEN_ITEMS = [
+    ['true-fullscreen', '\u26F6 True full screen (hide browser bars)'],
+    ['bars-hide', '\u25A4 Hide big title bars'],
+    ['bars-small', '\u25A5 Smaller title bars'],
+    ['bars-show', '\u25A3 Show title bars'],
+    ['fit-width', '\u2194 Fit to width'],
+    ['bigger', '\uFF0B Bigger'],
+    ['smaller', '\uFF0D Smaller'],
+    ['normal', '\u25A2 Normal size']
+  ];
+  function markScreen() {
+    var st = screenState();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rv-screen]'), function (b) {
+      var w = b.getAttribute('data-rv-screen'), on = false;
+      if (w === 'bars-hide') on = st.compact;
+      else if (w === 'bars-small') on = st.bars === 'small';
+      else if (w === 'bars-show') on = !st.compact && st.bars !== 'small';
+      else if (w === 'fit-width') on = st.fit === 'width';
+      else if (w === 'normal') on = st.zoom === 1 && st.fit === 'normal';
+      b.classList.toggle('rv-on', on);
+      if (w === 'bigger' || w === 'smaller') {
+        var base = w === 'bigger' ? '\uFF0B Bigger' : '\uFF0D Smaller';
+        b.textContent = base + ' (' + Math.round(st.zoom * 100) + '%)';
+      }
+    });
+  }
+  // builds the screen choices inside a menu element (the R tab menu, or a page's own menu)
+  function fillScreenGroup(box) {
+    box.textContent = '';
+    box.classList.add('rv-screen-group');
+    box.appendChild(Object.assign(document.createElement('div'), { className: 'rv-sep' }));
+    var head = document.createElement('div');
+    head.className = 'rv-screen-head';
+    head.textContent = 'Screen size and title bars';
+    box.appendChild(head);
+    SCREEN_ITEMS.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = it[1];
+      b.setAttribute('role', 'menuitem');
+      b.setAttribute('data-rv-screen', it[0]);
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        screen(it[0]);
+        // bigger / smaller / fit can be tapped again, so keep the list open for them
+        if (it[0] !== 'bigger' && it[0] !== 'smaller' && it[0] !== 'fit-width') {
+          closeMenu();
+          var lm = b.closest('.logo-menu, .view-menu');
+          if (lm) lm.classList.remove('show', 'open');
+        }
+      });
+      box.appendChild(b);
+    });
+    markScreen();
+  }
+  function addScreenToOwnMenus() {
+    // pages with their own full screen list (the hub logo menu, Snout First, the translator)
+    var menus = document.querySelectorAll('#logo-menu, .logo-menu, #viewMenu, .view-menu');
+    Array.prototype.forEach.call(menus, function (m) {
+      if (m.classList.contains('rv-menu') || m.querySelector('.rv-screen-group')) return;
+      var box = document.createElement('div');
+      m.appendChild(box);
+      fillScreenGroup(box);
+    });
+  }
+  // a page opened inside a RUDVENTUR window: on a phone the window fills the
+  // screen, so the R tab of the page around it sits on top of this page's own R
+  // tab. The page around passes its screen choices down here.
+  var SCREEN_MSG = 'rudventur-screen-choice';
+  function fromOurs(e) {
+    if (e.source !== window.parent) return false;
+    try { var h = new URL(e.origin).hostname; return h === location.hostname || LAYER_HOSTS[h] === 1 || h === 'localhost' || h === '127.0.0.1'; }
+    catch (err) { return false; }
+  }
+  if (IN_FRAME) {
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!d || d.type !== SCREEN_MSG || typeof d.what !== 'string' || !IN_OURS || !fromOurs(e)) return;
+      if (!/^(bars-(hide|show|small|auto)|bigger|smaller|fit-width|normal|reset)$/.test(d.what)) return;
+      screen(d.what);
+    });
+  }
+  function tellFrames(what) {
+    Array.prototype.forEach.call(document.querySelectorAll('iframe'), function (f) {
+      try {
+        var u = new URL(f.src || f.getAttribute('src') || '', location.href);
+        if (!(u.hostname === location.hostname || LAYER_HOSTS[u.hostname] === 1)) return;
+        f.contentWindow.postMessage({ type: SCREEN_MSG, what: what }, u.origin);
+      } catch (e) {}
+    });
+  }
+  window.addEventListener('resize', function () { if (fitChoice() === 'width') measureFit(); });
+  window.addEventListener('storage', function (e) {
+    if (e.key === BARS_KEY || e.key === ZOOM_KEY || e.key === FIT_KEY) applyScreen();
+  });
+
   // 4. logo menu — same options as the hub's RUDVENTUR logo
   var CSS =
     '.rv-menu{position:fixed;z-index:2147483646;min-width:250px;background:#0e0e10;border:1px solid #333;' +
@@ -579,6 +788,10 @@
     extrasBox.className = 'rv-extras';
     menu.appendChild(extrasBox);
     renderExtras();
+    var screenBox = document.createElement('div');
+    screenBox.className = 'rv-screen-box';
+    menu.appendChild(screenBox);
+    fillScreenGroup(screenBox);
     menu.appendChild(Object.assign(document.createElement('div'), { className: 'rv-sep' }));
     var isep = Object.assign(document.createElement('div'), { className: 'rv-sep' });
     isep.setAttribute('data-rv-install', '');
@@ -628,7 +841,7 @@
     });
     // the R button is always there, even when the page's logo is hidden or
     // scrolled away (inside a layer, the layer's own tab carries it instead)
-    if (!ownMenu && !IN_FRAME) {
+    if ((!IN_FRAME || IN_OURS) && !document.documentElement.hasAttribute('data-rv-nofab')) {
       buildMenu();
       var fab = document.createElement('button');
       fab.type = 'button';
@@ -644,7 +857,7 @@
     if (!IN_FRAME && !document.documentElement.hasAttribute('data-rv-noinstall')) {
       var ifab = document.createElement('button');
       ifab.type = 'button';
-      ifab.className = 'rv-fab rv-fab-install' + ((!ownMenu) ? '' : ' rv-fab-solo');
+      ifab.className = 'rv-fab rv-fab-install' + (document.documentElement.hasAttribute('data-rv-nofab') ? ' rv-fab-solo' : '');
       ifab.title = 'Install the RUDVENTUR app';
       ifab.setAttribute('aria-label', 'Install the RUDVENTUR app');
       ifab.setAttribute('data-rv-install', '');
@@ -654,7 +867,20 @@
       document.body.appendChild(ifab);
     }
   }
-  function init() { initLogo(); syncInstall(); }
+  document.addEventListener('load', function (e) {
+    var f = e.target;
+    if (!f || f.tagName !== 'IFRAME') return;
+    var b = barsChoice();
+    if (b === 'auto') return;
+    try {
+      var u = new URL(f.src || '', location.href);
+      if (!(u.hostname === location.hostname || LAYER_HOSTS[u.hostname] === 1)) return;
+      setTimeout(function () { try { f.contentWindow.postMessage({ type: SCREEN_MSG, what: 'bars-' + b }, u.origin); } catch (err) {} }, 400);
+    } catch (err) {}
+  }, true);
+
+  function init() { initLogo(); syncInstall(); applyScreen(); addScreenToOwnMenus(); }
+  applyScreen();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
@@ -668,6 +894,8 @@
     // added 2026-10-09
     addMenuItem: addMenuItem, removeMenuItem: removeMenuItem,
     // added 2026-12-12
-    backPush: backPush, backDrop: backDrop, LABELS: LABELS
+    backPush: backPush, backDrop: backDrop, LABELS: LABELS,
+    // added 2026-12-24
+    screen: screen, screenState: screenState
   };
 })();
