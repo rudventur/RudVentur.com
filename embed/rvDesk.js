@@ -227,6 +227,51 @@
     ], 'websites']
   ];
 
+
+  // ── 💚 MENTAL HEALTH (added 2026-12-25): its own row in the top-left menu, 3 categories, immediate help first ──
+  // An entry: { n: name, d: favicon domain, u: page, note: short words, tel: [[label, href], ...] }
+  // Every number was checked on the organisation's own site on 2026-12-25.
+  var MENTAL = [
+    ['🆘 IMMEDIATE HELP', [
+      { n: 'Emergency services — call 999', d: 'nhs.uk', u: 'https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/', note: 'If a life is at risk, call now', tel: [['📞 Call 999', 'tel:999']] },
+      { n: 'Samaritans', d: 'samaritans.org', u: 'https://www.samaritans.org/how-we-can-help/contact-samaritan/', note: 'Free, day or night, 365 days a year', tel: [['📞 Call 116 123', 'tel:116123']] },
+      { n: 'Shout — text support', d: 'giveusashout.org', u: 'https://giveusashout.org/get-help/', note: 'Free, 24/7. Text the word SHOUT', tel: [['💬 Text SHOUT to 85258', 'sms:85258?&body=SHOUT']] },
+      { n: 'NHS 111 — mental health option', d: 'nhs.uk', u: 'https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/', note: 'Call 111 and choose the mental health option', tel: [['📞 Call 111', 'tel:111']] },
+      { n: 'Oxleas NHS — help in a crisis', d: 'oxleas.nhs.uk', u: 'https://oxleas.nhs.uk/help-in-a-crisis', note: 'Greenwich, Bexley, Bromley. Now: call NHS 111, choose the mental health option', tel: [['📞 Call 111', 'tel:111']] },
+      { n: 'South London NHS crisis support on WhatsApp', d: 'oxleas.nhs.uk', u: 'https://oxleas.nhs.uk/help-in-a-crisis', note: 'Message 0303 330 1511 on WhatsApp' },
+      { n: 'Hestia — London Crisis Support Directory', d: 'hestia.org', u: 'https://www.hestia.org/hestia-london-crisis-support-directory', note: 'Crisis cafes across London, by borough' }
+    ]],
+    ['🧔 FOR MEN', [
+      { n: 'CALM', d: 'thecalmzone.net', u: 'https://www.thecalmzone.net/get-support/suicide/helpline', note: 'Helpline and webchat, 5pm to midnight every day', tel: [['📞 Call 0800 58 58 58', 'tel:0800585858']] },
+      { n: "Andy's Man Club", d: 'andysmanclub.co.uk', u: 'https://andysmanclub.co.uk/', note: 'Free talking groups for men, Mondays 7pm' },
+      { n: "Men's Sheds", d: 'menssheds.org.uk', u: 'https://menssheds.org.uk/', note: 'Men meeting up to make things and talk' },
+      { n: 'ManKind Initiative', d: 'mankind.org.uk', u: 'https://mankind.org.uk/', note: 'For men facing domestic abuse, Mon–Fri 10am–4pm', tel: [['📞 Call 0808 800 1170', 'tel:08088001170']] },
+      { n: 'Mind Side by Side', d: 'sidebyside.mind.org.uk', u: 'https://sidebyside.mind.org.uk/', note: 'Online community, open day and night' },
+      { n: 'NHS Talking Therapies', d: 'nhs.uk', u: 'https://www.nhs.uk/service-search/mental-health/find-an-nhs-talking-therapies-service/', note: 'Sign yourself up online, talking not pills' },
+      { n: 'SMART Recovery UK', d: 'smartrecovery.org.uk', u: 'https://smartrecovery.org.uk/', note: 'Meetings to cut down drink and drugs' },
+      { n: 'Blue Cross — pet loss support', d: 'bluecross.org.uk', u: 'https://www.bluecross.org.uk/pet-loss-support', note: 'Every day, 8.30am to 8.30pm', tel: [['📞 Call 0800 096 6606', 'tel:08000966606']] }
+    ]],
+    ['👩 FOR WOMEN', [
+      { n: "Women's Aid", d: 'womensaid.org.uk', u: 'https://womensaid.org.uk/information-support/', note: 'Information and support for women' },
+      { n: 'Refuge — National Domestic Abuse Helpline', d: 'nationaldahelpline.org.uk', u: 'https://www.nationaldahelpline.org.uk/', note: 'Free, 24 hours a day', tel: [['📞 Call 0808 2000 247', 'tel:08082000247']] },
+      { n: 'Mind', d: 'mind.org.uk', u: 'https://www.mind.org.uk/', note: 'Mental health information line, Mon–Fri 9am–6pm', tel: [['📞 Call 0300 123 3393', 'tel:03001233393']] },
+      { n: 'Rape Crisis England & Wales', d: 'rapecrisis.org.uk', u: 'https://rapecrisis.org.uk/', note: 'Free support line, 24/7', tel: [['📞 Call 0808 500 2222', 'tel:08085002222']] },
+      { n: 'Mind Side by Side', d: 'sidebyside.mind.org.uk', u: 'https://sidebyside.mind.org.uk/', note: 'Online community, open day and night' },
+      { n: 'NHS Talking Therapies', d: 'nhs.uk', u: 'https://www.nhs.uk/service-search/mental-health/find-an-nhs-talking-therapies-service/', note: 'Sign yourself up online, talking not pills' },
+      { n: 'SMART Recovery UK', d: 'smartrecovery.org.uk', u: 'https://smartrecovery.org.uk/', note: 'Meetings to cut down drink and drugs' },
+      { n: 'Blue Cross — pet loss support', d: 'bluecross.org.uk', u: 'https://www.bluecross.org.uk/pet-loss-support', note: 'Every day, 8.30am to 8.30pm', tel: [['📞 Call 0800 096 6606', 'tel:08000966606']] }
+    ]]
+  ];
+
+  // Real brand icons added under the text lists of these top-left groups (the text lists stay as they are).
+  // Same favicon way as the BANKS icons. An APPS id opens that app the same way its text row does.
+  var GROUP_ICONS = {
+    '🗺️ MAPS': [['ventusky.com', 'ventusky'], ['windy.com', 'windy'], ['map.blitzortung.org', 'blitz'], ['earth.nullschool.net', 'nullschool'], ['zoom.earth', 'zoomearth']],
+    '🚲 BIG BIKE SHOPS': [['comptoncycles.co.uk', 'compton'], ['evanscycles.com', 'evans'], ['halfords.com', 'halfords'], ['tredz.co.uk', 'tredz'],
+      ['leisurelakesbikes.com', 'leisure'], ['sigmasports.com', 'sigma'], ['rutlandcycling.com', 'rutland'], ['rosebikes.com', 'rose']],
+    '🔧 BIKE BUILDER': [['parktool.com', 'parktool'], ['sheldonbrown.com', 'sheldon'], ['shimano.com', 'shimano']]
+  };
+
   var CSS = [
     ':root{--rvd-neon:#00ff41;--rvd-yellow:#ffe600;--rvd-bg:#07090a}',
     // room for the taskbar and the round corner buttons above it, so the end of the page is never under them
@@ -254,6 +299,19 @@
     '#rvd-menu .rvd-mi{justify-content:flex-start}#rvd-menu .rvd-grp{justify-content:space-between}',
     '#rvd-menu .rvd-lbl{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}',
     '@media (max-width:640px){#rvd-menu{width:calc(100vw - 20px);max-height:calc(100vh - 120px)}}',
+    /* mental health rows: real logo + name + tappable phone / text links */
+    '#rvd-menu .rvd-mh-cat{padding:8px 6px 2px;color:#7fdc9a;font-size:12px;letter-spacing:1px}',
+    '#rvd-menu .rvd-mh{display:flex;align-items:center;gap:8px;margin:4px 2px;padding:4px 6px;background:#101417;border:1px solid #1f3a26;border-radius:10px}',
+    '#rvd-menu .rvd-mh>img,#rvd-menu .rvd-mh>span{width:30px;height:30px;border-radius:6px;object-fit:contain;flex:none;background:#fff;display:flex;align-items:center;justify-content:center;color:#000}',
+    '#rvd-menu .rvd-mh-txt{flex:1;min-width:0;display:flex;flex-direction:column}',
+    '#rvd-menu .rvd-mh-name{display:flex;align-items:center;justify-content:flex-start;text-align:left;min-height:40px;color:#cfe;text-decoration:none;font-size:12px;line-height:1.3;overflow-wrap:anywhere}',
+    '#rvd-menu .rvd-mh-name:hover,#rvd-menu .rvd-mh-name:focus-visible{color:#fff;text-decoration:underline}',
+    '#rvd-menu .rvd-mh-note{color:#789;font-size:10px;line-height:1.3;padding-bottom:4px}',
+    '#rvd-menu .rvd-mh-tels{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px}',
+    '#rvd-menu .rvd-mh-tel{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--rvd-neon);border-radius:8px;',
+    'color:var(--rvd-neon);text-decoration:none;font-weight:700;font-size:12px;background:#052}',
+    '#rvd-menu .rvd-mh-tel:hover,#rvd-menu .rvd-mh-tel:focus-visible{background:#084;color:#fff}',
+    '@media (pointer:coarse){#rvd-menu .rvd-mh-name,#rvd-menu .rvd-mh-tel{min-height:46px}}',
     /* bottom corners */
     '.rvd-corner{position:fixed;bottom:62px;z-index:1600;display:flex;gap:8px}',
     '#rvd-bl{left:12px}#rvd-br{right:12px}',
@@ -607,6 +665,50 @@
   });
 
 
+  // a favicon picture of a site, the same Google favicon source the BANKS icons use
+  function favImg(dom, fallbackLetter) {
+    var img = document.createElement('img');
+    img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+    img.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(dom);
+    img.addEventListener('error', function () { var sp = el('span', '', fallbackLetter || ''); img.replaceWith(sp); });
+    return img;
+  }
+  // brand icon that opens an APPS entry the same way its text row does (window, or real tab)
+  function appIconBtn(dom, id, done) {
+    var a = APPS[id]; if (!a) return null;
+    var b = el('button', 'rvd-ib'); b.type = 'button';
+    b.title = a.title; b.setAttribute('aria-label', a.title);
+    b.appendChild(favImg(dom, a.icon));
+    b.addEventListener('click', function () { if (done) done(); open(id); });
+    return b;
+  }
+  function fillMental(into) {
+    MENTAL.forEach(function (cat) {
+      into.appendChild(el('div', 'rvd-mh-cat', cat[0]));
+      cat[1].forEach(function (e) {
+        var row = el('div', 'rvd-mh');
+        row.appendChild(favImg(e.d, e.n.charAt(0)));
+        var txt = el('div', 'rvd-mh-txt');
+        var a = document.createElement('a');
+        a.className = 'rvd-mh-name'; a.href = e.u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = e.n; a.setAttribute('data-rv-nolayer', '');
+        txt.appendChild(a);
+        if (e.note) txt.appendChild(el('div', 'rvd-mh-note', e.note));
+        if (e.tel && e.tel.length) {
+          var tels = el('div', 'rvd-mh-tels');
+          e.tel.forEach(function (t) {
+            var l = document.createElement('a'); l.className = 'rvd-mh-tel'; l.href = t[1]; l.textContent = t[0];
+            l.setAttribute('aria-label', e.n + ': ' + t[0]);
+            tels.appendChild(l);
+          });
+          txt.appendChild(tels);
+        }
+        row.appendChild(txt);
+        into.appendChild(row);
+      });
+    });
+  }
+
   // one icon button: an APPS id (opens that app) or [name, domain, optionalUrl] (real tab, the site's favicon)
   function iconBtn(item, done) {
     var b = el('button', 'rvd-ib'); b.type = 'button';
@@ -691,6 +793,10 @@
           out.push({ n: it[0], h: (it[0] + ' ' + it[1] + ' ' + label).toLowerCase(), href: href, dom: it[1] });
         }); });
       });
+      MENTAL.forEach(function (cat) { cat[1].forEach(function (e) {
+        if (seen[e.u]) return; seen[e.u] = 1;
+        out.push({ n: e.n, h: (e.n + ' ' + e.d + ' mental health ' + cat[0] + ' ' + (e.note || '')).toLowerCase(), href: e.u, dom: e.d });
+      }); });
       if (window.rvLinks) {
         rvLinks.countries.forEach(function (c) {
           rvLinks.cats.forEach(function (cat) {
@@ -766,6 +872,11 @@
         b.addEventListener('click', function () { closeNotch(); open(id); });
         sub.appendChild(b);
       });
+      if (GROUP_ICONS[grp[0]]) {
+        var ig = el('div', 'rvd-grid');
+        GROUP_ICONS[grp[0]].forEach(function (pair) { var ib = appIconBtn(pair[0], pair[1], closeNotch); if (ib) ig.appendChild(ib); });
+        sub.appendChild(ig);
+      }
       menu.appendChild(g); menu.appendChild(sub);
     });
     // 📲 install the app — sits between the site groups and the service icon menus (hides once installed)
@@ -851,6 +962,11 @@
       czState = 1; cz[1].appendChild(el('div', 'rvd-mi', 'Loading…'));
       withLinks(function () { rvLinks.ensureStyle(); rvLinks.loadStatus().then(buildCitizen); });
     });
+    // 💚 MENTAL HEALTH: its own row, 3 categories (immediate help first, for men, for women)
+    var mh = group('💚', 'MENTAL HEALTH');
+    ex(mh[0], 'Opens mental health help in 3 parts: immediate help first, then for men, then for women. Phone numbers can be tapped to call.');
+    fillMental(mh[1]);
+    menu.appendChild(mh[0]); menu.appendChild(mh[1]);
     // icon-only service menus (same builder the home page tiles use: rvDesk.mountIcons).
     // The free and public service groups (FREE_PUBLIC) sit together under one 🌐 FREE & PUBLIC row.
     var fpGroup = null;
