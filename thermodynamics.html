@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔥 Thermodynamics · the laws of heat</title>
+<style>
+:root{--bg:#000502;--card:rgba(0,20,8,.92);--line:#1f5a30;--txt:#e0ffe0;--dim:#6fb884;--gold:#ffd700;--hot:#ff6b3d;--cold:#5cc8ff;--font:'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,rgba(255,107,61,.12),transparent 55%),var(--bg);color:var(--txt);font:16px/1.55 var(--font)}
+main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+header{text-align:center;padding:8px 0 6px}
+h1{margin:0;font-size:1.6rem;color:var(--gold);text-shadow:0 0 18px rgba(255,215,0,.35);letter-spacing:1px}
+header p{margin:8px auto 0;color:var(--dim);max-width:60ch}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 6px}
+nav a{padding:6px 11px;border:1px solid var(--line);border-radius:999px;color:var(--txt);text-decoration:none;font-size:.85rem}
+nav a:hover,nav a:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.law{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 14px 12px;margin:14px 0;box-shadow:0 0 16px rgba(0,255,65,.08)}
+.law h2{margin:0 0 8px;font-size:1.2rem;color:var(--gold);letter-spacing:.5px}
+.sound{margin:0 0 10px;padding:10px 12px;border-left:4px solid var(--gold);background:rgba(255,215,0,.07);border-radius:0 12px 12px 0;font-style:italic;font-size:1.02rem}
+.sound small{display:block;font-style:normal;color:var(--dim);font-size:.72rem;letter-spacing:1px;margin-bottom:3px}
+.law h3{margin:10px 0 3px;font-size:.78rem;color:var(--dim);letter-spacing:1.5px;font-weight:bold}
+.law p{margin:0 0 4px}
+.formula{display:inline-block;margin-top:2px;padding:6px 14px;border:1px dashed var(--gold);border-radius:10px;color:var(--gold);font-size:1.15rem;letter-spacing:1px;background:rgba(0,0,0,.4)}
+.formula + .fnote{display:block;color:var(--dim);font-size:.8rem;margin-top:4px}
+.play{border-color:var(--hot)}
+.play h2{color:var(--hot)}
+.bodies{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.body{border-radius:16px;padding:12px;text-align:center;border:2px solid #fff3;transition:background .3s,border-color .3s}
+.body .nm{font-size:.85rem;letter-spacing:1px}
+.body .tp{font-size:2rem;font-weight:bold;font-variant-numeric:tabular-nums}
+.flow{height:26px;position:relative;margin:4px 0 8px;overflow:hidden;border-radius:13px;background:rgba(0,0,0,.45);border:1px solid var(--line)}
+.flow i{position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);opacity:0}
+.flow.run i{animation:heatmove 1.4s linear infinite}
+.flow.run i:nth-child(2){animation-delay:.35s}.flow.run i:nth-child(3){animation-delay:.7s}.flow.run i:nth-child(4){animation-delay:1.05s}
+.flow.rev i{animation-direction:reverse}
+@keyframes heatmove{0%{left:2%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:96%;opacity:0}}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sliders label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--dim)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{padding:10px 16px;border-radius:12px;border:1.5px solid var(--gold);background:rgba(255,215,0,.12);color:var(--gold);font:bold .95rem var(--font);cursor:pointer}
+button:hover,button:focus-visible{background:var(--gold);color:#000;outline:none}
+.status{margin:10px 0 0;min-height:1.5em;color:var(--txt)}
+.status b{color:var(--gold)}
+.rel{border-color:#ff7ad9;background:linear-gradient(160deg,rgba(255,122,217,.08),rgba(0,20,8,.92))}
+.rel h2{color:#ff9fe3}
+.rel p{margin:0 0 10px}
+footer{text-align:center;color:var(--dim);font-size:.8rem;margin-top:18px}
+@media (max-width:420px){
+  body{font-size:15px}
+  h1{font-size:1.35rem}
+  .sliders{grid-template-columns:1fr}
+  .body .tp{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){.flow.run i{animation:none;opacity:.8}.flow.run i:nth-child(1){left:20%}.flow.run i:nth-child(2){left:40%}.flow.run i:nth-child(3){left:60%}.flow.run i:nth-child(4){left:80%}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🔥 Thermodynamics</h1>
+    <p>The laws of heat and energy, as they sound, then in plain words, with a small example and the key formula for each.</p>
+  </header>
+  <nav aria-label="Jump to a law">
+    <a href="#zeroth">Zeroth</a><a href="#first">First</a><a href="#second">Second</a><a href="#third">Third</a><a href="#play">Try it</a><a href="#relations">Relations</a>
+  </nav>
+
+  <section class="law" id="zeroth">
+    <h2>Zeroth law</h2>
+    <blockquote class="sound"><small>AS IT SOUNDS</small>“If two systems are each in thermal equilibrium with a third system, then they are in thermal equilibrium with each other.”</blockquote>
+    <h3>IN PLAIN WORDS</h3>
+    <p>If thing A is the same warmth as thing C, and thing B is the same warmth as thing C, then A and B are the same warmth as each other. “Thermal equilibrium” just means no heat is moving between them any more, because they are equally warm.</p>
+    <h3>EVERYDAY EXAMPLE</h3>
+    <p>A thermometer tells you how warm you are, because the thermometer and your body settle at the same warmth. This law is why we can measure temperature at all.</p>
+    <h3>KEY FORMULA</h3>
+    <span class="formula">If A = C and B = C, then A = B</span>
+    <span class="fnote">Here A, B and C stand for the temperatures of three things.</span>
+  </section>
+
+  <section class="law" id="first">
+    <h2>First law</h2>
+    <blockquote class="sound"><small>AS IT SOUNDS</small>“Energy cannot be created or destroyed, only changed from one form to another.” Or, for heat: “The change in the internal energy of a system equals the heat added to it minus the work done by it.”</blockquote>
+    <h3>IN PLAIN WORDS</h3>
+    <p>The energy inside a thing grows when heat comes in, and shrinks when the thing does work, like pushing something. Nothing is lost. It only moves or changes shape.</p>
+    <h3>EVERYDAY EXAMPLE</h3>
+    <p>Rub your hands together. The work of rubbing turns into heat, and your hands get warm. The kettle turns electricity into heat in the water.</p>
+    <h3>KEY FORMULA</h3>
+    <span class="formula">ΔU = Q − W</span>
+    <span class="fnote">ΔU is the change in energy inside, Q is the heat added, W is the work done by the thing. (Δ means “change in”.)</span>
+  </section>
+
+  <section class="law" id="second">
+    <h2>Second law</h2>
+    <blockquote class="sound"><small>AS IT SOUNDS</small>“The entropy of an isolated system never decreases.” And: “Heat flows on its own from a hotter body to a colder body, never the other way.”</blockquote>
+    <h3>IN PLAIN WORDS</h3>
+    <p>Left alone, things spread out and mix. Heat goes from warm to cold until everything is even. “Entropy” is a measure of how spread out and mixed up the energy is. The world moves towards more mixing, never less, all by itself.</p>
+    <h3>EVERYDAY EXAMPLE</h3>
+    <p>A hot cup of tea cools down to room warmth. It never gets hotter by itself. A drop of milk spreads through coffee, and never gathers back into a drop.</p>
+    <h3>KEY FORMULA</h3>
+    <span class="formula">ΔS ≥ 0</span>
+    <span class="fnote">S is entropy. Its change, ΔS, is zero or more for everything taken together.</span>
+  </section>
+
+  <section class="law" id="third">
+    <h2>Third law</h2>
+    <blockquote class="sound"><small>AS IT SOUNDS</small>“As the temperature of a system approaches absolute zero, its entropy approaches a constant minimum value.” For a perfect crystal, that value is zero.</blockquote>
+    <h3>IN PLAIN WORDS</h3>
+    <p>Absolute zero is the coldest possible temperature, about minus 273 degrees Celsius. As things get close to it, their tiniest parts move less and less and settle into perfect order. You can get very close, but never quite reach it.</p>
+    <h3>EVERYDAY EXAMPLE</h3>
+    <p>Think of a busy room slowly going quiet and still as it gets colder. Near absolute zero, every tiny part sits in its place, calm and ordered.</p>
+    <h3>KEY FORMULA</h3>
+    <span class="formula">S → 0 as T → 0</span>
+    <span class="fnote">S is entropy, T is temperature measured from absolute zero. The arrow means “goes towards”.</span>
+  </section>
+
+  <section class="law play" id="play">
+    <h2>♨️ Try it: two bodies sharing heat</h2>
+    <p>Pick a starting warmth for each body, then press Start. Heat flows from the warmer one to the colder one until both are the same. That is the second law and the zeroth law, happening in front of you.</p>
+    <div class="bodies">
+      <div class="body" id="bodyA"><div class="nm">BODY A</div><div class="tp" id="tempA">80°</div></div>
+      <div class="body" id="bodyB"><div class="nm">BODY B</div><div class="tp" id="tempB">10°</div></div>
+    </div>
+    <div class="flow" id="flow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="sliders">
+      <label>Body A starts at <span id="labA">80 degrees</span><input type="range" id="startA" min="0" max="100" value="80"></label>
+      <label>Body B starts at <span id="labB">10 degrees</span><input type="range" id="startB" min="0" max="100" value="10"></label>
+    </div>
+    <div class="btns">
+      <button type="button" id="go">▶ Start</button>
+      <button type="button" id="reset">↺ Reset</button>
+    </div>
+    <p class="status" id="status" aria-live="polite">Press Start to let the heat flow.</p>
+  </section>
+
+  <section class="law rel" id="relations">
+    <h2>💞 Relations as systems</h2>
+    <p>Any relation is like systems working on each other. Like the pull of gravity between bodies. Like heat moving from one thing to another. It is all relations between this and that.</p>
+    <p>Two people near each other change each other, the way two bodies share heat. Warmth, care and attention flow between them. Sometimes one gives more, sometimes the other, and over time they settle somewhere together.</p>
+    <p>And like gravity, the pull is always there, even across distance. Every body pulls on every other body. Every person we let close leaves a mark on us, and we leave one on them.</p>
+    <p>Knowing this does not make the hurt smaller. But it reminds us that we are not alone in the system. We are one of the bodies in it, and we matter to the balance. 🤍</p>
+  </section>
+
+  <footer>🍿 RudVentur · popcorn launcher</footer>
+</main>
+<script>
+(function () {
+  var a = 80, b = 10, timer = null;
+  var elA = document.getElementById('tempA'), elB = document.getElementById('tempB');
+  var boxA = document.getElementById('bodyA'), boxB = document.getElementById('bodyB');
+  var sA = document.getElementById('startA'), sB = document.getElementById('startB');
+  var flow = document.getElementById('flow'), status = document.getElementById('status');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function colour(t) {
+    // 0 = cold blue, 100 = hot red
+    var r = Math.round(40 + t * 2.1), g = Math.round(120 - t * 0.5), bl = Math.round(230 - t * 1.9);
+    return 'rgba(' + r + ',' + g + ',' + bl + ',0.28)';
+  }
+  function paint() {
+    elA.textContent = Math.round(a) + '°';
+    elB.textContent = Math.round(b) + '°';
+    boxA.style.background = colour(a); boxB.style.background = colour(b);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } flow.classList.remove('run', 'rev'); }
+  function reset() {
+    stop();
+    a = +sA.value; b = +sB.value;
+    document.getElementById('labA').textContent = a + ' degrees';
+    document.getElementById('labB').textContent = b + ' degrees';
+    paint();
+    status.textContent = 'Press Start to let the heat flow.';
+  }
+  function start() {
+    stop();
+    a = +sA.value; b = +sB.value; paint();
+    if (Math.abs(a - b) < 0.5) { status.innerHTML = 'Both bodies are already the same warmth: <b>thermal equilibrium</b>. No heat moves.'; return; }
+    flow.classList.add('run');
+    if (a < b) flow.classList.add('rev');
+    status.textContent = a > b ? 'Heat is flowing from body A to body B…' : 'Heat is flowing from body B to body A…';
+    if (reduce) { var m = (a + b) / 2; a = m; b = m; finish(); return; }
+    timer = setInterval(function () {
+      var d = (a - b) * 0.06;
+      a -= d; b += d;
+      paint();
+      if (Math.abs(a - b) < 0.6) { var mid = (a + b) / 2; a = mid; b = mid; finish(); }
+    }, 60);
+  }
+  function finish() {
+    stop(); paint();
+    status.innerHTML = 'Both bodies are now at <b>' + Math.round(a) + ' degrees</b>. They are in <b>thermal equilibrium</b>, and no more heat moves between them.';
+  }
+  sA.addEventListener('input', reset);
+  sB.addEventListener('input', reset);
+  document.getElementById('go').addEventListener('click', start);
+  document.getElementById('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

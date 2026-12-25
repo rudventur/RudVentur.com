@@ -1516,11 +1516,12 @@ html.embedded #topRightUser { display: none !important; }
 .pl-icon.pl-player { --pl-c: #d77bff; }
 .pl-icon.pl-alpha { --pl-c: #ffcc66; }
 .pl-icon.pl-rubik { --pl-c: #ff7ad9; }
+.pl-icon.pl-thermo { --pl-c: #ff8a3d; }
 /* wide: six columns, each icon two wide, so the second row of two icons sits centred under the first row of three */
 @media (min-width: 461px) {
   .pl-grid { grid-template-columns: repeat(6, 1fr); }
   .pl-icon { grid-column: span 2; }
-  .pl-icon.pl-player { grid-column: 3 / span 2; }
+  /* 12 tiles now fill four rows of three, so the Player no longer needs centring */
 }
 .pl-emoji { font-size: 3.1rem; line-height: 1; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--pl-c) 70%, transparent)); }
 .pl-icon:hover .pl-emoji, .pl-icon:focus-visible .pl-emoji { animation: plWiggle 0.6s var(--ease); }
@@ -1605,6 +1606,7 @@ html.embedded #topRightUser { display: none !important; }
 #view-units.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
 #view-golden.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
 #view-rubik.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
+#view-thermo.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
 .gf-frame { flex: 1; min-height: 420px; width: 100%; border: 0; display: block; background: #050607; }
 
 /* 🎬 Bunker view: the bunker card, inside the popcorn window */
@@ -2145,6 +2147,10 @@ html.pp-max #popcorn-trigger { display: none !important; }
           <span class="pl-emoji" aria-hidden="true">🧩</span>
           <span class="pl-text"><span class="pl-name">RubiKsolver</span><span class="pl-desc">Scan a Rubik's cube with the camera and follow the steps</span></span>
         </button>
+        <button type="button" class="pl-icon pl-thermo" data-view="thermo" onclick="openView('thermo')">
+          <span class="pl-emoji" aria-hidden="true">🔥</span>
+          <span class="pl-text"><span class="pl-name">Thermodynamics</span><span class="pl-desc">The laws of heat and energy, in plain words, plus relations as systems</span></span>
+        </button>
         <button type="button" class="pl-icon pl-player" data-view="player" onclick="openView('player')">
           <span class="pl-emoji" aria-hidden="true">🎶</span>
           <span class="pl-text"><span class="pl-name">Player</span><span class="pl-desc">Music and video player with a playlist</span></span>
@@ -2228,6 +2234,11 @@ html.pp-max #popcorn-trigger { display: none !important; }
     <div class="tab-view gf-view" id="view-rubik">
       <iframe class="gf-frame" id="rubik-frame" title="RubiKsolver, camera cube solver" allow="camera; fullscreen" allowfullscreen
         data-src="https://rudventur.github.io/punk-script/rubiksolver.html"></iframe>
+    </div>
+
+    <!-- 🔥 THERMODYNAMICS: the four laws of heat and energy in plain words, a two bodies heat sharing demo, and relations as systems (thermodynamics.html in the RudVentur.com repository root) -->
+    <div class="tab-view gf-view" id="view-thermo">
+      <iframe class="gf-frame" id="thermo-frame" title="Thermodynamics, the laws of heat and energy" allow="fullscreen" allowfullscreen></iframe>
     </div>
 
     <!-- 🎶 PLAYER: the multimedia player (media-player/index.html) -->
@@ -2652,6 +2663,7 @@ const VIEW_TITLES = {
   player: '🎶 Player · music and video',
   alpha: '🔤 World Alphabets · writing systems of the world',
   rubik: '🧩 RubiKsolver · scan a cube and follow the steps',
+  thermo: '🔥 Thermodynamics · the laws of heat and energy',
   maker: '✍️ Describer',
   cookies: '🍪 Cookies',
   launch: '🚀 Tools'
@@ -2690,6 +2702,7 @@ function switchToTab(tabName) {
   if (tabName === 'player') playerLoad();
   if (tabName === 'alpha') alphaLoad();
   if (tabName === 'rubik') rubikLoad();
+  if (tabName === 'thermo') thermoLoad();
   view.scrollTop = 0;
 }
 function openView(name) {
@@ -2802,6 +2815,15 @@ function rubikLoad() {
   const fr = document.getElementById('rubik-frame');
   if (!fr || fr.getAttribute('src')) return;
   fr.src = fr.dataset.src;
+}
+
+// 🔥 Thermodynamics: the laws page loads the first time its view opens (from the same site as the shared files)
+function thermoLoad() {
+  const fr = document.getElementById('thermo-frame');
+  if (!fr || fr.getAttribute('src')) return;
+  let src = 'https://rudventur.github.io/RudVentur.com/thermodynamics.html?v=20261225-1';
+  try { src = new URL('../thermodynamics.html?v=20261225-1', rvEmbedBase()).href; } catch (e) {}
+  fr.src = src;
 }
 
 function alphaLoad() {
