@@ -268,7 +268,11 @@
   cursor: pointer;
   border-radius: 4px;
   transition: all 0.2s;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
 }
 
 #useRbox .btn:hover {
@@ -722,6 +726,9 @@
 #rpBuyRealForm { padding: 10px 12px !important; line-height: 1.45; }
 /* three / half: columns scroll inside, the box itself never clips the last row */
 #useRbox[data-view="three"], #useRbox[data-view="half"] { height: 100%; max-height: 100dvh; }
+@media (orientation: portrait) and (max-width: 900px) {
+  #useRbox[data-view="half"] { top: 50%; height: 50%; max-height: 50dvh; }
+}
 #useRbox[data-view="three"] .rb-col, #useRbox[data-view="half"] .rb-col { padding-bottom: 28px; }
 /* half view on narrow / short screens: tiles stay one sideways row, tabs scroll sideways too */
 #useRbox[data-view="half"] .rb-tabs { overflow-x: auto; flex-wrap: nowrap; }
