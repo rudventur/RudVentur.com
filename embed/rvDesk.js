@@ -1017,7 +1017,8 @@
 
     notch.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
     document.addEventListener('click', function (e) {
-      if (!menu.contains(e.target) && e.target !== notch && e.target.id !== 'rvd-start') closeNotch();
+      if (!menu.contains(e.target) && e.target !== notch && e.target.id !== 'rvd-start' &&
+        !(e.target.closest && e.target.closest('#rv-app-notch'))) closeNotch();
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNotch(); });
     document.body.appendChild(notch);
