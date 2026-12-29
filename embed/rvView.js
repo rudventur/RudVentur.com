@@ -228,6 +228,8 @@
     var fire = function (e) {
       if (done || (e.type === 'keydown' && e.key === 'Escape')) return;
       if (isFS()) { stop(); return; }
+      // The installed app's own menu controls fullscreen and orientation itself.
+      if (e.target && e.target.closest && e.target.closest('#rv-app-notch .rv-app-controls')) return;
       apply(pending).then(function () { if (isFS()) stop(); });
     };
     var stop = function () {

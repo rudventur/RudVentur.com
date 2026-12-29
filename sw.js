@@ -1,7 +1,7 @@
 /* RUDVENTUR service worker. Bump VERSION when changing the precache list. */
 'use strict';
 const PREFIX = 'rudventur-pwa-';
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PRECACHE = PREFIX + VERSION + '-precache';
 const RUNTIME = PREFIX + VERSION + '-runtime';
 const ROOT = new URL(self.registration.scope);
@@ -16,12 +16,14 @@ const CORE = [
 ];
 // Scripts and styles the home page loads, so the first visit also works offline.
 const HOME_ASSETS = [
+  'pwa-install.js',
+  'pwa-notch.js',
   'embed/rvView.js',
   'embed/panel-toggle.js',
   'embed/rvPanels.js',
   'scroll-adverts.js',
   'embed/useRbox.js',
-  'embed/rvDesk.js?v=20261225-1',
+  'embed/rvDesk.js?v=20261229-1',
   'embed/popcornWindow.js',
   'embed/popcornMovie.js',
   'embed/rxplanation.js',
