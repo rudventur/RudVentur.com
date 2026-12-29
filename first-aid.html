@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🩹 First Aid · what to do in an emergency</title>
+<meta name="description" content="First aid steps in plain words, for the UK. Tap a picture to see what to do.">
+<style>
+:root{--bg:#000502;--card:rgba(0,20,8,.94);--line:#1f5a30;--txt:#e8ffe8;--dim:#8fd0a0;--gold:#ffd700;--red:#e0202a;--red2:#ff4d4d;--font:'Courier New',Courier,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(circle at 50% 0,rgba(224,32,42,.16),transparent 55%),var(--bg);color:var(--txt);font:17px/1.55 var(--font)}
+main{max-width:980px;margin:0 auto;padding:14px 12px 40px}
+header{text-align:center;padding:4px 0 2px}
+h1{margin:0;font-size:2rem;color:var(--gold);text-shadow:0 0 18px rgba(255,215,0,.35);letter-spacing:1px}
+header p{margin:6px auto 0;color:var(--dim)}
+.calls{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:14px 0 6px}
+.call{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:120px;padding:12px;border-radius:20px;text-decoration:none;font-weight:bold;text-align:center;border:3px solid #fff}
+.call .big{font-size:3.4rem;line-height:1.05;letter-spacing:2px}
+.call .small{font-size:1.05rem;margin-top:4px}
+.call999{background:linear-gradient(160deg,#ff3b3b,#b3000c);color:#fff;box-shadow:0 0 30px rgba(255,40,40,.55)}
+.call111{background:rgba(255,255,255,.08);color:#fff;border-color:#9fd8ff;min-height:120px}
+.call111 .big{font-size:2.4rem;color:#9fd8ff}
+.call:hover,.call:focus-visible{filter:brightness(1.15);outline:3px solid var(--gold);outline-offset:2px}
+.notsure{text-align:center;margin:6px 0 4px;font-weight:bold;color:#ffd0d0}
+.note{text-align:center;margin:6px auto 10px;padding:8px 10px;border:1px dashed var(--gold);border-radius:12px;color:var(--gold);font-size:.95rem;max-width:60ch}
+h2.sec{margin:20px 0 10px;font-size:1.2rem;color:var(--gold);text-align:center;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:118px;padding:12px 8px;border-radius:18px;border:2px solid var(--c,#3fbf6a);background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.07),transparent 65%),rgba(0,0,0,.5);color:var(--txt);font:bold 1.02rem/1.25 var(--font);cursor:pointer;text-align:center;box-shadow:0 0 14px color-mix(in srgb,var(--c,#3fbf6a) 30%,transparent)}
+.tile .e{font-size:3rem;line-height:1}
+.tile:hover,.tile:focus-visible{outline:3px solid var(--gold);outline-offset:1px;translate:0 -3px}
+.tile.shock{--c:#ffe14d}.tile.breath{--c:#ff5c7a}.tile.choke{--c:#5cc8ff}.tile.bleed{--c:#ff4d4d}.tile.burn{--c:#ff8a3d}.tile.cold{--c:#9fd8ff}.tile.brain{--c:#c9a0ff}.tile.heart{--c:#ff7ad9}.tile.fit{--c:#b388ff}.tile.poison{--c:#a8e063}.tile.allergy{--c:#ffd166}.tile.bone{--c:#f0f0f0}.tile.head{--c:#ffb38a}.tile.hot{--c:#ff6b3d}.tile.asthma{--c:#7ee0c3}.tile.sugar{--c:#ff9fd6}.tile.pet{--c:#d2b48c}.tile.rec{--c:#8fb8ff}
+
+/* panels */
+.panel{display:none;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 14px 16px;margin:6px 0 14px;box-shadow:0 0 22px rgba(0,255,65,.08)}
+.panel.open{display:block}
+.panel h2{margin:4px 0 8px;font-size:1.6rem;color:var(--gold);text-align:center}
+.panel h3{margin:14px 0 6px;font-size:1.05rem;color:#9fe8b4;letter-spacing:.5px}
+.panel ol.steps{margin:6px 0 6px;padding:0;list-style:none;counter-reset:s}
+.panel ol.steps>li{counter-increment:s;position:relative;padding:10px 10px 10px 54px;margin:8px 0;background:rgba(255,255,255,.04);border-radius:14px;min-height:48px;font-size:1.08rem}
+.panel ol.steps>li::before{content:counter(s);position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#000;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+.panel ul{margin:4px 0 4px 1.2rem;padding:0}
+.panel li{margin:3px 0}
+.look{border-left:4px solid #5cc8ff;padding:6px 10px;background:rgba(92,200,255,.07);border-radius:0 12px 12px 0}
+.warn{border-left:4px solid var(--red2);padding:6px 10px;background:rgba(255,60,60,.09);border-radius:0 12px 12px 0;margin:10px 0}
+.callmini{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 16px;margin:8px 6px 4px 0;border-radius:14px;background:var(--red);color:#fff;font-weight:bold;text-decoration:none;border:2px solid #fff;font-size:1.1rem}
+.callmini.n111{background:#0b4f8a}
+.sub{margin:10px 0;padding:8px 10px;border:1px solid var(--line);border-radius:14px}
+.sub h4{margin:2px 0 4px;font-size:1.1rem;color:var(--gold)}
+.back{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;width:100%;margin:4px 0 10px;border-radius:14px;border:2px solid var(--gold);background:rgba(255,215,0,.12);color:var(--gold);font:bold 1.1rem var(--font);cursor:pointer}
+.back:hover,.back:focus-visible{background:var(--gold);color:#000;outline:none}
+.src{margin-top:14px;font-size:.85rem;color:var(--dim)}
+.src a{color:#9fd8ff}
+.apps{display:grid;grid-template-columns:1fr;gap:10px}
+.app{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.app h3{margin:0 0 6px;color:var(--gold);font-size:1.15rem}
+.app p{margin:4px 0}
+.app a.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;margin:6px 6px 0 0;border-radius:12px;border:2px solid #9fd8ff;color:#9fd8ff;text-decoration:none;font-weight:bold}
+.app a.btn:hover,.app a.btn:focus-visible{background:#9fd8ff;color:#000;outline:none}
+.allsrc{margin-top:18px;font-size:.85rem;color:var(--dim)}
+.allsrc a{color:#9fd8ff}
+footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
+@media (min-width:700px){
+  .grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .tile{min-height:140px;font-size:1.15rem}
+  .tile .e{font-size:3.6rem}
+  .apps{grid-template-columns:1fr 1fr}
+  .call .big{font-size:4.2rem}
+}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:380px){.call .big{font-size:2.8rem}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{translate:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🩹 First Aid</h1>
+    <p>What to do in an emergency, in plain words. Tap a picture.</p>
+  </header>
+
+  <div id="home">
+    <div class="calls">
+      <a class="call call999" href="tel:999" aria-label="Call 999, emergency"><span class="big">📞 999</span><span class="small">Emergency · tap to call</span></a>
+      <a class="call call111" href="tel:111" aria-label="Call 111, NHS help when it is not an emergency"><span class="big">📞 111</span><span class="small">NHS help, not an emergency</span></a>
+    </div>
+    <p class="notsure">Not sure? Call 999.</p>
+    <p class="note">This helps, it doesn't replace a doctor. Call 999 in an emergency.</p>
+
+    <h2 class="sec">Pick what is happening</h2>
+    <div class="grid" id="grid">
+      <button type="button" class="tile shock" data-open="electric"><span class="e" aria-hidden="true">⚡</span><span>Electric shock</span></button>
+      <button type="button" class="tile breath" data-open="breathing"><span class="e" aria-hidden="true">❤️</span><span>Not breathing · chest pushes</span></button>
+      <button type="button" class="tile choke" data-open="choking"><span class="e" aria-hidden="true">😮</span><span>Choking</span></button>
+      <button type="button" class="tile bleed" data-open="bleeding"><span class="e" aria-hidden="true">🩸</span><span>Bad bleeding</span></button>
+      <button type="button" class="tile burn" data-open="burns"><span class="e" aria-hidden="true">🔥</span><span>Burns</span></button>
+      <button type="button" class="tile rec" data-open="recovery"><span class="e" aria-hidden="true">🛌</span><span>Out cold but breathing</span></button>
+      <button type="button" class="tile brain" data-open="stroke"><span class="e" aria-hidden="true">🧠</span><span>Stroke</span></button>
+      <button type="button" class="tile heart" data-open="heart"><span class="e" aria-hidden="true">💔</span><span>Heart attack</span></button>
+      <button type="button" class="tile fit" data-open="seizure"><span class="e" aria-hidden="true">🌀</span><span>Fits · seizures</span></button>
+      <button type="button" class="tile poison" data-open="overdose"><span class="e" aria-hidden="true">💊</span><span>Overdose · poisoning · too much alcohol</span></button>
+      <button type="button" class="tile allergy" data-open="allergy"><span class="e" aria-hidden="true">🐝</span><span>Bad allergy</span></button>
+      <button type="button" class="tile bone" data-open="bone"><span class="e" aria-hidden="true">🦴</span><span>Broken bone</span></button>
+      <button type="button" class="tile head" data-open="head"><span class="e" aria-hidden="true">🤕</span><span>Head injury</span></button>
+      <button type="button" class="tile cold" data-open="cold"><span class="e" aria-hidden="true">🥶</span><span>Too cold</span></button>
+      <button type="button" class="tile hot" data-open="hot"><span class="e" aria-hidden="true">🥵</span><span>Too hot</span></button>
+      <button type="button" class="tile asthma" data-open="asthma"><span class="e" aria-hidden="true">🫁</span><span>Asthma attack</span></button>
+      <button type="button" class="tile sugar" data-open="sugar"><span class="e" aria-hidden="true">🍬</span><span>Diabetes · low sugar</span></button>
+      <button type="button" class="tile pet" data-open="pet"><span class="e" aria-hidden="true">🐶</span><span>Pet first aid</span></button>
+    </div>
+
+    <h2 class="sec" id="apps">📱 Best apps</h2>
+    <div class="apps">
+      <div class="app">
+        <h3>British Red Cross First Aid</h3>
+        <p>Free. Simple step by step guides, videos and quizzes. Works without internet.</p>
+        <a class="btn" href="https://www.redcross.org.uk/first-aid/first-aid-apps" target="_blank" rel="noopener">Red Cross app page</a>
+        <a class="btn" href="https://apps.apple.com/gb/app/first-aid-by-british-red-cross/id483408666" target="_blank" rel="noopener">iPhone</a>
+        <a class="btn" href="https://play.google.com/store/search?q=first%20aid%20by%20british%20red%20cross&amp;c=apps&amp;hl=en_GB" target="_blank" rel="noopener">Android</a>
+      </div>
+      <div class="app">
+        <h3>St John Ambulance First Aid</h3>
+        <p>St John Ambulance says its first aid app is <b>not available to download right now</b> and was taken off the app stores. If you have an old copy, they ask you to delete it, because the advice in it is out of date.</p>
+        <p>Their first aid advice is free on their website, and the NHS first aid pages lead there too.</p>
+        <a class="btn" href="https://www.sja.org.uk/get-advice/free-first-aid-app/" target="_blank" rel="noopener">St John app page</a>
+        <a class="btn" href="https://www.sja.org.uk/first-aid-advice/" target="_blank" rel="noopener">St John first aid advice</a>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">When you call 999, tell them where you are. If you are outside and don't know the address, look for a street name, a shop name or a landmark.</p>
+
+    <div class="allsrc">
+      <b>Where this advice comes from:</b>
+      <a href="https://www.sja.org.uk/first-aid-advice/" target="_blank" rel="noopener">St John Ambulance first aid advice</a> (the NHS first aid pages lead here),
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid" target="_blank" rel="noopener">British Red Cross first aid</a>,
+      <a href="https://www.nhs.uk/conditions/burns-and-scalds/" target="_blank" rel="noopener">NHS burns and scalds</a>,
+      <a href="https://www.nhsinform.scot/tests-and-treatments/first-aid/electric-shock-first-aid/" target="_blank" rel="noopener">NHS inform electric shock</a>,
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/first-aid-for-pets" target="_blank" rel="noopener">PDSA pet first aid</a>.
+      Checked 29 December 2026.
+    </div>
+    <footer>🩹 First Aid · RudVentur</footer>
+  </div>
+
+  <!-- ===================== PANELS ===================== -->
+
+  <section class="panel" id="electric" aria-labelledby="t-electric">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-electric">⚡ Electric shock</h2>
+    <p class="warn"><b>Keep yourself safe first.</b> If they are still touching the power, the electricity can go into you too.</p>
+    <ol class="steps">
+      <li><b>Don't touch them</b> while they are still touching the power.</li>
+      <li><b>Switch the power off</b> at the plug, or at the fuse box (the mains switch).</li>
+      <li><b>If you can't switch it off:</b> stand on something dry, like a plastic mat, a wooden box or a dry book. Push them away from the power, or push the power away from them, with something dry that is not metal, like a wooden broom. Never use anything metal.</li>
+      <li><b>Power lines, train tracks or other high voltage:</b> do not go near and do not try to rescue them. Stay at least 18 metres back (about 4 cars long). Call 999 and keep other people away too. Wait until the people who control the power say it is off.</li>
+      <li>Once they are free from the power, <b>call 999</b>, even if they seem fine. A shock can harm the body inside, and problems can show up later.</li>
+      <li>Check if they are breathing. <b>If they are not breathing, start chest pushes</b> (CPR). See the ❤️ Not breathing picture.</li>
+      <li>If they are out cold but breathing, put them on their side. See the 🛌 picture.</li>
+      <li><b>Burns:</b> hold the burn under cool running water for 20 minutes. No ice, no creams.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/electrocution/" target="_blank" rel="noopener">St John Ambulance: electric shock</a> ·
+      <a href="https://www.nhsinform.scot/tests-and-treatments/first-aid/electric-shock-first-aid/" target="_blank" rel="noopener">NHS inform: electric shock first aid</a> ·
+      <a href="https://www.nhs.uk/conditions/burns-and-scalds/" target="_blank" rel="noopener">NHS: burns and scalds</a> ·
+      <a href="https://www.safetyfirstaid.co.uk/electric-shock-first-aid-treatment/" target="_blank" rel="noopener">Safety First Aid: high voltage can jump up to 18 metres</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="breathing" aria-labelledby="t-breathing">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-breathing">❤️ Not breathing · chest pushes (CPR)</h2>
+    <p>CPR means chest pushes, and breaths into the mouth if you can. Chest pushes keep blood moving to the brain until help comes.</p>
+    <ol class="steps">
+      <li>Make sure it is safe to go near them.</li>
+      <li>Shake their shoulders gently and shout "Are you OK?". If they don't answer, shout for help.</li>
+      <li><b>Call 999</b>, or ask someone to call. Put the phone on speaker so you can keep helping.</li>
+      <li>Tilt their head back and lift their chin. Look, listen and feel for breathing for up to 10 seconds. Odd gasps are not normal breathing.</li>
+      <li>Ask someone to find a <b>defibrillator</b> (a machine that can shock the heart back into rhythm, often in a green or yellow box on a wall). If you are alone, don't leave them to look for one.</li>
+      <li><b>Chest pushes:</b> lay them on their back on a firm floor. Put the heel of one hand in the middle of the chest, and your other hand on top. Keep your arms straight, and push down hard, about 5 to 6 cm. Let the chest come back up each time.</li>
+      <li>Push fast, 100 to 120 pushes a minute, about 2 pushes a second. The 999 call handler can help you keep the speed.</li>
+      <li>If you are trained and happy to, give 2 breaths into their mouth after every 30 pushes. If not, just keep pushing.</li>
+      <li>Keep going until help arrives, they start to breathe normally, or you are too tired. If someone else is there, swap every 1 to 2 minutes.</li>
+    </ol>
+    <div class="sub">
+      <h4>⚡ How to use a defibrillator</h4>
+      <ol class="steps">
+        <li>Switch it on (some turn on when you open the lid). It talks to you. Follow what it says.</li>
+        <li>Take clothes off the chest. Dry the chest if it is wet.</li>
+        <li>Stick the pads on as the pictures on them show: one on the upper right of the chest, one on the lower left side under the arm. Keep doing chest pushes while the pads go on.</li>
+        <li>When it says so, stop pushing and don't touch them. If it says a shock is needed, shout "Stand back!" and press the shock button when it tells you. Some machines give the shock by themselves.</li>
+        <li>Then do chest pushes for 2 minutes, until it tells you to stop again. Leave the pads on.</li>
+      </ol>
+    </div>
+    <div class="sub">
+      <h4>Children and babies</h4>
+      <p>For a child over 1 year old, use one hand for chest pushes. For a baby under 1 year old, use two fingers.</p>
+    </div>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/cpr/" target="_blank" rel="noopener">St John Ambulance: CPR</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/how-to-use-a-defibrillator/" target="_blank" rel="noopener">St John Ambulance: how to use a defibrillator</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/unresponsive-and-not-breathing" target="_blank" rel="noopener">British Red Cross: unresponsive and not breathing</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/child-cpr/" target="_blank" rel="noopener">St John Ambulance: child CPR</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/baby-cpr/" target="_blank" rel="noopener">St John Ambulance: baby CPR</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="choking" aria-labelledby="t-choking">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-choking">😮 Choking</h2>
+    <p class="look">Signs: can't breathe, speak or cough, a red puffy face, pointing at their throat or holding their neck.</p>
+
+    <div class="sub">
+      <h4>🧑 Adult</h4>
+      <ol class="steps">
+        <li>Ask "Are you choking?". If they can breathe, speak or cough, ask them to keep coughing.</li>
+        <li>If they can't breathe, cough or make a sound, help them lean forward. Hit them firmly <b>5 times on the back</b>, between the shoulder blades, with the heel of your hand.</li>
+        <li>If that doesn't work, stand behind them and put your arms around their waist. Make a fist and put it between their belly button and the bottom of their chest. Hold the fist with your other hand and pull sharply in and up, up to <b>5 times</b>. These are tummy pushes.</li>
+        <li>If it is still stuck, <b>call 999</b>. Keep doing 5 back hits and 5 tummy pushes until help comes.</li>
+        <li>If they go out cold, start chest pushes (CPR).</li>
+      </ol>
+    </div>
+    <div class="sub">
+      <h4>🧒 Child (1 year and older)</h4>
+      <ol class="steps">
+        <li>Ask "Are you choking?". If they can cough, let them keep coughing. Take out anything you can see in their mouth, but don't sweep a finger inside, it can push it deeper.</li>
+        <li>Help them lean forward and give <b>5 firm back hits</b> between the shoulder blades.</li>
+        <li>If that doesn't work, give up to <b>5 tummy pushes</b>, the same way as for an adult.</li>
+        <li>If it is still stuck, <b>call 999</b>. Keep doing 5 back hits and 5 tummy pushes.</li>
+        <li>Any child who had tummy pushes should be seen in hospital, even if the food came out.</li>
+      </ol>
+    </div>
+    <div class="sub">
+      <h4>👶 Baby (under 1 year)</h4>
+      <ol class="steps">
+        <li>If the baby can't breathe, cry or cough, lay them face down along your thigh, with their head lower, and hold their head.</li>
+        <li>Give up to <b>5 back hits</b> between the shoulder blades.</li>
+        <li>If that doesn't work, turn the baby onto their back on your lap. Put both thumbs on the breastbone, one finger below the nipple line, and push sharply down, up to <b>5 times</b>. These are chest pushes for choking. Never do tummy pushes on a baby.</li>
+        <li>If it is still stuck, <b>call 999</b> and take the baby with you to the phone. Keep doing 5 back hits and 5 chest pushes.</li>
+        <li>Any baby who had chest pushes should be seen in hospital.</li>
+      </ol>
+    </div>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/choking/" target="_blank" rel="noopener">St John Ambulance: choking</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/child-choking/" target="_blank" rel="noopener">St John Ambulance: choking child</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/baby-choking/" target="_blank" rel="noopener">St John Ambulance: choking baby</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/choking" target="_blank" rel="noopener">British Red Cross: choking</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="bleeding" aria-labelledby="t-bleeding">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-bleeding">🩸 Bad bleeding</h2>
+    <ol class="steps">
+      <li>Wear gloves if you have some. Move or cut clothes away so you can see the wound.</li>
+      <li><b>Press hard on the wound</b> with a clean pad, dressing or clean cloth. Ask them to press it themselves if they can.</li>
+      <li>If something is stuck in the wound, <b>don't pull it out</b>. Press on either side of it.</li>
+      <li>Ask someone to <b>call 999</b>. If you are alone, use speaker phone.</li>
+      <li>Tie a bandage firmly over the pad to keep pressing. Not so tight that it stops the blood flow: press a nail past the bandage, and the colour should come back within 2 seconds.</li>
+      <li>Help them lie down on a blanket. Raise their legs above the level of their heart, and keep them warm.</li>
+      <li>If blood comes through the pad, take it off and press again with a new pad. When the bleeding is under control, tie the bandage on with the knot over the wound.</li>
+      <li>If pressing doesn't stop it and blood keeps pumping out, the 999 call handler may tell you how to use a tourniquet (a tight band above the wound).</li>
+      <li>Keep watching them. If they go out cold and stop breathing, start chest pushes (CPR).</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/severe-bleeding/" target="_blank" rel="noopener">St John Ambulance: severe bleeding</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/life-threatening-bleed/" target="_blank" rel="noopener">St John Ambulance: life-threatening bleed</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/bleeding-heavily" target="_blank" rel="noopener">British Red Cross: bleeding heavily</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="burns" aria-labelledby="t-burns">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-burns">🔥 Burns</h2>
+    <ol class="steps">
+      <li><b>Cool the burn under cool running water for 20 minutes</b>, as soon as you can.</li>
+      <li>Take off jewellery and clothes near the burn, but <b>don't pull off anything stuck to it</b>.</li>
+      <li>When it is cool, lay cling film loosely over it. Don't wrap it around. For a hand or foot, a clean plastic bag is fine.</li>
+      <li><b>No ice, no creams, no butter, no gels.</b> Don't burst blisters.</li>
+      <li><b>Call 999</b> if the burn is big or deep, on the face, or caused by electricity or chemicals. If you are not sure, call 111.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <a class="callmini n111" href="tel:111">📞 Call 111</a>
+    <p class="src">Sources:
+      <a href="https://www.nhs.uk/conditions/burns-and-scalds/" target="_blank" rel="noopener">NHS: burns and scalds</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/burns-and-scalds/" target="_blank" rel="noopener">St John Ambulance: burns and scalds</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/burns" target="_blank" rel="noopener">British Red Cross: burns</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="recovery" aria-labelledby="t-recovery">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-recovery">🛌 Out cold but breathing</h2>
+    <p>If someone doesn't answer you but is breathing normally, put them on their side. This is called the recovery position. It keeps their airway open and lets sick drain out.</p>
+    <ol class="steps">
+      <li>Kneel beside them and straighten their legs. Take off their glasses.</li>
+      <li>Put the arm nearest you out at a right angle, elbow bent, palm up.</li>
+      <li>Bring their other arm across their chest, and hold the back of that hand against the cheek nearest you.</li>
+      <li>With your other hand, pull up the far knee so the foot is flat on the floor.</li>
+      <li>Keep their hand pressed to their cheek, and pull on the far leg to roll them towards you, onto their side.</li>
+      <li>Bend the top leg at a right angle. Tilt their head back gently so they can breathe.</li>
+      <li><b>Call 999.</b> Keep watching their breathing. If they stay like this for 30 minutes, roll them onto the other side.</li>
+      <li>If they stop breathing normally, start chest pushes (CPR).</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/recovery-position/" target="_blank" rel="noopener">St John Ambulance: recovery position</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/unresponsive-and-breathing" target="_blank" rel="noopener">British Red Cross: unresponsive and breathing</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="stroke" aria-labelledby="t-stroke">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-stroke">🧠 Stroke · think FAST</h2>
+    <ol class="steps">
+      <li><b>F – Face:</b> look at their face. Is one side droopy? Can they smile evenly?</li>
+      <li><b>A – Arms:</b> ask them to lift both arms. Can they only lift one?</li>
+      <li><b>S – Speech:</b> is their speech slurred or strange? Ask "What is your name?". Can they answer?</li>
+      <li><b>T – Time to call 999.</b> Tell them you think it is a stroke.</li>
+      <li>While you wait, keep them comfortable and supported, and reassure them.</li>
+      <li><b>Don't give them anything to eat or drink</b>, swallowing may be hard.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/stroke/" target="_blank" rel="noopener">St John Ambulance: stroke</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/stroke" target="_blank" rel="noopener">British Red Cross: stroke</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="heart" aria-labelledby="t-heart">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-heart">💔 Heart attack</h2>
+    <p class="look">Signs: crushing pain in the middle of the chest, which may spread to the jaw or arms. Breathless, sweating, dizzy, pale, or pain like indigestion.</p>
+    <ol class="steps">
+      <li><b>Call 999 straight away.</b> Say you think someone is having a heart attack.</li>
+      <li>Help them sit on the floor, leaning back, with knees bent and head and shoulders supported. Put cushions behind them.</li>
+      <li>If they are 16 or older and not allergic to aspirin, give them <b>one aspirin (300mg)</b> and ask them to chew it slowly.</li>
+      <li>If they have their own angina medicine, let them take it.</li>
+      <li>Stay with them and watch them. If they go out cold and stop breathing, start chest pushes (CPR).</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/heart-attack/" target="_blank" rel="noopener">St John Ambulance: heart attack</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/heart-attack" target="_blank" rel="noopener">British Red Cross: heart attack</a> ·
+      <a href="https://www.nhs.uk/conditions/heart-attack/" target="_blank" rel="noopener">NHS: heart attack</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="seizure" aria-labelledby="t-seizure">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-seizure">🌀 Fits · seizures</h2>
+    <ol class="steps">
+      <li>Keep them safe. Move away hot drinks and sharp things. Ask others to step back. Note the time it started.</li>
+      <li><b>Don't hold them down</b> and don't move them, unless they are in danger.</li>
+      <li><b>Don't put anything in their mouth.</b></li>
+      <li>Put something soft under their head, like a rolled towel. Loosen clothes around their neck.</li>
+      <li>When the jerking stops, check they are breathing. If they are, put them on their side (recovery position).</li>
+      <li>Stay with them. Note how long the fit lasted. They may need 15 to 30 minutes to recover.</li>
+      <li><b>Call 999</b> if: it is their first fit, fits keep coming, you don't know the cause, it lasts more than 5 minutes, they are still out cold 10 minutes after, they are hurt, or they are not breathing normally.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/seizure/" target="_blank" rel="noopener">St John Ambulance: seizure</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/seizures" target="_blank" rel="noopener">British Red Cross: seizures</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="overdose" aria-labelledby="t-overdose">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-overdose">💊 Overdose · poisoning · too much alcohol</h2>
+    <ol class="steps">
+      <li>If they are awake, help them sit comfortably. Ask what they took or drank, when, and how much. Look for packets or bottles.</li>
+      <li><b>Call 999.</b> Tell them what you think happened. Keep any packets to show the ambulance crew.</li>
+      <li><b>Don't try to make them sick.</b> Don't give them anything to eat or drink (if they are awake and not being sick, small sips of water are OK for too much alcohol).</li>
+      <li>Keep them warm and stay with them. Keep checking their breathing.</li>
+      <li>If they are sleepy or out cold but breathing, put them on their side (recovery position) so they don't choke on sick.</li>
+      <li>If they stop breathing normally, start chest pushes (CPR).</li>
+    </ol>
+    <p class="warn">A smell of alcohol can hide other problems, like a head injury, a stroke or low blood sugar. If you are not sure, call 999.</p>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/overdose/" target="_blank" rel="noopener">St John Ambulance: drug overdose</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/poisoning/" target="_blank" rel="noopener">St John Ambulance: poisoning</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/alcohol-poisoning/" target="_blank" rel="noopener">St John Ambulance: alcohol poisoning</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/poisoning" target="_blank" rel="noopener">British Red Cross: poisoning</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="allergy" aria-labelledby="t-allergy">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-allergy">🐝 Bad allergy (anaphylaxis)</h2>
+    <p>Anaphylaxis is a very bad allergic reaction that can come on in seconds. It can be caused by a bee sting, nuts, some medicines.</p>
+    <p class="look">Signs: swelling of lips, tongue, throat or face, hard or noisy breathing, wheezing, a red itchy rash, feeling confused, collapse.</p>
+    <ol class="steps">
+      <li>Check if they carry an <b>adrenaline auto-injector</b> (like an EpiPen). If they do, help them use it <b>straight away</b>, following the instructions on it.</li>
+      <li><b>Call 999.</b> Say you think it is anaphylaxis.</li>
+      <li>If breathing is hard, help them sit up. If not, lay them down with their legs raised.</li>
+      <li>If they are not better after 5 minutes, or it comes back, a second injection can be given, if they have one.</li>
+      <li>Watch their breathing until help comes.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/anaphylaxis/" target="_blank" rel="noopener">St John Ambulance: anaphylaxis</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/allergic-reaction" target="_blank" rel="noopener">British Red Cross: allergic reaction</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="bone" aria-labelledby="t-bone">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-bone">🦴 Broken bone</h2>
+    <p class="look">Signs: pain, swelling, bruising, the limb looks bent or twisted, can't move it normally.</p>
+    <ol class="steps">
+      <li><b>Call 999</b> for a big bone like a leg, a bone poking through the skin, or a suspected broken back, neck or hip. For a smaller bone, they may go to hospital with a friend.</li>
+      <li>Take off rings, watches or anything tight near the injury, as soon as you can.</li>
+      <li>Tell them to keep still. Hold the injured part steady, above and below the break. Put padding around it.</li>
+      <li>If there is a wound, cover it with a clean cloth. Press around it, not on the broken bone.</li>
+      <li>Don't move them until the injury is held steady, unless they are in danger.</li>
+      <li>Keep them warm and watch them until help comes.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/" target="_blank" rel="noopener">St John Ambulance: broken bones and fractures</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/broken-bone" target="_blank" rel="noopener">British Red Cross: broken bone</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="head" aria-labelledby="t-head">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-head">🤕 Head injury</h2>
+    <ol class="steps">
+      <li>Sit them down. Hold something cold on the bump, like an ice pack or frozen peas wrapped in a tea towel.</li>
+      <li>Check if they are alert and can answer you.</li>
+      <li>If they are alert and stay alert, a grown-up should stay with them until they feel better.</li>
+      <li><b>Call 999</b> if they are not alert, seem confused, very sleepy, keep being sick, have a fit, have blood or watery fluid from the ear or nose, or pupils of different sizes.</li>
+      <li>If it may be serious, don't move them, unless they are in danger. Their neck could be hurt too.</li>
+      <li>Get help if it gets worse later, or if they are over 65, take blood-thinning medicine, have been drinking or taking drugs, or have nobody to look after them.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/head-injury/" target="_blank" rel="noopener">St John Ambulance: head injury</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/head-injury" target="_blank" rel="noopener">British Red Cross: head injury</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="cold" aria-labelledby="t-cold">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-cold">🥶 Too cold (hypothermia)</h2>
+    <p class="look">Signs: shivering, cold and pale skin, very tired, confused, strange behaviour.</p>
+    <ol class="steps">
+      <li>Get them inside, or to a sheltered place out of the wind.</li>
+      <li>Take off wet clothes and put dry ones on. Cover their head.</li>
+      <li>Wrap them in blankets or a foil blanket. Outside, keep them off the cold ground.</li>
+      <li>Inside, warm the room and cover them with layers of blankets. <b>Don't put hot water bottles or a fire right next to them.</b></li>
+      <li>If they are fully awake, give them a warm drink and something sugary like chocolate. <b>No alcohol.</b></li>
+      <li><b>Call 999</b> if they are outside, or if you are worried. Don't leave them alone.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/hypothermia/" target="_blank" rel="noopener">St John Ambulance: hypothermia</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/hypothermia" target="_blank" rel="noopener">British Red Cross: hypothermia</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="hot" aria-labelledby="t-hot">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-hot">🥵 Too hot (heatstroke)</h2>
+    <p class="look">Signs: headache, dizzy, confused or strange behaviour, hot skin, getting worse quickly.</p>
+    <ol class="steps">
+      <li>Move them to a cool, shady place. Take off outer clothes.</li>
+      <li><b>Call 999.</b></li>
+      <li>Sit them down and wrap them in a cool, wet sheet. Or fan them and sponge them with cold water. Cold packs in the armpits and around the neck help.</li>
+      <li>When they feel normal again, swap the wet sheet for a dry one.</li>
+      <li>Keep checking them. If they get hot again, cool them again. If they go out cold but breathe, put them on their side.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/heatstroke/" target="_blank" rel="noopener">St John Ambulance: heatstroke</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/heatstroke" target="_blank" rel="noopener">British Red Cross: heatstroke</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="asthma" aria-labelledby="t-asthma">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-asthma">🫁 Asthma attack</h2>
+    <p class="look">Signs: hard to breathe, wheezing, coughing, tight chest, can only say a few words at a time.</p>
+    <ol class="steps">
+      <li>Stay calm and reassure them. Ask them to use their <b>reliever inhaler (usually blue)</b>, their usual dose. A spacer helps if they have one.</li>
+      <li>Help them sit down in a comfortable way. Ask them to breathe slowly and deeply.</li>
+      <li>If they have no inhaler, <b>call 999</b>.</li>
+      <li>If they are not better after a few minutes, ask them to take <b>one puff every 30 to 60 seconds, up to 10 puffs</b>.</li>
+      <li><b>Call 999</b> if they get worse, get very tired, it is their first attack, or the inhaler doesn't help. If the ambulance takes more than 10 minutes, they can take up to 10 puffs again.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/asthma-attack/" target="_blank" rel="noopener">St John Ambulance: asthma attack</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/asthma-attack" target="_blank" rel="noopener">British Red Cross: asthma attack</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="sugar" aria-labelledby="t-sugar">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-sugar">🍬 Diabetes · low sugar</h2>
+    <p class="look">Signs of low sugar: weak, faint, hungry, confused or acting strangely, sweating, cold clammy skin, shaking. They may wear a medical bracelet.</p>
+    <ol class="steps">
+      <li>Help them sit down.</li>
+      <li>Give them something sugary: their own glucose gel or tablets, or a small glass (150ml) of fruit juice or a fizzy drink that is not diet, or 3 teaspoons of sugar, or 3 sweets like jelly babies.</li>
+      <li>If they get better quickly, give them more sugary food or drink, then something bigger to eat, like a sandwich. Let them rest.</li>
+      <li>Stay with them until they feel fully better.</li>
+      <li>If they don't get better quickly, <b>call 999</b>.</li>
+      <li><b>If they are not fully awake, don't give them anything to eat or drink</b>, they could choke. Call 999.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/diabetes/" target="_blank" rel="noopener">St John Ambulance: diabetic emergencies</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/diabetic-emergency" target="_blank" rel="noopener">British Red Cross: diabetic emergency</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+
+  <section class="panel" id="pet" aria-labelledby="t-pet">
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+    <h2 id="t-pet">🐶 Pet first aid</h2>
+    <p>Keep your vet's number in your phone. A hurt or scared pet may bite, even a friendly one. Talk softly and move slowly.</p>
+    <ol class="steps">
+      <li><b>Keep yourself safe.</b> Check if your pet answers to their name or touch, if their airway is clear, and if they are breathing. Ask someone to call the vet.</li>
+      <li><b>Bleeding:</b> find where the blood comes from. Press a clean cloth or bandage on it. Don't lift it to look. Call your vet.</li>
+      <li><b>Choking:</b> if you can see something in the mouth, take it out with pliers or tweezers. Don't put fingers in the mouth of a pet that is awake. If you can't get it out, lay them on their side and push or hit the side of the rib cage quickly and firmly 3 to 4 times. Call your vet.</li>
+      <li><b>Electric shock:</b> don't go near until the power is off. Switch it off at the plug or fuse box. If you can't, use a wooden broom to move them away. Never use metal. Then call your vet. Every pet that had a shock needs a vet check.</li>
+      <li><b>Too hot:</b> move them to a cool place. Pour cool tap water over their body, but not on the nose and mouth. Make a breeze. Call your vet.</li>
+      <li><b>Poison:</b> take the thing away. Don't make them sick unless the vet says so. Keep the packet. Call your vet straight away, don't wait for signs.</li>
+      <li><b>Fit:</b> clear space around them, dim the lights, keep it quiet, and time the fit. Don't hold them and stay away from their mouth. Call your vet if it lasts more than 2 minutes.</li>
+      <li><b>Collapse or not breathing:</b> call your vet straight away. If they are not breathing, the vet can tell you how to do pet chest pushes.</li>
+    </ol>
+    <p class="src">Sources:
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/first-aid-for-pets" target="_blank" rel="noopener">PDSA: first aid for pets</a> ·
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-bleeding" target="_blank" rel="noopener">PDSA: bleeding</a> ·
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-choking" target="_blank" rel="noopener">PDSA: choking</a> ·
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-an-electric-shock-in-pets" target="_blank" rel="noopener">PDSA: electric shock</a> ·
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-heatstroke" target="_blank" rel="noopener">PDSA: heatstroke</a> ·
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-poisons-and-toxins" target="_blank" rel="noopener">PDSA: poisons</a> ·
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-fitsseizures-in-pets" target="_blank" rel="noopener">PDSA: seizures</a> ·
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-collapsed-pets" target="_blank" rel="noopener">PDSA: collapse</a></p>
+    <button type="button" class="back" data-back>← Back to all pictures</button>
+  </section>
+</main>
+
+<script>
+(function(){
+  var home = document.getElementById('home');
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function show(id, push){
+    var p = id && document.getElementById(id);
+    if (p && !p.classList.contains('panel')) p = null;
+    panels.forEach(function(x){ x.classList.toggle('open', x === p); });
+    home.style.display = p ? 'none' : '';
+    if (push) { try { history.pushState({fa: id || ''}, '', p ? '#' + id : location.pathname + location.search); } catch(e){} }
+    window.scrollTo(0, 0);
+    if (p) { var h = p.querySelector('h2'); if (h) { h.setAttribute('tabindex','-1'); try { h.focus({preventScroll:true}); } catch(e){} } }
+  }
+  document.getElementById('grid').addEventListener('click', function(e){
+    var b = e.target.closest('[data-open]');
+    if (b) show(b.getAttribute('data-open'), true);
+  });
+  document.addEventListener('click', function(e){
+    if (e.target.closest('[data-back]')) {
+      if (history.state && history.state.fa) history.back(); else show('', false);
+    }
+  });
+  window.addEventListener('popstate', function(){ show((location.hash || '').slice(1), false); });
+  show((location.hash || '').slice(1), false);
+})();
+</script>
+</body>
+</html>
