@@ -1517,6 +1517,60 @@ html.embedded #topRightUser { display: none !important; }
 .pl-icon.pl-player { --pl-c: #d77bff; }
 .pl-icon.pl-alpha { --pl-c: #ffcc66; }
 .pl-icon.pl-rubik { --pl-c: #ff7ad9; }
+/* 🩹 FIRST AID priority tile (groups update): solid neon green like a real first aid kit, full width, bigger, gentle glow.
+   Only adds styles on top of the tile above; nothing else in the launcher changes. */
+.pl-icon.pl-firstaid {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+  gap: 18px;
+  min-height: 118px;
+  padding: 16px 20px;
+  border: 3px solid #eaffea;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #5dff3d 0%, #39ff14 55%, #2be60a 100%);
+  color: #032000;
+  box-shadow: 0 0 22px rgba(57, 255, 20, 0.75), 0 0 48px rgba(57, 255, 20, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.35);
+  animation: plFirstAidGlow 2.6s ease-in-out infinite;
+}
+.pl-icon.pl-firstaid:hover, .pl-icon.pl-firstaid:focus-visible {
+  background: linear-gradient(160deg, #74ff58 0%, #4dff2b 55%, #39ff14 100%);
+  box-shadow: 0 0 30px rgba(57, 255, 20, 0.95), 0 0 60px rgba(57, 255, 20, 0.5), inset 0 0 18px rgba(255, 255, 255, 0.4);
+}
+.pl-icon.pl-firstaid .pl-emoji {
+  position: relative;
+  font-size: 3.4rem;
+  filter: none;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 6px 10px;
+  box-shadow: 0 0 0 3px #0a5c00, 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.pl-icon.pl-firstaid .pl-text { align-items: flex-start; gap: 4px; }
+.pl-icon.pl-firstaid .pl-name {
+  color: #032000;
+  font-size: 1.7rem;
+  letter-spacing: 2px;
+  text-align: left;
+  text-shadow: none;
+}
+.pl-icon.pl-firstaid .pl-name::before { content: '✚ '; color: #ffffff; -webkit-text-stroke: 1px #0a5c00; }
+.pl-icon.pl-firstaid .pl-desc { color: #063300; font-size: 0.85rem; font-weight: bold; text-align: left; }
+.pl-icon.pl-firstaid::after { color: #0a5c00; }
+@keyframes plFirstAidGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(57, 255, 20, 0.65), 0 0 40px rgba(57, 255, 20, 0.28), inset 0 0 18px rgba(255, 255, 255, 0.35); }
+  50% { box-shadow: 0 0 30px rgba(57, 255, 20, 1), 0 0 64px rgba(57, 255, 20, 0.5), inset 0 0 18px rgba(255, 255, 255, 0.35); }
+}
+@media (max-width: 460px) {
+  .pl-icon.pl-firstaid { min-height: 104px; padding: 16px; gap: 14px; }
+  .pl-icon.pl-firstaid .pl-name { font-size: 1.5rem; }
+  .pl-icon.pl-firstaid .pl-emoji { font-size: 2.9rem; }
+}
+html.pp-short .pl-icon.pl-firstaid { min-height: 84px; padding: 12px 14px; }
+html.pp-short .pl-icon.pl-firstaid .pl-name { font-size: 1.35rem; }
+@media (prefers-reduced-motion: reduce) {
+  .pl-icon.pl-firstaid { animation: none; }
+}
 /* wide: six columns, each icon two wide, so the second row of two icons sits centred under the first row of three */
 @media (min-width: 461px) {
   .pl-grid { grid-template-columns: repeat(6, 1fr); }

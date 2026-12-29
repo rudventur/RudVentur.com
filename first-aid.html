@@ -70,6 +70,42 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
 @media (min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:380px){.call .big{font-size:2.8rem}}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{translate:none}}
+
+/* ===== Groups update: coloured group buttons, group views, all view ===== */
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;padding:12px 8px;border-radius:20px;border:3px solid rgba(255,255,255,.85);background:var(--gb,#39ff14);color:var(--gt,#000);font:bold 1.05rem/1.2 var(--font);cursor:pointer;text-align:center;box-shadow:0 0 18px var(--gg,rgba(255,255,255,.35)),inset 0 0 22px rgba(255,255,255,.18)}
+.grp .e{font-size:3rem;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.grp .gn{font-size:1.2rem;letter-spacing:.5px}
+.grp .gc{font-size:.82rem;font-weight:normal;line-height:1.25;opacity:.95}
+.grp:hover,.grp:focus-visible{outline:4px solid var(--gold);outline-offset:2px;translate:0 -3px}
+.g-fire{--gb:#ff1744;--gt:#2a0004;--gg:rgba(255,23,68,.75)}
+.g-electric{--gb:#1f6bff;--gt:#fff;--gg:rgba(31,107,255,.8)}
+.g-bleed{--gb:#8b0000;--gt:#fff;--gg:rgba(180,0,0,.7)}
+.g-bones{--gb:#fff4d6;--gt:#2b2208;--gg:rgba(255,244,214,.6)}
+.g-breathing{--gb:#00e5ff;--gt:#00232b;--gg:rgba(0,229,255,.7)}
+.g-heart{--gb:#ff6ec7;--gt:#2b0019;--gg:rgba(255,110,199,.7)}
+.g-brain{--gb:#8a2be2;--gt:#fff;--gg:rgba(160,70,255,.75)}
+.g-poison{--gb:#ffe600;--gt:#211c00;--gg:rgba(255,230,0,.7)}
+.g-temp{--gb:linear-gradient(110deg,#bff3ff 0 50%,#ff8a1f 50% 100%);--gt:#1a1200;--gg:rgba(255,170,80,.55)}
+.g-temp .gn,.g-temp .gc{background:rgba(255,255,255,.82);color:#1a1200;border-radius:8px;padding:1px 8px}
+.g-other{--gb:#39ff14;--gt:#032000;--gg:rgba(57,255,20,.65)}
+.g-all{--gb:#0b1f10;--gt:#e8ffe8;--gg:rgba(57,255,20,.35);border-style:dashed;border-color:#39ff14}
+.g-all .gc{color:#b8f5c4}
+.gview{display:none;margin:6px 0 14px}
+.gview.open{display:block}
+.gtitle{margin:6px 0 12px;padding:12px 10px;border-radius:16px;text-align:center;font-size:1.6rem;background:var(--gb);color:var(--gt);border:3px solid rgba(255,255,255,.85);box-shadow:0 0 18px var(--gg)}
+#allview{display:none}
+#allview.open{display:block}
+.tilelink{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin:8px 0;border-radius:14px;border:2px solid #9fd8ff;background:rgba(159,216,255,.1);color:#9fd8ff;font:bold 1.05rem var(--font);cursor:pointer}
+.tilelink:hover,.tilelink:focus-visible{background:#9fd8ff;color:#000;outline:none}
+@media (min-width:700px){
+  .groups{grid-template-columns:repeat(3,1fr);gap:16px}
+  .grp{min-height:160px}
+  .grp .e{font-size:3.6rem}
+  .grp .gn{font-size:1.4rem}
+}
+@media (min-width:1000px){.groups{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.grp{transition:none}.grp:hover{translate:none}}
 </style>
 </head>
 <body>
@@ -79,7 +115,6 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
     <p>What to do in an emergency, in plain words. Tap a picture.</p>
   </header>
 
-  <div id="home">
     <div class="calls">
       <a class="call call999" href="tel:999" aria-label="Call 999, emergency"><span class="big">📞 999</span><span class="small">Emergency · tap to call</span></a>
       <a class="call call111" href="tel:111" aria-label="Call 111, NHS help when it is not an emergency"><span class="big">📞 111</span><span class="small">NHS help, not an emergency</span></a>
@@ -87,26 +122,21 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
     <p class="notsure">Not sure? Call 999.</p>
     <p class="note">This helps, it doesn't replace a doctor. Call 999 in an emergency.</p>
 
-    <h2 class="sec">Pick what is happening</h2>
-    <div class="grid" id="grid">
-      <button type="button" class="tile shock" data-open="electric"><span class="e" aria-hidden="true">⚡</span><span>Electric shock</span></button>
-      <button type="button" class="tile breath" data-open="breathing"><span class="e" aria-hidden="true">❤️</span><span>Not breathing · chest pushes</span></button>
-      <button type="button" class="tile choke" data-open="choking"><span class="e" aria-hidden="true">😮</span><span>Choking</span></button>
-      <button type="button" class="tile bleed" data-open="bleeding"><span class="e" aria-hidden="true">🩸</span><span>Bad bleeding</span></button>
-      <button type="button" class="tile burn" data-open="burns"><span class="e" aria-hidden="true">🔥</span><span>Burns</span></button>
-      <button type="button" class="tile rec" data-open="recovery"><span class="e" aria-hidden="true">🛌</span><span>Out cold but breathing</span></button>
-      <button type="button" class="tile brain" data-open="stroke"><span class="e" aria-hidden="true">🧠</span><span>Stroke</span></button>
-      <button type="button" class="tile heart" data-open="heart"><span class="e" aria-hidden="true">💔</span><span>Heart attack</span></button>
-      <button type="button" class="tile fit" data-open="seizure"><span class="e" aria-hidden="true">🌀</span><span>Fits · seizures</span></button>
-      <button type="button" class="tile poison" data-open="overdose"><span class="e" aria-hidden="true">💊</span><span>Overdose · poisoning · too much alcohol</span></button>
-      <button type="button" class="tile allergy" data-open="allergy"><span class="e" aria-hidden="true">🐝</span><span>Bad allergy</span></button>
-      <button type="button" class="tile bone" data-open="bone"><span class="e" aria-hidden="true">🦴</span><span>Broken bone</span></button>
-      <button type="button" class="tile head" data-open="head"><span class="e" aria-hidden="true">🤕</span><span>Head injury</span></button>
-      <button type="button" class="tile cold" data-open="cold"><span class="e" aria-hidden="true">🥶</span><span>Too cold</span></button>
-      <button type="button" class="tile hot" data-open="hot"><span class="e" aria-hidden="true">🥵</span><span>Too hot</span></button>
-      <button type="button" class="tile asthma" data-open="asthma"><span class="e" aria-hidden="true">🫁</span><span>Asthma attack</span></button>
-      <button type="button" class="tile sugar" data-open="sugar"><span class="e" aria-hidden="true">🍬</span><span>Diabetes · low sugar</span></button>
-      <button type="button" class="tile pet" data-open="pet"><span class="e" aria-hidden="true">🐶</span><span>Pet first aid</span></button>
+  <div id="home">
+
+    <h2 class="sec" id="groups-title">Pick a group</h2>
+    <div class="groups" id="groups">
+      <button type="button" class="grp g-fire" data-group="g-fire"><span class="e" aria-hidden="true">🔥</span><span class="gn">Fire · burns</span><span class="gc">Burns, too hot, chemicals, smoke</span></button>
+      <button type="button" class="grp g-electric" data-group="g-electric"><span class="e" aria-hidden="true">⚡</span><span class="gn">Electric</span><span class="gc">Electric shock, electric burns</span></button>
+      <button type="button" class="grp g-bleed" data-group="g-bleed"><span class="e" aria-hidden="true">🩸</span><span class="gn">Bleeding</span><span class="gc">Bad bleeding, knife wounds, nosebleed</span></button>
+      <button type="button" class="grp g-bones" data-group="g-bones"><span class="e" aria-hidden="true">🦴</span><span class="gn">Bones</span><span class="gc">Broken bones, neck, back, sprains</span></button>
+      <button type="button" class="grp g-breathing" data-group="g-breathing"><span class="e" aria-hidden="true">🫁</span><span class="gn">Breathing</span><span class="gc">Choking, not breathing, asthma, drowning</span></button>
+      <button type="button" class="grp g-heart" data-group="g-heart"><span class="e" aria-hidden="true">❤️</span><span class="gn">Heart</span><span class="gc">Heart attack, chest pushes</span></button>
+      <button type="button" class="grp g-brain" data-group="g-brain"><span class="e" aria-hidden="true">🧠</span><span class="gn">Brain</span><span class="gc">Stroke, head injury, fits, out cold</span></button>
+      <button type="button" class="grp g-poison" data-group="g-poison"><span class="e" aria-hidden="true">☠️</span><span class="gn">Poison</span><span class="gc">Overdose, alcohol, allergy, bites</span></button>
+      <button type="button" class="grp g-temp" data-group="g-temp"><span class="e" aria-hidden="true">🌡️</span><span class="gn">Cold · heat</span><span class="gc">Too cold, too hot</span></button>
+      <button type="button" class="grp g-other" data-group="g-other"><span class="e" aria-hidden="true">👁️</span><span class="gn">Other</span><span class="gc">Eyes, low sugar, panic, pets</span></button>
+      <button type="button" class="grp g-all" data-group="all"><span class="e" aria-hidden="true">🩹</span><span class="gn">All pictures</span><span class="gc">Every first aid picture in one list</span></button>
     </div>
 
     <h2 class="sec" id="apps">📱 Best apps</h2>
@@ -138,7 +168,171 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
       Checked 29 December 2026.
     </div>
     <footer>🩹 First Aid · RudVentur</footer>
+
   </div>
+
+  <div id="allview">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 class="sec">Pick what is happening</h2>
+    <div class="grid" id="grid">
+      <button type="button" class="tile shock" data-open="electric"><span class="e" aria-hidden="true">⚡</span><span>Electric shock</span></button>
+      <button type="button" class="tile breath" data-open="breathing"><span class="e" aria-hidden="true">❤️</span><span>Not breathing · chest pushes</span></button>
+      <button type="button" class="tile choke" data-open="choking"><span class="e" aria-hidden="true">😮</span><span>Choking</span></button>
+      <button type="button" class="tile bleed" data-open="bleeding"><span class="e" aria-hidden="true">🩸</span><span>Bad bleeding</span></button>
+      <button type="button" class="tile burn" data-open="burns"><span class="e" aria-hidden="true">🔥</span><span>Burns</span></button>
+      <button type="button" class="tile rec" data-open="recovery"><span class="e" aria-hidden="true">🛌</span><span>Out cold but breathing</span></button>
+      <button type="button" class="tile brain" data-open="stroke"><span class="e" aria-hidden="true">🧠</span><span>Stroke</span></button>
+      <button type="button" class="tile heart" data-open="heart"><span class="e" aria-hidden="true">💔</span><span>Heart attack</span></button>
+      <button type="button" class="tile fit" data-open="seizure"><span class="e" aria-hidden="true">🌀</span><span>Fits · seizures</span></button>
+      <button type="button" class="tile poison" data-open="overdose"><span class="e" aria-hidden="true">💊</span><span>Overdose · poisoning · too much alcohol</span></button>
+      <button type="button" class="tile allergy" data-open="allergy"><span class="e" aria-hidden="true">🐝</span><span>Bad allergy</span></button>
+      <button type="button" class="tile bone" data-open="bone"><span class="e" aria-hidden="true">🦴</span><span>Broken bone</span></button>
+      <button type="button" class="tile head" data-open="head"><span class="e" aria-hidden="true">🤕</span><span>Head injury</span></button>
+      <button type="button" class="tile cold" data-open="cold"><span class="e" aria-hidden="true">🥶</span><span>Too cold</span></button>
+      <button type="button" class="tile hot" data-open="hot"><span class="e" aria-hidden="true">🥵</span><span>Too hot</span></button>
+      <button type="button" class="tile asthma" data-open="asthma"><span class="e" aria-hidden="true">🫁</span><span>Asthma attack</span></button>
+      <button type="button" class="tile sugar" data-open="sugar"><span class="e" aria-hidden="true">🍬</span><span>Diabetes · low sugar</span></button>
+      <button type="button" class="tile pet" data-open="pet"><span class="e" aria-hidden="true">🐶</span><span>Pet first aid</span></button>
+      <button type="button" class="tile" data-open="drowning"><span class="e" aria-hidden="true">🌊</span><span>Drowning</span></button>
+      <button type="button" class="tile" data-open="stab"><span class="e" aria-hidden="true">🔪</span><span>Knife · stab wounds</span></button>
+      <button type="button" class="tile" data-open="nosebleed"><span class="e" aria-hidden="true">👃</span><span>Nosebleed</span></button>
+      <button type="button" class="tile" data-open="shock"><span class="e" aria-hidden="true">😵</span><span>Shock from losing blood</span></button>
+      <button type="button" class="tile" data-open="spine"><span class="e" aria-hidden="true">🧍</span><span>Neck · back injury</span></button>
+      <button type="button" class="tile" data-open="sprain"><span class="e" aria-hidden="true">🦶</span><span>Sprains · strains</span></button>
+      <button type="button" class="tile" data-open="crush"><span class="e" aria-hidden="true">🪨</span><span>Crush injury</span></button>
+      <button type="button" class="tile" data-open="bites"><span class="e" aria-hidden="true">🐝</span><span>Bites · stings</span></button>
+      <button type="button" class="tile" data-open="chemical"><span class="e" aria-hidden="true">🧪</span><span>Chemical burns · chemicals in eye</span></button>
+      <button type="button" class="tile" data-open="eye"><span class="e" aria-hidden="true">👁️</span><span>Eye injuries</span></button>
+      <button type="button" class="tile" data-open="smoke"><span class="e" aria-hidden="true">💨</span><span>Smoke · fumes breathed in</span></button>
+      <button type="button" class="tile" data-open="panic"><span class="e" aria-hidden="true">😰</span><span>Panic attack</span></button>
+      <button type="button" class="tile" data-open="eburn"><span class="e" aria-hidden="true">⚡🔥</span><span>Electrical burns</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </div>
+
+
+  <!-- ===================== GROUP VIEWS ===================== -->
+  <section class="gview" id="g-fire" aria-labelledby="tg-fire">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-fire" class="gtitle g-fire"><span aria-hidden="true">🔥</span> Fire · burns</h2>
+    <div class="grid">
+      <button type="button" class="tile burn" data-open="burns"><span class="e" aria-hidden="true">🔥</span><span>Burns</span></button>
+      <button type="button" class="tile hot" data-open="hot"><span class="e" aria-hidden="true">🥵</span><span>Too hot · heatstroke</span></button>
+      <button type="button" class="tile" data-open="chemical"><span class="e" aria-hidden="true">🧪</span><span>Chemical burns</span></button>
+      <button type="button" class="tile" data-open="smoke"><span class="e" aria-hidden="true">💨</span><span>Smoke · fumes breathed in</span></button>
+      <button type="button" class="tile shock" data-open="eburn"><span class="e" aria-hidden="true">⚡</span><span>Electrical burns</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
+  <section class="gview" id="g-electric" aria-labelledby="tg-electric">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-electric" class="gtitle g-electric"><span aria-hidden="true">⚡</span> Electric</h2>
+    <div class="grid">
+      <button type="button" class="tile shock" data-open="electric"><span class="e" aria-hidden="true">⚡</span><span>Electric shock</span></button>
+      <button type="button" class="tile burn" data-open="eburn"><span class="e" aria-hidden="true">⚡🔥</span><span>Electrical burns</span></button>
+      <button type="button" class="tile breath" data-open="breathing"><span class="e" aria-hidden="true">❤️</span><span>Not breathing · chest pushes</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
+  <section class="gview" id="g-bleed" aria-labelledby="tg-bleed">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-bleed" class="gtitle g-bleed"><span aria-hidden="true">🩸</span> Bleeding</h2>
+    <div class="grid">
+      <button type="button" class="tile bleed" data-open="bleeding"><span class="e" aria-hidden="true">🩸</span><span>Bad bleeding</span></button>
+      <button type="button" class="tile" data-open="stab"><span class="e" aria-hidden="true">🔪</span><span>Knife · stab wounds</span></button>
+      <button type="button" class="tile" data-open="nosebleed"><span class="e" aria-hidden="true">👃</span><span>Nosebleed</span></button>
+      <button type="button" class="tile" data-open="shock"><span class="e" aria-hidden="true">😵</span><span>Shock from losing blood</span></button>
+      <button type="button" class="tile head" data-open="head"><span class="e" aria-hidden="true">🤕</span><span>Head injury</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
+  <section class="gview" id="g-bones" aria-labelledby="tg-bones">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-bones" class="gtitle g-bones"><span aria-hidden="true">🦴</span> Bones</h2>
+    <div class="grid">
+      <button type="button" class="tile bone" data-open="bone"><span class="e" aria-hidden="true">🦴</span><span>Broken bone</span></button>
+      <button type="button" class="tile" data-open="spine"><span class="e" aria-hidden="true">🧍</span><span>Neck · back injury</span></button>
+      <button type="button" class="tile" data-open="sprain"><span class="e" aria-hidden="true">🦶</span><span>Sprains · strains</span></button>
+      <button type="button" class="tile" data-open="crush"><span class="e" aria-hidden="true">🪨</span><span>Crush injury</span></button>
+      <button type="button" class="tile head" data-open="head"><span class="e" aria-hidden="true">🤕</span><span>Head injury</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
+  <section class="gview" id="g-breathing" aria-labelledby="tg-breathing">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-breathing" class="gtitle g-breathing"><span aria-hidden="true">🫁</span> Breathing</h2>
+    <div class="grid">
+      <button type="button" class="tile choke" data-open="choking"><span class="e" aria-hidden="true">😮</span><span>Choking</span></button>
+      <button type="button" class="tile breath" data-open="breathing"><span class="e" aria-hidden="true">❤️</span><span>Not breathing · chest pushes</span></button>
+      <button type="button" class="tile asthma" data-open="asthma"><span class="e" aria-hidden="true">🫁</span><span>Asthma attack</span></button>
+      <button type="button" class="tile" data-open="drowning"><span class="e" aria-hidden="true">🌊</span><span>Drowning</span></button>
+      <button type="button" class="tile allergy" data-open="allergy"><span class="e" aria-hidden="true">🐝</span><span>Bad allergy</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
+  <section class="gview" id="g-heart" aria-labelledby="tg-heart">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-heart" class="gtitle g-heart"><span aria-hidden="true">❤️</span> Heart</h2>
+    <div class="grid">
+      <button type="button" class="tile heart" data-open="heart"><span class="e" aria-hidden="true">💔</span><span>Heart attack</span></button>
+      <button type="button" class="tile breath" data-open="breathing"><span class="e" aria-hidden="true">❤️‍🩹</span><span>Not breathing · chest pushes · defibrillator</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
+  <section class="gview" id="g-brain" aria-labelledby="tg-brain">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-brain" class="gtitle g-brain"><span aria-hidden="true">🧠</span> Brain</h2>
+    <div class="grid">
+      <button type="button" class="tile brain" data-open="stroke"><span class="e" aria-hidden="true">🧠</span><span>Stroke</span></button>
+      <button type="button" class="tile head" data-open="head"><span class="e" aria-hidden="true">🤕</span><span>Head injury</span></button>
+      <button type="button" class="tile fit" data-open="seizure"><span class="e" aria-hidden="true">🌀</span><span>Fits · seizures</span></button>
+      <button type="button" class="tile rec" data-open="recovery"><span class="e" aria-hidden="true">🛌</span><span>Out cold but breathing</span></button>
+      <button type="button" class="tile sugar" data-open="sugar"><span class="e" aria-hidden="true">🍬</span><span>Diabetes · low sugar</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
+  <section class="gview" id="g-poison" aria-labelledby="tg-poison">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-poison" class="gtitle g-poison"><span aria-hidden="true">☠️</span> Poison</h2>
+    <div class="grid">
+      <button type="button" class="tile poison" data-open="overdose"><span class="e" aria-hidden="true">💊</span><span>Overdose · poisoning · too much alcohol</span></button>
+      <button type="button" class="tile allergy" data-open="allergy"><span class="e" aria-hidden="true">🐝</span><span>Bad allergy</span></button>
+      <button type="button" class="tile" data-open="bites"><span class="e" aria-hidden="true">🐝</span><span>Bites · stings</span></button>
+      <button type="button" class="tile" data-open="chemical"><span class="e" aria-hidden="true">🧪</span><span>Chemicals in eye · on skin</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
+  <section class="gview" id="g-temp" aria-labelledby="tg-temp">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-temp" class="gtitle g-temp"><span aria-hidden="true">🌡️</span> Cold · heat</h2>
+    <div class="grid">
+      <button type="button" class="tile cold" data-open="cold"><span class="e" aria-hidden="true">🥶</span><span>Too cold</span></button>
+      <button type="button" class="tile hot" data-open="hot"><span class="e" aria-hidden="true">🥵</span><span>Too hot</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
+  <section class="gview" id="g-other" aria-labelledby="tg-other">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-other" class="gtitle g-other"><span aria-hidden="true">👁️</span> Other</h2>
+    <div class="grid">
+      <button type="button" class="tile" data-open="eye"><span class="e" aria-hidden="true">👁️</span><span>Eye injuries</span></button>
+      <button type="button" class="tile sugar" data-open="sugar"><span class="e" aria-hidden="true">🍬</span><span>Diabetes · low sugar</span></button>
+      <button type="button" class="tile" data-open="panic"><span class="e" aria-hidden="true">😰</span><span>Panic attack</span></button>
+      <button type="button" class="tile pet" data-open="pet"><span class="e" aria-hidden="true">🐶</span><span>Pet first aid</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
+
 
   <!-- ===================== PANELS ===================== -->
 
@@ -542,32 +736,369 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
       <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-collapsed-pets" target="_blank" rel="noopener">PDSA: collapse</a></p>
     <button type="button" class="back" data-back>← Back to all pictures</button>
   </section>
+
+  <!-- ===================== NEW PANELS (groups update) ===================== -->
+
+  <section class="panel" id="drowning" aria-labelledby="t-drowning">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-drowning">🌊 Drowning</h2>
+    <ol class="steps">
+      <li><b>Don't put yourself in danger.</b> Don't jump into the water to save someone, or you could drown too. Call for help, and throw something that floats, or hold out a pole or a branch from a safe place.</li>
+      <li>Once they are safely out of the water, check if they are breathing. Tilt their head back and look, listen and feel for up to 10 seconds.</li>
+      <li>If they are <b>not breathing</b>, ask someone to <b>call 999</b> and bring a defibrillator (the heart shock machine) if there is one. If you are alone, use speaker phone.</li>
+      <li>If you are trained to, give <b>5 rescue breaths</b> first: pinch their nose, seal your mouth over theirs and blow until the chest rises. Then do chest pushes: 30 pushes, then 2 breaths, again and again, about 2 pushes a second.</li>
+      <li>If you can't give breaths, just keep doing chest pushes.</li>
+      <li>They may bring up what is in their stomach. If so, roll them onto their side to clear their mouth.</li>
+      <li>If they start breathing normally, put them in the recovery position (on their side). Keep them warm: take off wet clothes if you can and cover them with dry clothes and blankets.</li>
+      <li><b>Even if they seem fine afterwards, they need to see a doctor.</b> Water in the lungs can cause problems later.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/drowning/" target="_blank" rel="noopener">St John Ambulance: drowning</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/drowning" target="_blank" rel="noopener">British Red Cross: drowning</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="stab" aria-labelledby="t-stab">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-stab">🔪 Knife · stab wounds</h2>
+    <ol class="steps">
+      <li><b>Make sure you are safe first.</b> Don't go near if the attacker or the knife is still there. Call 999.</li>
+      <li><b>Press hard on the wound</b> with a clean pad, dressing or clean cloth, and keep pressing.</li>
+      <li>If the knife or another object is still in the wound, <b>don't pull it out</b>. Press on either side of it.</li>
+      <li><b>Call 999</b> if nobody has yet. Use speaker phone if you are alone.</li>
+      <li>Help them lie down. If they look pale, feel cold or dizzy, raise their legs and keep them warm (see Shock).</li>
+      <li>Keep pressing until the ambulance arrives. If blood comes through, put another pad on top and press again.</li>
+      <li>If they go out cold and stop breathing, start chest pushes (CPR).</li>
+    </ol>
+    <button type="button" class="tilelink" data-open="shock">😵 See: Shock from losing blood</button>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.redcross.org.uk/stories/health-and-social-care/first-aid/how-to-help-someone-whos-been-stabbed" target="_blank" rel="noopener">British Red Cross: how to help someone who's been stabbed</a> ·
+      <a href="https://www.nhs.uk/conditions/cuts-and-grazes/" target="_blank" rel="noopener">NHS: cuts and grazes</a> ·
+      <a href="https://www.nhsinform.scot/tests-and-treatments/first-aid/severe-bleeding-first-aid/" target="_blank" rel="noopener">NHS inform: severe bleeding</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/life-threatening-bleed/" target="_blank" rel="noopener">St John Ambulance: life-threatening bleed</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="nosebleed" aria-labelledby="t-nosebleed">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-nosebleed">👃 Nosebleed</h2>
+    <ol class="steps">
+      <li>Ask them to <b>sit down and lean forward</b>, with their head tilted forward and their mouth open. <b>Don't lean the head back</b>, or blood can run down the throat.</li>
+      <li>Ask them to <b>pinch the soft part of the nose</b>, just above the nostrils, and breathe through the mouth. Give them a clean tissue.</li>
+      <li>Keep pinching for <b>10 minutes</b>. If it is still bleeding, pinch again for another 10 minutes, and again if needed.</li>
+      <li>When it stops, keep them leaning forward and clean around the nose with lukewarm water. Ask them to rest, and not to blow their nose or do hard exercise.</li>
+      <li><b>Call 999</b> if the bleeding is heavy, or lasts more than 30 minutes (the NHS says go to A&amp;E if it lasts more than 10 to 15 minutes), or it started after a blow to the head, or they feel weak or dizzy.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/nosebleed/" target="_blank" rel="noopener">St John Ambulance: nosebleeds</a> ·
+      <a href="https://www.nhs.uk/conditions/nosebleed/" target="_blank" rel="noopener">NHS: nosebleed</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="shock" aria-labelledby="t-shock">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-shock">😵 Shock from losing blood</h2>
+    <p class="look">Shock here is not the same as feeling shocked or upset. It means the body is not getting enough blood and oxygen to the brain and organs, often because of heavy bleeding. It can kill.</p>
+    <h3>Signs to look for</h3>
+    <ul>
+      <li>Pale, cold, clammy (sweaty) skin</li>
+      <li>Fast, shallow breathing and a fast pulse</li>
+      <li>Grey-blue skin, especially inside the lips (on dark skin, look at the palms and the soles of the feet)</li>
+      <li>Feeling sick, restless, yawning or gasping for air</li>
+      <li>They may go out cold</li>
+    </ul>
+    <h3>What to do</h3>
+    <ol class="steps">
+      <li>First, <b>stop any bleeding you can see</b> by pressing hard on the wound.</li>
+      <li>Help them <b>lie down</b>, on a rug or blanket if there is one. <b>Raise their legs</b> and rest them on a chair.</li>
+      <li><b>Call 999</b> and say you think they are in shock, and what you think caused it.</li>
+      <li>Loosen tight clothes around the neck, chest and waist.</li>
+      <li>Cover them with a coat or blanket to keep them warm. Keep them calm and reassure them.</li>
+      <li>Keep watching them. If they go out cold, check their breathing. If they are breathing, put them on their side (recovery position). If they are not breathing, start chest pushes (CPR).</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/shock/" target="_blank" rel="noopener">St John Ambulance: shock</a> ·
+      <a href="https://www.redcross.org.uk/stories/health-and-social-care/first-aid/how-to-help-someone-whos-been-stabbed" target="_blank" rel="noopener">British Red Cross: shock after a stabbing</a> ·
+      <a href="https://www.nhsinform.scot/tests-and-treatments/first-aid/shock-first-aid/" target="_blank" rel="noopener">NHS inform: shock first aid</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="spine" aria-labelledby="t-spine">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-spine">🧍 Neck · back injury (spine)</h2>
+    <p class="look">The spine is the line of bones down the neck and back that protects the spinal cord (the nerves). Think of a spine injury after a fall from a height, a diving accident, a crash, or a hard hit to the head.</p>
+    <h3>Signs to look for</h3>
+    <ul>
+      <li>Pain in the neck or back where they were hurt</li>
+      <li>Weak arms or legs, or they can't move them</li>
+      <li>No feeling, or burning or tingling</li>
+      <li>Trouble breathing</li>
+    </ul>
+    <h3>What to do</h3>
+    <ol class="steps">
+      <li><b>Call 999.</b> <b>Don't move them</b>, and don't ask them to move, unless they are in danger where they are.</li>
+      <li><b>Keep their head still.</b> Kneel behind their head and hold each side of their head with your hands, so the head, neck and back stay in a straight line. Don't cover their ears.</li>
+      <li>If someone else is there, ask them to put rolled-up blankets, towels or clothes on each side of the head.</li>
+      <li>Keep holding their head until the ambulance crew takes over, however long it takes.</li>
+      <li>Keep checking their breathing and if they respond to you.</li>
+      <li>If they are out cold and <b>not breathing</b>, start chest pushes (CPR). The 999 call handler will tell you what to do.</li>
+    </ol>
+    <p class="warn">Call 999 for a neck injury if they are unresponsive, have severe neck pain or can't move their head, or fell from a height like 5 or more stairs.</p>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/spinal-injury/" target="_blank" rel="noopener">St John Ambulance: spinal cord injury</a> ·
+      <a href="https://www.nhsinform.scot/illnesses-and-conditions/injuries/head-and-neck-injuries/neck-injury/" target="_blank" rel="noopener">NHS inform: neck injury</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="sprain" aria-labelledby="t-sprain">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-sprain">🦶 Sprains · strains</h2>
+    <p class="look">A sprain is a twist or tear of the tissues that hold a joint together, like an ankle. A strain is a pulled muscle. Remember <b>RICE</b>:</p>
+    <ol class="steps">
+      <li><b>R – Rest.</b> Help them sit or lie down. Rest the injured part in a comfortable position, raised if you can.</li>
+      <li><b>I – Ice.</b> Put an ice pack, or a bag of frozen vegetables wrapped in a tea towel, on the injury. Never put ice straight on the skin. St John Ambulance says up to 20 minutes; the Red Cross says no more than 10 minutes.</li>
+      <li><b>C – Comfortable support.</b> Support it with blankets, cushions or soft padding, or a bandage that is not tight.</li>
+      <li><b>E – Elevate.</b> Keep the injured part raised, for example on pillows, to help with swelling.</li>
+      <li>Get medical help (call 111) if the pain is bad, they can't move it or put weight on it, you think a bone is broken, or it doesn't get better.</li>
+    </ol>
+    <a class="callmini n111" href="tel:111">📞 Call 111</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/sprains-and-strains/" target="_blank" rel="noopener">St John Ambulance: sprains and strains</a> ·
+      <a href="https://www.redcross.org.uk/first-aid/learn-first-aid/strains-and-sprains" target="_blank" rel="noopener">British Red Cross: strains and sprains</a> ·
+      <a href="https://www.nhs.uk/conditions/sprains-and-strains/" target="_blank" rel="noopener">NHS: sprains and strains</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="crush" aria-labelledby="t-crush">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-crush">🪨 Crush injury</h2>
+    <p class="look">A crush injury is when a body part is squashed by something heavy, or someone is trapped under something.</p>
+    <ol class="steps">
+      <li><b>Call 999</b> straight away. Tell them someone is trapped or crushed. If someone is trapped inside or under a vehicle, the fire service will be needed to get them out.</li>
+      <li>Make sure the area is safe for you before you help. Don't put yourself in danger.</li>
+      <li>If there is bleeding, press on it with a clean pad. If a bone is showing, press around it, not on it.</li>
+      <li>If you think their neck or back is hurt, don't move them unless they are in danger, and keep their head still.</li>
+      <li>Keep them still, warm and calm, and keep checking their breathing until help arrives.</li>
+      <li>Follow what the 999 call handler tells you.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/traffic-collision/" target="_blank" rel="noopener">St John Ambulance: traffic accidents</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/" target="_blank" rel="noopener">St John Ambulance: broken bones</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/spinal-injury/" target="_blank" rel="noopener">St John Ambulance: spinal cord injury</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="bites" aria-labelledby="t-bites">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-bites">🐝 Bites · stings</h2>
+    <div class="sub">
+      <h4>🐝 Insect stings (bee, wasp)</h4>
+      <ol class="steps">
+        <li>If you can see the sting, scrape it off sideways with something firm, like a fingernail or a bank card. Don't use tweezers, they can squeeze more poison in.</li>
+        <li>Raise the part that was stung and hold something cold on it, like an ice pack wrapped in a tea towel, for 15 to 20 minutes.</li>
+        <li>If the sting is in the mouth or throat, they can suck an ice cube or sip cold water.</li>
+        <li>Watch their breathing. <b>Call 999</b> if they show signs of a bad allergy: swelling of the tongue or throat, trouble breathing, feeling faint.</li>
+      </ol>
+    </div>
+    <div class="sub">
+      <h4>🐕 Animal or human bites</h4>
+      <ol class="steps">
+        <li>Wash the bite well with soap and warm water.</li>
+        <li>If it is bleeding, press on it.</li>
+        <li>Raise and support the bite, pat it dry and cover it with a clean dressing.</li>
+        <li>Go to A&amp;E if the bite is large or deep, or you can't stop the bleeding. Get medical help or call 111 if the bite is on the hands, feet or face, looks infected, is from a person, or they are not sure about their tetanus jab.</li>
+      </ol>
+    </div>
+    <button type="button" class="tilelink" data-open="allergy">🐝 See: Bad allergy</button>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <a class="callmini n111" href="tel:111">📞 Call 111</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/insect-bites-and-stings/" target="_blank" rel="noopener">St John Ambulance: insect bites and stings</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/human-and-animal-bites/" target="_blank" rel="noopener">St John Ambulance: human and animal bites</a> ·
+      <a href="https://www.nhs.uk/conditions/insect-bites-and-stings/" target="_blank" rel="noopener">NHS: insect bites and stings</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="chemical" aria-labelledby="t-chemical">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-chemical">🧪 Chemical burns · chemicals in eye</h2>
+    <ol class="steps">
+      <li><b>Call 999.</b> Tell them which chemical it is, if you know. Keep the container to show the ambulance crew.</li>
+      <li><b>Keep yourself safe.</b> Wear gloves if you have some, and don't touch the chemical. Open windows or doors to let fumes out.</li>
+      <li>If the chemical is a dry powder, brush it off the skin. Don't wipe it, that can spread it.</li>
+      <li><b>Rinse with lots of clean, cool running water</b> until the ambulance arrives. Let the water run off, away from you and away from other skin.</li>
+      <li>Carefully take off clothing with the chemical on it. Cut clothes rather than pulling them over the head.</li>
+      <li><b>Never try to "cancel out" the chemical</b> with another chemical.</li>
+    </ol>
+    <div class="sub">
+      <h4>👁️ Chemical in the eye</h4>
+      <ol class="steps">
+        <li>Hold the eye under gently running clean water for <b>at least 20 minutes</b>. Wash the inside and outside of the eyelid too.</li>
+        <li>Make sure the dirty water does not run into the other eye, or onto you.</li>
+        <li>If they wear contact lenses, ask them to take them out if they can.</li>
+        <li>Call 999 or go to A&amp;E. Keep rinsing while you wait.</li>
+      </ol>
+    </div>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/chemical-burn/" target="_blank" rel="noopener">St John Ambulance: chemical burns</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/eye-injury/" target="_blank" rel="noopener">St John Ambulance: eye injury</a> ·
+      <a href="https://www.nhsinform.scot/illnesses-and-conditions/injuries/skin-injuries/acid-and-chemical-burns/" target="_blank" rel="noopener">NHS inform: acid and chemical burns</a> ·
+      <a href="https://www.nhs.uk/conditions/eye-injuries/" target="_blank" rel="noopener">NHS: eye injuries</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="eye" aria-labelledby="t-eye">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-eye">👁️ Eye injuries</h2>
+    <ol class="steps">
+      <li><b>Don't let them rub the eye.</b> Ask them to sit down.</li>
+      <li>If something small is in the eye, like grit or an eyelash, wash it out with clean water (not hot). Hold the eye open and run water over it.</li>
+      <li>If it is still there, you can try to lift it off with the damp corner of a clean tissue. If it won't come out easily, get medical help.</li>
+      <li><b>If something is stuck in the eye, don't try to take it out.</b> Cover the eye with a clean eye pad or dressing.</li>
+      <li><b>Call 999 or go to A&amp;E</b> if a chemical is in the eye, something sharp went in, something hit the eye at high speed, their sight changes, the pain is bad, or there is blood coming from the eye.</li>
+      <li>No contact lenses and no eye make-up until the eye is better.</li>
+    </ol>
+    <button type="button" class="tilelink" data-open="chemical">🧪 See: Chemical in the eye</button>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <a class="callmini n111" href="tel:111">📞 Call 111</a>
+    <p class="src">Sources:
+      <a href="https://www.nhs.uk/conditions/eye-injuries/" target="_blank" rel="noopener">NHS: eye injuries</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/eye-injury/" target="_blank" rel="noopener">St John Ambulance: eye injury</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="smoke" aria-labelledby="t-smoke">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-smoke">💨 Smoke · fumes breathed in</h2>
+    <p class="look">Smoke from fires, and fumes from burning gas, coal, wood or oil, can carry carbon monoxide. This is a poisonous gas you can't see or smell.</p>
+    <h3>Signs to look for</h3>
+    <ul>
+      <li>Headache, dizziness, feeling sick</li>
+      <li>Confusion, feeling weak</li>
+      <li>Chest pain, trouble breathing</li>
+      <li>They may go out cold</li>
+    </ul>
+    <h3>What to do</h3>
+    <ol class="steps">
+      <li><b>Call 999.</b> Say you think they breathed in smoke or fumes. If there is a fire, call 999 and ask for the fire service.</li>
+      <li><b>Don't go into a smoky or fume-filled place yourself.</b> If it is safe, help them get out into fresh air.</li>
+      <li>Help them rest, and encourage them to breathe normally.</li>
+      <li>Stay with them until help arrives. Watch their breathing and if they respond to you.</li>
+      <li>If they go out cold, open their airway and check their breathing. If they are not breathing, start chest pushes (CPR).</li>
+      <li>If they have burns too, cool the burns with cool running water.</li>
+    </ol>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/carbon-monoxide-poisoning/" target="_blank" rel="noopener">St John Ambulance: carbon monoxide poisoning</a> ·
+      <a href="https://www.nhs.uk/conditions/carbon-monoxide-poisoning/" target="_blank" rel="noopener">NHS: carbon monoxide poisoning</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="panic" aria-labelledby="t-panic">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-panic">😰 Panic attack</h2>
+    <p class="look">A panic attack is a sudden rush of fear and body symptoms, like a racing heart, fast breathing, shaking, dizziness or chest pain. It feels very scary, but it is not normally dangerous. Most last 5 to 20 minutes.</p>
+    <ol class="steps">
+      <li>Stay calm yourself. Gently tell them you think it might be a panic attack, and that they are not in danger.</li>
+      <li>If you can, take them somewhere quiet and give them space.</li>
+      <li>Help them slow their breathing. Ask them to breathe slowly, and to make the breath out longer than the breath in.</li>
+      <li>Help them notice things around them: what they can see, hear and touch. For example, "feel your feet on the ground".</li>
+      <li>Some people like a distraction, like a story or music. Ask what helped them before.</li>
+      <li><b>Don't tell them to breathe into a paper bag.</b></li>
+      <li>Afterwards they may feel tired or shaky. Offer rest, reassurance, or a drink.</li>
+    </ol>
+    <p class="warn"><b>Call 999</b> if it might be something else: new chest pain or crushing chest pain, bad trouble breathing, choking, going out cold or confused, signs of a stroke, or they still feel very unwell after it ends. If you are not sure, call 999.</p>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/panic-attack/" target="_blank" rel="noopener">St John Ambulance: panic attack</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/hyperventilation/" target="_blank" rel="noopener">St John Ambulance: hyperventilation (breathing too fast)</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel" id="eburn" aria-labelledby="t-eburn">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-eburn">⚡🔥 Electrical burns</h2>
+    <ol class="steps">
+      <li><b>Don't touch them if they are still touching the electricity.</b> Switch the power off first. See Electric shock.</li>
+      <li>Once it is safe, <b>call 999</b>. Burns from electricity can be deeper than they look, and electricity can affect the heart.</li>
+      <li><b>Cool the burn under cool running water for 20 minutes.</b></li>
+      <li>Take off jewellery and clothes near the burn, but don't pull off anything stuck to it.</li>
+      <li>Cover the burn loosely with cling film. No ice, no creams, no butter.</li>
+      <li>Check their breathing. If they are not breathing, start chest pushes (CPR).</li>
+    </ol>
+    <button type="button" class="tilelink" data-open="electric">⚡ See: Electric shock</button>
+    <a class="callmini" href="tel:999">📞 Call 999</a>
+    <p class="src">Sources:
+      <a href="https://www.sja.org.uk/first-aid-advice/electrocution/" target="_blank" rel="noopener">St John Ambulance: electrocution</a> ·
+      <a href="https://www.nhs.uk/conditions/burns-and-scalds/" target="_blank" rel="noopener">NHS: burns and scalds</a> ·
+      <a href="https://www.sja.org.uk/first-aid-advice/burns-and-scalds/" target="_blank" rel="noopener">St John Ambulance: burns and scalds</a></p>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
 </main>
 
 <script>
 (function(){
   var home = document.getElementById('home');
+  var allview = document.getElementById('allview');
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
-  function show(id, push){
-    var p = id && document.getElementById(id);
-    if (p && !p.classList.contains('panel')) p = null;
-    panels.forEach(function(x){ x.classList.toggle('open', x === p); });
-    home.style.display = p ? 'none' : '';
-    if (push) { try { history.pushState({fa: id || ''}, '', p ? '#' + id : location.pathname + location.search); } catch(e){} }
-    window.scrollTo(0, 0);
-    if (p) { var h = p.querySelector('h2'); if (h) { h.setAttribute('tabindex','-1'); try { h.focus({preventScroll:true}); } catch(e){} } }
+  var gviews = Array.prototype.slice.call(document.querySelectorAll('.gview'));
+  var current = '';
+  function kind(id){
+    if (!id) return 'home';
+    if (id === 'all') return 'all';
+    var el = document.getElementById(id);
+    if (!el) return 'home';
+    if (el.classList.contains('panel')) return 'panel';
+    if (el.classList.contains('gview')) return 'group';
+    if (id === 'all') return 'all';
+    return 'home';
   }
-  document.getElementById('grid').addEventListener('click', function(e){
-    var b = e.target.closest('[data-open]');
-    if (b) show(b.getAttribute('data-open'), true);
-  });
+  function render(id){
+    var k = kind(id);
+    if (k === 'home') id = '';
+    current = id;
+    panels.forEach(function(x){ x.classList.toggle('open', k === 'panel' && x.id === id); });
+    gviews.forEach(function(x){ x.classList.toggle('open', k === 'group' && x.id === id); });
+    allview.classList.toggle('open', k === 'all');
+    home.style.display = k === 'home' ? '' : 'none';
+    window.scrollTo(0, 0);
+    var h = (k === 'panel' || k === 'group') ? document.getElementById(id).querySelector('h2') : null;
+    if (h) { h.setAttribute('tabindex','-1'); try { h.focus({preventScroll:true}); } catch(e){} }
+  }
+  function go(id){
+    var depth = ((history.state && history.state.depth) || 0) + 1;
+    try { history.pushState({fa: id, from: current, depth: depth}, '', '#' + id); } catch(e){}
+    render(id);
+  }
+  function back(){
+    if (history.state && history.state.depth) { history.back(); return; }
+    // opened straight from a link: go up one level
+    var up = '';
+    if (kind(current) === 'panel') up = 'all';
+    try { history.replaceState({fa: up, depth: 0}, '', up ? '#' + up : location.pathname + location.search); } catch(e){}
+    render(up);
+  }
+  function toGroups(){
+    try { history.replaceState({fa: '', depth: 0}, '', location.pathname + location.search); } catch(e){}
+    render('');
+  }
   document.addEventListener('click', function(e){
-    if (e.target.closest('[data-back]')) {
-      if (history.state && history.state.fa) history.back(); else show('', false);
-    }
+    var g = e.target.closest('[data-group]');
+    if (g) { go(g.getAttribute('data-group')); return; }
+    var b = e.target.closest('[data-open]');
+    if (b) { go(b.getAttribute('data-open')); return; }
+    if (e.target.closest('[data-groups]')) { toGroups(); return; }
+    if (e.target.closest('[data-back]')) back();
   });
-  window.addEventListener('popstate', function(){ show((location.hash || '').slice(1), false); });
-  show((location.hash || '').slice(1), false);
+  window.addEventListener('popstate', function(){ render((location.hash || '').slice(1)); });
+  render((location.hash || '').slice(1));
 })();
 </script>
 </body>
