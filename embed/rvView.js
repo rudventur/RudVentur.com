@@ -436,6 +436,7 @@
   }
   window.addEventListener('beforeinstallprompt', function (e) { installEvt = e; syncInstall(); });
   window.addEventListener('appinstalled', function () { installEvt = null; syncInstall(); });
+  window.addEventListener('rudventur:install-prompt-used', function () { installEvt = null; syncInstall(); });
   function install() {
     if (installEvt) {
       var ev = installEvt;
