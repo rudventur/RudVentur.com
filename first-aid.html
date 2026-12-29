@@ -106,6 +106,47 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
 }
 @media (min-width:1000px){.groups{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){.grp{transition:none}.grp:hover{translate:none}}
+
+/* ===== Pet first aid ===== */
+.g-pets{--gb:#f5b942;--gt:#2d1600;--gg:rgba(245,185,66,.65)}
+.tile.petp{--c:#f5b942}
+.panel.pet-panel{border-color:#c98b2c;background:rgba(28,16,3,.95)}
+.panel.pet-panel h2{color:#ffd27a}
+.panel.pet-panel h3{color:#f5c76b;overflow-wrap:anywhere}
+.panel.pet-panel .sub{border-color:#785222}
+body.pet-view{background:radial-gradient(circle at 50% 0,rgba(245,185,66,.14),transparent 55%),var(--bg)}
+.pet-human-note{text-align:center;margin:6px auto 10px;padding:10px;border:2px solid #f5b942;border-radius:12px;background:#2d1b05;color:#fff0cc;font-weight:bold}
+.pet-human-note button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin-top:8px;padding:6px 14px;border:2px solid #f5b942;border-radius:12px;background:#f5b942;color:#2d1600;font:bold 1rem var(--font);cursor:pointer}
+.pet-help{background:#2a1905;border:2px solid #f5b942;border-radius:18px;padding:14px;margin:0 0 16px;color:#fff5df}
+.pet-help h3{margin:0 0 6px;font-size:1.3rem;color:#ffd27a}
+.pet-help h3+.pet-help-gap{margin-top:4px}
+.pet-help p{margin:6px 0}
+.pet-help hr{border:0;border-top:1px solid #785222;margin:14px 0}
+.pet-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pet-btn,a.pet-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;min-width:44px;max-width:100%;padding:8px 14px;border-radius:12px;border:2px solid #f5b942;background:transparent;color:#ffdb8f;font:bold 1rem/1.3 var(--font);text-decoration:none;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+a.pet-btn.solid,.pet-btn.solid{background:#f5b942;color:#2d1600}
+.pet-btn:hover,.pet-btn:focus-visible,a.pet-btn:hover,a.pet-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pet-vet-form{width:100%;display:grid;gap:8px;margin-top:4px}
+.pet-vet-form label{font-weight:bold}
+.pet-vet-form input{width:100%;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid #f5b942;background:#000;color:#fff;font:1.05rem var(--font)}
+.pet-vet-error{color:#ffd0d0!important}
+.to-pet{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin:8px 0 12px;padding:8px 12px;border-radius:14px;border:2px solid #f5b942;background:#f5b942;color:#2d1600;font:bold 1rem/1.3 var(--font);text-decoration:none;text-align:center;cursor:pointer}
+.to-pet:hover,.to-pet:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pet-src{display:flex;flex-direction:column;align-items:stretch;margin-top:14px;color:var(--dim);font-size:.9rem}
+.pet-src a{display:flex;align-items:center;min-height:44px;padding:6px 0;color:#9fd8ff;overflow-wrap:anywhere}
+.pet-panel,.pet-panel li,.pet-panel p{overflow-wrap:break-word}
+.pet-panel ul li{margin:7px 0}
+.panel.pet-panel .back{margin-top:10px}
+.pet-connections{margin-top:12px}
+.pet-human-note[hidden],.pet-help [hidden],.pet-actions[hidden],.pet-actions [hidden],.panel.pet-panel [hidden]{display:none!important}
+body.pet-view main > .notsure,body.pet-view main > .note{display:none}
+@media (max-width:699px){
+ .pet-human-note{padding:7px 8px;font-size:.92rem;line-height:1.3}
+ .pet-human-note br,.pet-human-note button{display:none}
+ .pet-help{padding:12px}
+ .pet-help .pet-src{margin-top:4px}
+}
+@media (max-width:699px){button.grp.g-pets .gn{font-size:1.05rem;letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -120,6 +161,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
       <a class="call call111" href="tel:111" aria-label="Call 111, NHS help when it is not an emergency"><span class="big">📞 111</span><span class="small">NHS help, not an emergency</span></a>
     </div>
     <p class="notsure">Not sure? Call 999.</p>
+    <div class="pet-human-note" id="pet-human-note" hidden>🐾 <b>999 and 111 are for people.</b> For a pet, call your vet. Only call 999 if a person is in danger too.<br><button type="button" id="pet-top-help" data-pet-help>📞 Pet help numbers</button></div>
     <p class="note">This helps, it doesn't replace a doctor. Call 999 in an emergency.</p>
 
   <div id="home">
@@ -136,6 +178,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
       <button type="button" class="grp g-poison" data-group="g-poison"><span class="e" aria-hidden="true">☠️</span><span class="gn">Poison</span><span class="gc">Overdose, alcohol, allergy, bites</span></button>
       <button type="button" class="grp g-temp" data-group="g-temp"><span class="e" aria-hidden="true">🌡️</span><span class="gn">Cold · heat</span><span class="gc">Too cold, too hot</span></button>
       <button type="button" class="grp g-other" data-group="g-other"><span class="e" aria-hidden="true">👁️</span><span class="gn">Other</span><span class="gc">Eyes, low sugar, panic, pets</span></button>
+      <button type="button" class="grp g-pets" data-group="g-pets"><span class="e" aria-hidden="true">🐾</span><span class="gn">PET FIRST AID</span><span class="gc">Dogs and cats · call your vet</span></button>
       <button type="button" class="grp g-all" data-group="all"><span class="e" aria-hidden="true">🩹</span><span class="gn">All pictures</span><span class="gc">Every first aid picture in one list</span></button>
     </div>
 
@@ -206,6 +249,24 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
       <button type="button" class="tile" data-open="smoke"><span class="e" aria-hidden="true">💨</span><span>Smoke · fumes breathed in</span></button>
       <button type="button" class="tile" data-open="panic"><span class="e" aria-hidden="true">😰</span><span>Panic attack</span></button>
       <button type="button" class="tile" data-open="eburn"><span class="e" aria-hidden="true">⚡🔥</span><span>Electrical burns</span></button>
+      <button type="button" class="tile petp" data-open="pet-cpr"><span class="e" aria-hidden="true">❤️</span><span>Pet: not breathing · chest pushes</span></button>
+      <button type="button" class="tile petp" data-open="pet-choking"><span class="e" aria-hidden="true">😮</span><span>Pet: choking</span></button>
+      <button type="button" class="tile petp" data-open="pet-bleeding"><span class="e" aria-hidden="true">🩸</span><span>Pet: bad bleeding</span></button>
+      <button type="button" class="tile petp" data-open="pet-poison"><span class="e" aria-hidden="true">☠️</span><span>Pet: poisoning</span></button>
+      <button type="button" class="tile petp" data-open="pet-heat"><span class="e" aria-hidden="true">🥵</span><span>Pet: too hot · heatstroke</span></button>
+      <button type="button" class="tile petp" data-open="pet-cold"><span class="e" aria-hidden="true">🥶</span><span>Pet: too cold</span></button>
+      <button type="button" class="tile petp" data-open="pet-fits"><span class="e" aria-hidden="true">🌀</span><span>Pet: fits · seizures</span></button>
+      <button type="button" class="tile petp" data-open="pet-rta"><span class="e" aria-hidden="true">🚗</span><span>Pet: hit by a car · moving your pet</span></button>
+      <button type="button" class="tile petp" data-open="pet-bone"><span class="e" aria-hidden="true">🦴</span><span>Pet: broken bone</span></button>
+      <button type="button" class="tile petp" data-open="pet-burns"><span class="e" aria-hidden="true">🔥</span><span>Pet: burns · scalds</span></button>
+      <button type="button" class="tile petp" data-open="pet-bites"><span class="e" aria-hidden="true">🐍</span><span>Pet: bites · stings · adders</span></button>
+      <button type="button" class="tile petp" data-open="pet-eye"><span class="e" aria-hidden="true">👁️</span><span>Pet: eye injury</span></button>
+      <button type="button" class="tile petp" data-open="pet-bloat"><span class="e" aria-hidden="true">🎈</span><span>Pet: bloat in dogs</span></button>
+      <button type="button" class="tile petp" data-open="pet-allergy"><span class="e" aria-hidden="true">🐝</span><span>Pet: allergic reaction</span></button>
+      <button type="button" class="tile petp" data-open="pet-collapse"><span class="e" aria-hidden="true">😵</span><span>Pet: collapse · sudden weakness</span></button>
+      <button type="button" class="tile petp" data-open="pet-paws"><span class="e" aria-hidden="true">🐾</span><span>Pet: cut paws</span></button>
+      <button type="button" class="tile petp" data-open="pet-breath"><span class="e" aria-hidden="true">🫁</span><span>Pet: struggling to breathe</span></button>
+      <button type="button" class="tile petp" data-open="pet-electric"><span class="e" aria-hidden="true">⚡</span><span>Pet: electric shock</span></button>
     </div>
     <button type="button" class="back" data-groups>← Back to groups</button>
   </div>
@@ -334,11 +395,74 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
 
 
 
+  <section class="gview" id="g-pets" aria-labelledby="tg-pets">
+    <button type="button" class="back" data-groups>← Back to groups</button>
+    <h2 id="tg-pets" class="gtitle g-pets"><span aria-hidden="true">🐾</span> PET FIRST AID</h2>
+    <div class="pet-help" id="pet-help">
+      <h3>📞 Call your vet now</h3>
+      <p>Call your own vet, even at night or at weekends. Save your vet’s number here so you can call with one tap.</p>
+      <div class="pet-actions">
+        <a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a>
+        <button type="button" class="pet-btn" id="pet-vet-edit" aria-expanded="false" aria-controls="pet-vet-form">💾 Save my vet’s number</button>
+      </div>
+      <form class="pet-vet-form" id="pet-vet-form" hidden novalidate>
+        <label for="pet-vet-input">Your vet’s phone number</label>
+        <input id="pet-vet-input" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="For example, 020 7946 0000">
+        <p class="pet-vet-error" id="pet-vet-error" role="alert" hidden></p>
+        <p>This number is saved only in this browser.</p>
+        <div class="pet-actions">
+          <button type="submit" class="pet-btn solid">Save number</button>
+          <button type="button" class="pet-btn" id="pet-vet-clear" hidden>Remove saved number</button>
+          <button type="button" class="pet-btn" id="pet-vet-cancel">Cancel</button>
+        </div>
+      </form>
+      <hr>
+      <h3>☠️ Poison help</h3>
+      <p><b>Animal PoisonLine</b> gives poison advice day and night. It is a paid service: £35 per call from 8am to 8pm on Mondays to Fridays, and £45 at other times.</p>
+      <div class="pet-actions">
+        <a class="pet-btn solid" href="tel:01202509000">📞 Call Animal PoisonLine<br>01202 509 000</a>
+        <a class="pet-btn" href="https://www.animalpoisonline.co.uk/" target="_blank" rel="noopener">Animal PoisonLine website</a>
+      </div>
+      <p>Go straight to your vet if your pet has collapsed, is having a fit or trouble breathing, may have an adder bite, or is a cat that may have touched or eaten a lily.</p>
+      <hr>
+      <h3>🌙 If your vet is closed</h3>
+      <p>Call your usual vet anyway. Every vet practice has an out-of-hours service for emergencies, meaning help when the practice is closed. Their phone message may tell you which emergency vet to use.</p>
+      <div class="pet-actions">
+        <a class="pet-btn" href="https://www.vets-now.com/find-an-emergency-vet" target="_blank" rel="noopener">🏥 Find an emergency vet · Vets Now</a>
+      </div>
+      <p class="pet-src"><a href="https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/emergency-care-for-pets" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: emergency vet care</a></p>
+    </div>
+    <p>These steps are mainly for dogs and cats. A hurt or scared pet may bite or scratch. Speak softly and move slowly.</p>
+    <div class="grid">
+      <button type="button" class="tile petp" data-open="pet-cpr"><span class="e" aria-hidden="true">❤️</span><span>Not breathing · chest pushes</span></button>
+      <button type="button" class="tile petp" data-open="pet-choking"><span class="e" aria-hidden="true">😮</span><span>Choking</span></button>
+      <button type="button" class="tile petp" data-open="pet-bleeding"><span class="e" aria-hidden="true">🩸</span><span>Bad bleeding</span></button>
+      <button type="button" class="tile petp" data-open="pet-poison"><span class="e" aria-hidden="true">☠️</span><span>Poisoning</span></button>
+      <button type="button" class="tile petp" data-open="pet-heat"><span class="e" aria-hidden="true">🥵</span><span>Too hot · heatstroke</span></button>
+      <button type="button" class="tile petp" data-open="pet-cold"><span class="e" aria-hidden="true">🥶</span><span>Too cold</span></button>
+      <button type="button" class="tile petp" data-open="pet-fits"><span class="e" aria-hidden="true">🌀</span><span>Fits · seizures</span></button>
+      <button type="button" class="tile petp" data-open="pet-rta"><span class="e" aria-hidden="true">🚗</span><span>Hit by a car · moving your pet</span></button>
+      <button type="button" class="tile petp" data-open="pet-bone"><span class="e" aria-hidden="true">🦴</span><span>Broken bone</span></button>
+      <button type="button" class="tile petp" data-open="pet-burns"><span class="e" aria-hidden="true">🔥</span><span>Burns · scalds</span></button>
+      <button type="button" class="tile petp" data-open="pet-bites"><span class="e" aria-hidden="true">🐍</span><span>Bites · stings · adders</span></button>
+      <button type="button" class="tile petp" data-open="pet-eye"><span class="e" aria-hidden="true">👁️</span><span>Eye injury</span></button>
+      <button type="button" class="tile petp" data-open="pet-bloat"><span class="e" aria-hidden="true">🎈</span><span>Bloat in dogs</span></button>
+      <button type="button" class="tile petp" data-open="pet-allergy"><span class="e" aria-hidden="true">🐝</span><span>Allergic reaction</span></button>
+      <button type="button" class="tile petp" data-open="pet-collapse"><span class="e" aria-hidden="true">😵</span><span>Collapse · sudden weakness</span></button>
+      <button type="button" class="tile petp" data-open="pet-paws"><span class="e" aria-hidden="true">🐾</span><span>Cut paws</span></button>
+      <button type="button" class="tile petp" data-open="pet-breath"><span class="e" aria-hidden="true">🫁</span><span>Struggling to breathe</span></button>
+      <button type="button" class="tile petp" data-open="pet-electric"><span class="e" aria-hidden="true">⚡</span><span>Electric shock</span></button>
+      <button type="button" class="tile petp" data-open="pet"><span class="e" aria-hidden="true">🐶</span><span>Pet first aid: quick overview</span></button>
+    </div>
+    <button type="button" class="back" data-groups>← Back to groups</button>
+  </section>
+
   <!-- ===================== PANELS ===================== -->
 
   <section class="panel" id="electric" aria-labelledby="t-electric">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-electric">⚡ Electric shock</h2>
+    <a class="to-pet" href="#pet-electric" data-open="pet-electric">🐾 Is it a pet? See pet first aid</a>
     <p class="warn"><b>Keep yourself safe first.</b> If they are still touching the power, the electricity can go into you too.</p>
     <ol class="steps">
       <li><b>Don't touch them</b> while they are still touching the power.</li>
@@ -362,6 +486,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="breathing" aria-labelledby="t-breathing">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-breathing">❤️ Not breathing · chest pushes (CPR)</h2>
+    <a class="to-pet" href="#pet-cpr" data-open="pet-cpr">🐾 Is it a pet? See pet first aid</a>
     <p>CPR means chest pushes, and breaths into the mouth if you can. Chest pushes keep blood moving to the brain until help comes.</p>
     <ol class="steps">
       <li>Make sure it is safe to go near them.</li>
@@ -401,6 +526,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="choking" aria-labelledby="t-choking">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-choking">😮 Choking</h2>
+    <a class="to-pet" href="#pet-choking" data-open="pet-choking">🐾 Is it a pet? See pet first aid</a>
     <p class="look">Signs: can't breathe, speak or cough, a red puffy face, pointing at their throat or holding their neck.</p>
 
     <div class="sub">
@@ -445,6 +571,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="bleeding" aria-labelledby="t-bleeding">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-bleeding">🩸 Bad bleeding</h2>
+    <a class="to-pet" href="#pet-bleeding" data-open="pet-bleeding">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li>Wear gloves if you have some. Move or cut clothes away so you can see the wound.</li>
       <li><b>Press hard on the wound</b> with a clean pad, dressing or clean cloth. Ask them to press it themselves if they can.</li>
@@ -467,6 +594,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="burns" aria-labelledby="t-burns">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-burns">🔥 Burns</h2>
+    <a class="to-pet" href="#pet-burns" data-open="pet-burns">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li><b>Cool the burn under cool running water for 20 minutes</b>, as soon as you can.</li>
       <li>Take off jewellery and clothes near the burn, but <b>don't pull off anything stuck to it</b>.</li>
@@ -486,6 +614,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="recovery" aria-labelledby="t-recovery">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-recovery">🛌 Out cold but breathing</h2>
+    <a class="to-pet" href="#pet-cpr" data-open="pet-cpr">🐾 Is it a pet? See pet first aid</a>
     <p>If someone doesn't answer you but is breathing normally, put them on their side. This is called the recovery position. It keeps their airway open and lets sick drain out.</p>
     <ol class="steps">
       <li>Kneel beside them and straighten their legs. Take off their glasses.</li>
@@ -507,6 +636,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="stroke" aria-labelledby="t-stroke">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-stroke">🧠 Stroke · think FAST</h2>
+    <a class="to-pet" href="#pet-collapse" data-open="pet-collapse">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li><b>F – Face:</b> look at their face. Is one side droopy? Can they smile evenly?</li>
       <li><b>A – Arms:</b> ask them to lift both arms. Can they only lift one?</li>
@@ -525,6 +655,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="heart" aria-labelledby="t-heart">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-heart">💔 Heart attack</h2>
+    <a class="to-pet" href="#pet-collapse" data-open="pet-collapse">🐾 Is it a pet? See pet first aid</a>
     <p class="look">Signs: crushing pain in the middle of the chest, which may spread to the jaw or arms. Breathless, sweating, dizzy, pale, or pain like indigestion.</p>
     <ol class="steps">
       <li><b>Call 999 straight away.</b> Say you think someone is having a heart attack.</li>
@@ -544,6 +675,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="seizure" aria-labelledby="t-seizure">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-seizure">🌀 Fits · seizures</h2>
+    <a class="to-pet" href="#pet-fits" data-open="pet-fits">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li>Keep them safe. Move away hot drinks and sharp things. Ask others to step back. Note the time it started.</li>
       <li><b>Don't hold them down</b> and don't move them, unless they are in danger.</li>
@@ -563,6 +695,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="overdose" aria-labelledby="t-overdose">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-overdose">💊 Overdose · poisoning · too much alcohol</h2>
+    <a class="to-pet" href="#pet-poison" data-open="pet-poison">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li>If they are awake, help them sit comfortably. Ask what they took or drank, when, and how much. Look for packets or bottles.</li>
       <li><b>Call 999.</b> Tell them what you think happened. Keep any packets to show the ambulance crew.</li>
@@ -584,6 +717,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="allergy" aria-labelledby="t-allergy">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-allergy">🐝 Bad allergy (anaphylaxis)</h2>
+    <a class="to-pet" href="#pet-allergy" data-open="pet-allergy">🐾 Is it a pet? See pet first aid</a>
     <p>Anaphylaxis is a very bad allergic reaction that can come on in seconds. It can be caused by a bee sting, nuts, some medicines.</p>
     <p class="look">Signs: swelling of lips, tongue, throat or face, hard or noisy breathing, wheezing, a red itchy rash, feeling confused, collapse.</p>
     <ol class="steps">
@@ -603,6 +737,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="bone" aria-labelledby="t-bone">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-bone">🦴 Broken bone</h2>
+    <a class="to-pet" href="#pet-bone" data-open="pet-bone">🐾 Is it a pet? See pet first aid</a>
     <p class="look">Signs: pain, swelling, bruising, the limb looks bent or twisted, can't move it normally.</p>
     <ol class="steps">
       <li><b>Call 999</b> for a big bone like a leg, a bone poking through the skin, or a suspected broken back, neck or hip. For a smaller bone, they may go to hospital with a friend.</li>
@@ -622,6 +757,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="head" aria-labelledby="t-head">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-head">🤕 Head injury</h2>
+    <a class="to-pet" href="#pet-rta" data-open="pet-rta">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li>Sit them down. Hold something cold on the bump, like an ice pack or frozen peas wrapped in a tea towel.</li>
       <li>Check if they are alert and can answer you.</li>
@@ -640,6 +776,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="cold" aria-labelledby="t-cold">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-cold">🥶 Too cold (hypothermia)</h2>
+    <a class="to-pet" href="#pet-cold" data-open="pet-cold">🐾 Is it a pet? See pet first aid</a>
     <p class="look">Signs: shivering, cold and pale skin, very tired, confused, strange behaviour.</p>
     <ol class="steps">
       <li>Get them inside, or to a sheltered place out of the wind.</li>
@@ -659,6 +796,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="hot" aria-labelledby="t-hot">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-hot">🥵 Too hot (heatstroke)</h2>
+    <a class="to-pet" href="#pet-heat" data-open="pet-heat">🐾 Is it a pet? See pet first aid</a>
     <p class="look">Signs: headache, dizzy, confused or strange behaviour, hot skin, getting worse quickly.</p>
     <ol class="steps">
       <li>Move them to a cool, shady place. Take off outer clothes.</li>
@@ -677,6 +815,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="asthma" aria-labelledby="t-asthma">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-asthma">🫁 Asthma attack</h2>
+    <a class="to-pet" href="#pet-breath" data-open="pet-breath">🐾 Is it a pet? See pet first aid</a>
     <p class="look">Signs: hard to breathe, wheezing, coughing, tight chest, can only say a few words at a time.</p>
     <ol class="steps">
       <li>Stay calm and reassure them. Ask them to use their <b>reliever inhaler (usually blue)</b>, their usual dose. A spacer helps if they have one.</li>
@@ -695,6 +834,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="sugar" aria-labelledby="t-sugar">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-sugar">🍬 Diabetes · low sugar</h2>
+    <a class="to-pet" href="#pet-collapse" data-open="pet-collapse">🐾 Is it a pet? See pet first aid</a>
     <p class="look">Signs of low sugar: weak, faint, hungry, confused or acting strangely, sweating, cold clammy skin, shaking. They may wear a medical bracelet.</p>
     <ol class="steps">
       <li>Help them sit down.</li>
@@ -714,6 +854,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="pet" aria-labelledby="t-pet">
     <button type="button" class="back" data-back>← Back to all pictures</button>
     <h2 id="t-pet">🐶 Pet first aid</h2>
+    <a class="to-pet" href="#g-pets" data-group="g-pets">🐾 See all pet first aid</a>
     <p>Keep your vet's number in your phone. A hurt or scared pet may bite, even a friendly one. Talk softly and move slowly.</p>
     <ol class="steps">
       <li><b>Keep yourself safe.</b> Check if your pet answers to their name or touch, if their airway is clear, and if they are breathing. Ask someone to call the vet.</li>
@@ -742,6 +883,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="drowning" aria-labelledby="t-drowning">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-drowning">🌊 Drowning</h2>
+    <a class="to-pet" href="#pet-cpr" data-open="pet-cpr">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li><b>Don't put yourself in danger.</b> Don't jump into the water to save someone, or you could drown too. Call for help, and throw something that floats, or hold out a pole or a branch from a safe place.</li>
       <li>Once they are safely out of the water, check if they are breathing. Tilt their head back and look, listen and feel for up to 10 seconds.</li>
@@ -762,6 +904,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="stab" aria-labelledby="t-stab">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-stab">🔪 Knife · stab wounds</h2>
+    <a class="to-pet" href="#pet-bleeding" data-open="pet-bleeding">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li><b>Make sure you are safe first.</b> Don't go near if the attacker or the knife is still there. Call 999.</li>
       <li><b>Press hard on the wound</b> with a clean pad, dressing or clean cloth, and keep pressing.</li>
@@ -784,6 +927,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="nosebleed" aria-labelledby="t-nosebleed">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-nosebleed">👃 Nosebleed</h2>
+    <a class="to-pet" href="#pet-bleeding" data-open="pet-bleeding">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li>Ask them to <b>sit down and lean forward</b>, with their head tilted forward and their mouth open. <b>Don't lean the head back</b>, or blood can run down the throat.</li>
       <li>Ask them to <b>pinch the soft part of the nose</b>, just above the nostrils, and breathe through the mouth. Give them a clean tissue.</li>
@@ -801,6 +945,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="shock" aria-labelledby="t-shock">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-shock">😵 Shock from losing blood</h2>
+    <a class="to-pet" href="#pet-bleeding" data-open="pet-bleeding">🐾 Is it a pet? See pet first aid</a>
     <p class="look">Shock here is not the same as feeling shocked or upset. It means the body is not getting enough blood and oxygen to the brain and organs, often because of heavy bleeding. It can kill.</p>
     <h3>Signs to look for</h3>
     <ul>
@@ -830,6 +975,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="spine" aria-labelledby="t-spine">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-spine">🧍 Neck · back injury (spine)</h2>
+    <a class="to-pet" href="#pet-rta" data-open="pet-rta">🐾 Is it a pet? See pet first aid</a>
     <p class="look">The spine is the line of bones down the neck and back that protects the spinal cord (the nerves). Think of a spine injury after a fall from a height, a diving accident, a crash, or a hard hit to the head.</p>
     <h3>Signs to look for</h3>
     <ul>
@@ -858,6 +1004,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="sprain" aria-labelledby="t-sprain">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-sprain">🦶 Sprains · strains</h2>
+    <a class="to-pet" href="#pet-bone" data-open="pet-bone">🐾 Is it a pet? See pet first aid</a>
     <p class="look">A sprain is a twist or tear of the tissues that hold a joint together, like an ankle. A strain is a pulled muscle. Remember <b>RICE</b>:</p>
     <ol class="steps">
       <li><b>R – Rest.</b> Help them sit or lie down. Rest the injured part in a comfortable position, raised if you can.</li>
@@ -877,6 +1024,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="crush" aria-labelledby="t-crush">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-crush">🪨 Crush injury</h2>
+    <a class="to-pet" href="#pet-rta" data-open="pet-rta">🐾 Is it a pet? See pet first aid</a>
     <p class="look">A crush injury is when a body part is squashed by something heavy, or someone is trapped under something.</p>
     <ol class="steps">
       <li><b>Call 999</b> straight away. Tell them someone is trapped or crushed. If someone is trapped inside or under a vehicle, the fire service will be needed to get them out.</li>
@@ -897,6 +1045,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="bites" aria-labelledby="t-bites">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-bites">🐝 Bites · stings</h2>
+    <a class="to-pet" href="#pet-bites" data-open="pet-bites">🐾 Is it a pet? See pet first aid</a>
     <div class="sub">
       <h4>🐝 Insect stings (bee, wasp)</h4>
       <ol class="steps">
@@ -928,6 +1077,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="chemical" aria-labelledby="t-chemical">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-chemical">🧪 Chemical burns · chemicals in eye</h2>
+    <a class="to-pet" href="#pet-poison" data-open="pet-poison">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li><b>Call 999.</b> Tell them which chemical it is, if you know. Keep the container to show the ambulance crew.</li>
       <li><b>Keep yourself safe.</b> Wear gloves if you have some, and don't touch the chemical. Open windows or doors to let fumes out.</li>
@@ -957,6 +1107,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="eye" aria-labelledby="t-eye">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-eye">👁️ Eye injuries</h2>
+    <a class="to-pet" href="#pet-eye" data-open="pet-eye">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li><b>Don't let them rub the eye.</b> Ask them to sit down.</li>
       <li>If something small is in the eye, like grit or an eyelash, wash it out with clean water (not hot). Hold the eye open and run water over it.</li>
@@ -977,6 +1128,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="smoke" aria-labelledby="t-smoke">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-smoke">💨 Smoke · fumes breathed in</h2>
+    <a class="to-pet" href="#pet-breath" data-open="pet-breath">🐾 Is it a pet? See pet first aid</a>
     <p class="look">Smoke from fires, and fumes from burning gas, coal, wood or oil, can carry carbon monoxide. This is a poisonous gas you can't see or smell.</p>
     <h3>Signs to look for</h3>
     <ul>
@@ -1025,6 +1177,7 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   <section class="panel" id="eburn" aria-labelledby="t-eburn">
     <button type="button" class="back" data-back>← Back</button>
     <h2 id="t-eburn">⚡🔥 Electrical burns</h2>
+    <a class="to-pet" href="#pet-electric" data-open="pet-electric">🐾 Is it a pet? See pet first aid</a>
     <ol class="steps">
       <li><b>Don't touch them if they are still touching the electricity.</b> Switch the power off first. See Electric shock.</li>
       <li>Once it is safe, <b>call 999</b>. Burns from electricity can be deeper than they look, and electricity can affect the heart.</li>
@@ -1041,6 +1194,496 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
       <a href="https://www.sja.org.uk/first-aid-advice/burns-and-scalds/" target="_blank" rel="noopener">St John Ambulance: burns and scalds</a></p>
     <button type="button" class="back" data-back>← Back</button>
   </section>
+  <!-- ===================== PET PANELS ===================== -->
+  <section class="panel pet-panel" id="pet-cpr" aria-labelledby="t-pet-cpr">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-cpr">❤️ Pet not breathing · chest pushes</h2>
+    <p class="warn"><b>Only start chest pushes and rescue breaths if your pet is out cold, not breathing and has no heartbeat.</b> This is called cardiopulmonary resuscitation, or CPR for short. Never do this if your pet's heart is still beating, even if they are out cold. It could seriously hurt or kill them.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li><b>Stay safe.</b> Speak as you go near. An injured or scared pet may bite or scratch. Get someone to help you take your pet to the vet, and ask them to call the vet.</li>
+      <li><b>Check if your pet responds.</b> Call out, then gently rub their side. If they don't respond, pull their tongue forward and look for anything blocking their throat.</li>
+      <li><b>Check breathing.</b> See if the chest moves, and listen and feel for breath from the nose. If your pet is breathing, don't do chest pushes.</li>
+      <li><b>Check for a heartbeat.</b> Put your hand or ear on the left side of the chest, where the front elbow meets the chest. If you can't feel or hear one, check for a pulse on the inside of the upper back leg. A pulse is the beat of blood you can feel. Start only if you can't find a heartbeat.</li>
+      <li><b>Put your pet on a firm, flat surface.</b> Lay a dog on their right side. A very flat-chested dog, like a British Bulldog, goes on their back. A cat can lie on either side.</li>
+    </ol>
+    <h3>Small dogs under 5 kilograms and cats</h3>
+    <ol class="steps">
+      <li>Small dogs, such as many Chihuahuas, and cats: wrap your stronger hand around the chest, with your thumb on top and your fingers underneath. Put your other hand behind their back to stop them moving.</li>
+      <li>Squeeze your thumb and fingers together <b>30 times, twice a second</b>. Press the chest down by one third to one half. Let the chest come fully back up after each push.</li>
+    </ol>
+    <h3>Dogs over 5 kilograms</h3>
+    <ol class="steps">
+      <li>Sit behind your dog and lock your fingers together. For medium and big dogs, put your hands on the widest part of the chest.</li>
+      <li><b>Deep-chested dogs</b> (like Greyhounds and Great Danes): put both hands directly over the heart. <b>Flat-chested dogs:</b> put both hands on the middle of the chest.</li>
+      <li>Keep your arms straight above your dog. Use your body weight to <b>push 30 times, twice a second</b>. Press the chest down by one third to one half. Let the chest come fully back up after each push.</li>
+    </ol>
+    <h3>Rescue breaths for dogs and cats</h3>
+    <ol class="steps">
+      <li>Stretch your pet's neck so the nose is in line with the back. Close their mouth firmly. Seal your mouth around their nostrils so no air escapes. For a big dog, you may need to close the sides of the nostrils with your hand.</li>
+      <li>Give <b>2 breaths</b>. Watch the chest rise, and let it fall before the second breath.</li>
+      <li><b>Repeat 30 pushes and 2 breaths for 2 minutes</b>, then check for a heartbeat. If there is none, keep going while arranging to get to a vet. Take turns if someone is with you.</li>
+      <li>If the heart starts again and your pet is breathing, take them to a vet straight away.</li>
+    </ol>
+    <p class="look">These steps follow the People's Dispensary for Sick Animals. Blue Cross says that trying to restart a dog's heart at home rarely works, and advises getting your dog to a vet without delay. Get your pet to a vet as fast as you can.</p>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-choking">😮 Choking</button>
+    <button type="button" class="tilelink" data-open="pet-collapse">😵 Collapse · sudden weakness</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cpr-for-dogs-and-puppies" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: chest pushes for dogs</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cpr-for-cats-and-kittens" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: chest pushes for cats</a>
+      <a href="https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs" target="_blank" rel="noopener">Blue Cross: emergencies and first aid for dogs</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-choking" aria-labelledby="t-pet-choking">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-choking">😮 Pet: choking</h2>
+    <p class="warn"><b>Careful:</b> a choking pet may panic and bite.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <p>A choking pet struggles to breathe, may make choking sounds or paw at their mouth. Their lips, gums and tongue may turn blue. A coughing pet can still breathe in.</p>
+    <ol class="steps">
+      <li>Keep your pet calm. Look in their mouth to see if something is stuck.</li>
+      <li><b>If your pet is awake:</b> use pliers or tweezers to remove something you can see. Don't put your fingers in their mouth.</li>
+      <li><b>If your pet is out cold:</b> open their mouth, gently sweep your fingers across the back of their throat and remove anything stuck there.</li>
+      <li><b>If you can't remove it:</b> lay your pet on their side. Put both hands on the side of their ribs. Push quickly and firmly, or hit the side of the chest with your flat hand, 3 to 4 times. Repeat until the object comes out.</li>
+      <li><b>Call your vet straight away</b> if you still can't get it out.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-cpr">❤️ Not breathing · chest pushes</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-choking" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: choking</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-bleeding" aria-labelledby="t-pet-bleeding">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-bleeding">🩸 Pet: bad bleeding</h2>
+    <p class="warn"><b>Move slowly and carefully.</b> Even a friendly pet may bite or scratch when in pain. Use a towel if you need to protect yourself. Stop if you might get hurt.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li><b>Find where the blood is coming from.</b> Check for cuts, bleeding and bruises. If your pet has collapsed, call your vet immediately.</li>
+      <li><b>If glass or something else is stuck in the wound, leave it there</b> and don't press on it. Take your pet to the vet.</li>
+      <li><b>Press on the wound.</b> Hold a clean cloth or bandage firmly over it. Don't use tissue paper or cotton wool.</li>
+      <li><b>Don't lift the cloth to look.</b> This can make the bleeding start again.</li>
+      <li><b>Call your vet.</b> Call immediately if you can't stop the bleeding, and keep pressing on the wound.</li>
+      <li>Don't tie anything tightly around a leg or the body to stop the blood. If you must move your pet, do it carefully and avoid touching their injuries.</li>
+    </ol>
+    <h3>Bleeding inside the body</h3>
+    <p>You may not see this bleeding. Watch for weakness, collapse, cold feet, ears or tail, bruises, pale gums, trouble breathing or a swollen belly. <b>Call your vet immediately.</b></p>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-paws">🐾 Cut paws</button>
+    <button type="button" class="tilelink" data-open="pet-rta">🚗 Hit by a car · moving your pet</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-bleeding" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: bleeding</a>
+      <a href="https://www.vets-now.com/pet-care-advice/general/first-aid-pet-wounds" target="_blank" rel="noopener">Vets Now: wounds</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-cuts-and-grazes" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: cuts and grazes</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-poison" aria-labelledby="t-pet-poison">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-poison">☠️ Pet: poisoning</h2>
+    <p class="warn"><b>Call your vet straight away. Don't wait</b> for your pet to look ill. Signs can start at once or take hours or days.<br><b>Don't make your pet sick unless your vet tells you to.</b> It can sometimes cause more harm.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li>Take the harmful thing away. If your pet still has some in their mouth, tempt them to drop it with a treat or toy.</li>
+      <li>If something harmful is on your pet's fur, call your vet. Your pet may lick it off and swallow it. For a dog, Blue Cross advises washing it off with water and dog shampoo only. A cone collar can stop your dog licking it.</li>
+      <li><b>Tell the vet</b> what your pet ate or touched, how much, and when. Tell them your pet's age, breed and weight.</li>
+      <li>Keep the packet, or take a photo of the item or plant, to show the vet.</li>
+      <li>Go straight to a vet if your pet collapses, has a fit or has trouble breathing.</li>
+    </ol>
+    <h3>Common poisons</h3>
+    <ul>
+      <li><b>Chocolate:</b> dangerous for dogs and cats. Darker chocolate is more dangerous. Cakes, sweets and cocoa powder count too.</li>
+      <li><b>Grapes, raisins, sultanas and currants:</b> can stop a dog's kidneys working. The kidneys clean the blood.</li>
+      <li><b>Xylitol:</b> a sweetener used instead of sugar. It can kill dogs. It is in some sugar-free gum, sweets, medicines and nut butters. It may be called "birch sugar".</li>
+      <li><b>Onions, garlic, leeks and chives:</b> poisonous to dogs and cats. They can damage the blood.</li>
+      <li><b>Rat and mouse poison:</b> can cause bleeding, being sick and fits.</li>
+      <li><b>Slug and snail pellets:</b> poisonous to pets. Some can kill within hours.</li>
+      <li><b>Antifreeze:</b> very poisonous. Even a tiny amount can kill. It can also be in screen wash, car de-icers and brake fluid.</li>
+      <li><b>Human painkillers and other medicines:</b> only give your pet medicine that your vet has chosen for them. Ibuprofen is poisonous to dogs and cats.</li>
+      <li><b>Lilies and cats:</b> every part of a lily is dangerous to cats, even the dust in the flower called pollen. A cat can get pollen on their fur and lick it off. <b>Call your vet immediately</b>, even if the cat seems fine.</li>
+    </ul>
+    <div class="pet-actions"><a class="pet-btn solid" href="tel:01202509000">📞 Animal PoisonLine 01202 509 000</a></div>
+    <p>Animal PoisonLine is open day and night and charges £35 to £45 per call. It only helps with poisoning.</p>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-collapse">😵 Collapse · sudden weakness</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-poisons-and-toxins" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: poisons</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: dangerous foods, plants and household things</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/ibuprofen-poisoning-in-dogs-and-cats" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: ibuprofen</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/lily-poisoning-in-cats" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: lilies and cats</a>
+      <a href="https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs" target="_blank" rel="noopener">Blue Cross: emergencies and first aid for dogs</a>
+      <a href="https://www.animalpoisonline.co.uk/" target="_blank" rel="noopener">Animal PoisonLine</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-heat" aria-labelledby="t-pet-heat">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-heat">🥵 Pet: too hot · heatstroke</h2>
+    <p class="warn"><b>Heatstroke means your pet's body has become dangerously hot. It can kill. Start cooling your pet straight away.</b></p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <p>Signs include heavy panting, fast or hard breathing, drooling, being sick, weakness, confusion, fits or collapse.</p>
+    <ol class="steps">
+      <li>Move your pet indoors to a cool room, or into the shade.</li>
+      <li><b>Gently pour cold tap water over their whole body.</b> Start slowly so they don't panic. Keep water away from their nose and mouth, especially if they are out cold. Be extra careful not to scare cats.</li>
+      <li>Make a breeze with a fan, air conditioning, or open doors and windows.</li>
+      <li>Offer cold water to drink, but don't force your pet to drink.</li>
+      <li><b>Don't cuddle your pet or cover them with a wet towel.</b> This will make them hotter.</li>
+      <li><b>Call your vet and go as soon as possible.</b> Use air conditioning or open windows in the car, but make sure your pet can't escape. Keep cooling them on the way.</li>
+    </ol>
+    <p class="warn"><b>Never leave a pet in a car on a warm day.</b> Not even for a few minutes, with the windows open, or in the shade.</p>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-cold">🥶 Too cold</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-heatstroke" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: first aid for heatstroke</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: heatstroke in dogs</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-cats" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: heatstroke in cats</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-cold" aria-labelledby="t-pet-cold">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-cold">🥶 Pet: too cold</h2>
+    <p class="warn"><b>If you think your pet is dangerously cold, call your vet immediately.</b> Vets call this hypothermia, which means the body has lost too much heat.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <p>Signs include shivering, sleepiness, confusion, clumsiness and pale gums. A very cold pet may stop shivering or collapse.</p>
+    <ol class="steps">
+      <li>Dry your pet with a towel if they are wet.</li>
+      <li>Put blankets under and over your pet to warm them.</li>
+      <li>If your pet is awake and can drink, offer slightly warm water. Don't give hot water.</li>
+      <li>Warm the house or car slowly. <b>Don't warm your pet too quickly.</b> Don't use anything hot, like a hot water bottle, because it can burn them.</li>
+      <li><b>Take your pet to the vet</b>, even if they seem better.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-heat">🥵 Too hot · heatstroke</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/hypothermia-in-pets" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: pets that are too cold</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-fits" aria-labelledby="t-pet-fits">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-fits">🌀 Pet: fits · seizures</h2>
+    <p class="warn"><b>A fit (also called a seizure)</b> is when the body suddenly shakes or jerks and your pet can't control it. <b>Stay away from their mouth</b> and don't put anything in it.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li>Stay calm and time the fit. Film it if you can, to show the vet.</li>
+      <li>Clear space around your pet. Place cushions or towels nearby so they don't hurt themselves.</li>
+      <li>Dim the lights, keep it quiet and keep the room cool.</li>
+      <li><b>Don't hold your pet down.</b> Don't shout, shake or hit them to wake them up.</li>
+      <li>Don't wrap your pet up. They may get too hot.</li>
+      <li><b>Call your vet straight away</b> if the fit lasts more than 2 minutes, or if your pet has more than one fit in 24 hours.</li>
+      <li>Don't travel with your pet until the fit has stopped, unless your vet says otherwise. After any fit, call your vet for advice, even if your pet seems fine.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-collapse">😵 Collapse · sudden weakness</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-fitsseizures-in-pets" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: fits</a>
+      <a href="https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs" target="_blank" rel="noopener">Blue Cross: emergencies and first aid for dogs</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-rta" aria-labelledby="t-pet-rta">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-rta">🚗 Pet hit by a car · moving your pet</h2>
+    <p class="warn"><b>Hurt or scared animals may bite or scratch.</b> Use a muzzle (a cover for the mouth) or a towel if needed. <b>Never use a muzzle if your pet is struggling to breathe or has a face injury.</b></p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li><b>Keep yourself safe.</b> Watch for traffic before going onto a road.</li>
+      <li>Move your pet to safety if needed, very carefully.</li>
+      <li>Look for heavy bleeding and trouble breathing. Call your vet and tell them you are coming.</li>
+      <li><b>Carry your pet gently.</b> Keep a pet with possibly broken bones as still as possible. Use a flat, firm surface, like a board covered with a blanket.</li>
+      <li>Cover wounds with a clean cloth. Keep your pet warm with a blanket or coat, leaving their nose and mouth uncovered.</li>
+      <li>Don't give your pet any food, drink or medicine.</li>
+      <li>In the car, put cats and small pets in a pet carrier. A passenger should hold a dog securely.</li>
+      <li><b>See a vet straight away, even if your pet seems fine.</b> They may be hurt inside, where you can't see it.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-bone">🦴 Broken bone</button>
+    <button type="button" class="tilelink" data-open="pet-bleeding">🩸 Bad bleeding</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/road-traffic-accidents-rta" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: road accidents</a>
+      <a href="https://www.vets-now.com/pet-care-advice/dogs/dog-hit-by-car" target="_blank" rel="noopener">Vets Now: dog hit by a car</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-broken-bones" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: broken bones</a>
+      <a href="https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs" target="_blank" rel="noopener">Blue Cross: emergencies and first aid for dogs</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-bone" aria-labelledby="t-pet-bone">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-bone">🦴 Pet: broken bone</h2>
+    <p class="warn"><b>Broken bones are very painful. Call your vet immediately.</b> Your pet may bite because they are scared and hurting.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li>Approach slowly. Use a muzzle (a cover for the mouth) or a towel if you need to protect yourself. Never use a muzzle if your pet is struggling to breathe or has a face injury.</li>
+      <li>Check for other injuries. Pale gums may mean your pet has lost blood.</li>
+      <li>Cover wounds with a clean bandage or cloth. If there is bleeding, press lightly.</li>
+      <li><b>Don't touch the painful area or let your pet walk on a broken leg.</b> Don't put on a leg bandage or something stiff to hold the leg still unless your vet tells you to.</li>
+      <li>If you think your pet's back or neck is hurt, carry them on a flat surface, like a board.</li>
+      <li><b>Don't give food or drink</b> until you have spoken to your vet.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-rta">🚗 Hit by a car · moving your pet</button>
+    <button type="button" class="tilelink" data-open="pet-bleeding">🩸 Bad bleeding</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-broken-bones" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: broken bones</a>
+      <a href="https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs" target="_blank" rel="noopener">Blue Cross: emergencies and first aid for dogs</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/road-traffic-accidents-rta" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: road accidents</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-burns" aria-labelledby="t-pet-burns">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-burns">🔥 Pet: burns · scalds</h2>
+    <p class="warn"><b>Always call your vet for a burn, no matter how small.</b> A scald is a burn from hot liquid.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li>Move your pet away from whatever is burning them. If a chemical caused the burn, wash it off with water, keeping the chemical away from their eyes.</li>
+      <li>Check for other problems, such as trouble breathing.</li>
+      <li><b>Cool the burn with cool water for at least 10 to 20 minutes.</b> Use running water or put the burnt part in water. <b>Never use ice or iced water.</b></li>
+      <li>Keep the rest of your pet warm with a blanket. Don't let the blanket touch the burn.</li>
+      <li><b>Don't put creams or ointments on the burn.</b> Ointments are greasy creams used on skin.</li>
+      <li>If the burn might get dirty on the way to the vet, lay cling film very loosely and gently over it.</li>
+      <li>Call your vet for an emergency appointment.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-electric">⚡ Electric shock</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-burns" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: burns</a>
+      <a href="https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/firstaid" target="_blank" rel="noopener">Royal Society for the Prevention of Cruelty to Animals: first aid for dogs</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-bites" aria-labelledby="t-pet-bites">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-bites">🐍 Pet bites, stings and adders</h2>
+    <p class="warn"><b>See a vet after any animal bite.</b> Bite wounds can be worse than they look, and germs often make them worse. Adders are snakes in Britain that give a poisonous bite.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <h3>🐍 Adder bites</h3>
+    <ol class="steps">
+      <li><b>Call your vet straight away</b> and tell them you are coming.</li>
+      <li>Stay away from the snake. Don't try to find, touch or hurt it.</li>
+      <li><b>Keep your pet as still as possible</b>, so the poison spreads less. Carry your pet or bring the car to them if you can.</li>
+      <li><b>Leave the bite alone.</b> Don't put on a bandage or tie anything tightly around the limb.</li>
+    </ol>
+    <h3>🐝 Bee and wasp stings</h3>
+    <ol class="steps">
+      <li>Stay calm. If you can see a sting, scrape it out sideways with a card or another stiff object. Don't squeeze it.</li>
+      <li>Wash the area with water. Something cold may help, but make sure the cold isn't uncomfortable for your dog.</li>
+      <li>Watch for swelling, trouble breathing, being sick or weakness. <b>Call your vet immediately</b> if you see these signs. A sting in the mouth can block breathing.</li>
+      <li>Don't give allergy medicine without asking your vet first.</li>
+    </ol>
+    <h3>🐕 Bites from other animals</h3>
+    <ol class="steps">
+      <li>Check your whole pet for other injuries.</li>
+      <li>If the wound is bleeding heavily, press on it with a clean, dry cloth and go straight to the vet.</li>
+      <li>If a small bite isn't bleeding heavily, gently rinse it with slightly warm salted water, for as long as your pet allows. Use 1 teaspoon of salt in 1 pint (about half a litre) of water that was boiled and then cooled.</li>
+      <li>Don't cover the wound if covering it hurts your pet, or if you have nothing clean to use.</li>
+      <li><b>Have every bite checked by a vet.</b> If your pet collapses or you are very worried, keep them warm and take them straight to the vet.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-allergy">🐝 Allergic reaction</button>
+    <button type="button" class="tilelink" data-open="pet-bleeding">🩸 Bad bleeding</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/snake-bites-in-dogs" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: snake bites in dogs</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/snake-bites-in-cats" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: snake bites in cats</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-bite-wounds" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: bite wounds</a>
+      <a href="https://www.bluecross.org.uk/advice/dog/health-and-injuries/what-to-do-if-your-dog-is-stung-by-a-bee-or-wasp" target="_blank" rel="noopener">Blue Cross: bee and wasp stings</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-eye" aria-labelledby="t-pet-eye">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-eye">👁️ Pet: eye injury</h2>
+    <p class="warn"><b>Eye problems can get worse very quickly. Call your vet as soon as possible.</b></p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li>Look for a red or watery eye, blinking more than usual, rubbing the face, avoiding bright light, or holding an eye closed.</li>
+      <li><b>Don't let your pet rub the hurt eye with their paws.</b> You can use a cone collar to stop them.</li>
+      <li><b>Call your vet as soon as possible.</b> Tell them what happened, for example a scratch, a stick, a grass seed or a chemical.</li>
+      <li>An urgent appointment is needed if your pet is in a lot of pain, won't eat, is very tired, or cries.</li>
+      <li>Go straight to the vet if there is a serious wound near the eye.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-poison">☠️ Poisoning</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs" target="_blank" rel="noopener">Blue Cross: emergencies and first aid for dogs</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/painful-eyeeye-held-closed-in-dogs" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: painful eyes</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/eye-ulcers-corneal-ulcers-in-dogs" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: eye wounds in dogs</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/eye-ulcers-corneal-ulcers-in-cats" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: eye wounds in cats</a>
+      <a href="https://www.vets-now.com/pet-care-advice/general/first-aid-pet-wounds" target="_blank" rel="noopener">Vets Now: wounds</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-bloat" aria-labelledby="t-pet-bloat">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-bloat">🎈 Bloat in dogs · big emergency</h2>
+    <p class="warn"><b>Bloat can kill. Call your vet immediately.</b> Bloat is when the stomach fills with gas. The stomach can then twist and get blocked.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <p>It mostly affects large dogs with deep chests.</p>
+    <ol class="steps">
+      <li><b>Watch for these signs:</b> trying to be sick but bringing nothing up, a swollen belly, restlessness, a lot of drooling, trouble breathing, pale gums or collapse.</li>
+      <li>The belly doesn't always look swollen. Don't wait to see if it swells.</li>
+      <li><b>Call your vet straight away</b> if you see any of these signs. Tell them what is happening.</li>
+      <li><b>Get your dog to the vet without delay.</b> Your dog will probably need an operation. The sooner they get help, the better.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-collapse">😵 Collapse · sudden weakness</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/gdv-gastric-dilatation-volvulus-in-dogs" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: bloat in dogs</a>
+      <a href="https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs" target="_blank" rel="noopener">Blue Cross: emergencies and first aid for dogs</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-allergy" aria-labelledby="t-pet-allergy">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-allergy">🐝 Pet: allergic reaction</h2>
+    <p class="warn"><b>A bad allergic reaction can kill.</b> An allergic reaction is when the body reacts badly to something, like a sting.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li><b>Look for serious signs:</b> quick swelling of the lips, eyes, ears, face, neck or throat, trouble breathing, being sick, runny poo, fainting or collapse.</li>
+      <li>If your pet has trouble breathing or their face, neck or throat is swelling quickly, <b>go straight to the vet</b>. Call on the way if you can.</li>
+      <li>For milder signs, like a skin rash, small lumps, mild swelling, drooling or limping, <b>call your vet for advice</b>.</li>
+      <li>Don't give your pet medicine unless your vet says that medicine is safe and tells you how much to give.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-bites">🐍 Bites · stings · adders</button>
+    <button type="button" class="tilelink" data-open="pet-cpr">❤️ Not breathing · chest pushes</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-allergic-reactions-and-insect-stings" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: allergic reactions and stings</a>
+      <a href="https://www.bluecross.org.uk/advice/dog/health-and-injuries/what-to-do-if-your-dog-is-stung-by-a-bee-or-wasp" target="_blank" rel="noopener">Blue Cross: bee and wasp stings</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-collapse" aria-labelledby="t-pet-collapse">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-collapse">😵 Pet: collapse · sudden weakness</h2>
+    <p class="warn"><b>Call your vet immediately</b> if your pet has collapsed and doesn't respond, isn't breathing, struggles to breathe, has white or blue gums, is in a lot of pain, can't move, or has a swelling belly.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <p>Many things can make a pet collapse, including heart problems, low blood sugar, pain, blood loss and fits. Weakness can also be a sign of bleeding inside the body.</p>
+    <ol class="steps">
+      <li>Keep your pet somewhere cool, safe and quiet. Speak softly to calm them.</li>
+      <li>If you need to move them, use a blanket, board or towel.</li>
+      <li>Check their breathing and gums. If they are not breathing and have no heartbeat, start pet chest pushes.</li>
+      <li>If your pet is weak and has cold feet or ears, bruises or a swollen belly, they may be bleeding inside. <b>Call your vet immediately.</b></li>
+      <li>If your pet starts to wake up, keep talking calmly.</li>
+      <li><b>Call your vet even if your pet seems to get better quickly.</b> They may still need a check.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-cpr">❤️ Not breathing · chest pushes</button>
+    <button type="button" class="tilelink" data-open="pet-bloat">🎈 Bloat in dogs</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-collapsed-pets" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: collapsed pets</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-bleeding" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: bleeding</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-paws" aria-labelledby="t-pet-paws">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-paws">🐾 Cuts to paws</h2>
+    <p class="warn"><b>Move slowly.</b> A pet in pain may bite or scratch.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li>Check the paw and look for other injuries. If your pet is in pain or you are worried, cover the wound, keep them warm and call your vet.</li>
+      <li><b>If glass or something else is stuck in the paw, leave it there.</b> Don't press on it. Take your pet to the vet.</li>
+      <li>If the paw is bleeding heavily, press a clean, dry cloth on it and <b>call your vet straight away</b>.</li>
+      <li>If it is a small cut and not bleeding heavily, gently rinse it with clean water that is slightly warm.</li>
+      <li>Don't use cleaning products, and don't put on creams unless your vet says so.</li>
+      <li>If needed, cover the paw loosely with a light dressing or a sock. Check often for swelling. A bandage should be loose enough to slide a finger under it comfortably.</li>
+      <li>Stop your pet licking or chewing the cut, using a cone collar or a protective sock.</li>
+      <li><b>See your vet</b> if the cut is deep, large or very painful. Also see your vet if it becomes hot, swollen, red or itchy, leaks liquid, or hasn't healed in a few days.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-bleeding">🩸 Bad bleeding</button>
+    <button type="button" class="tilelink" data-open="pet-bone">🦴 Broken bone</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-cuts-and-grazes" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: cuts and grazes</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-bleeding" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: bleeding</a>
+      <a href="https://www.vets-now.com/pet-care-advice/general/first-aid-pet-wounds" target="_blank" rel="noopener">Vets Now: wounds</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/wounds-and-skin-injuries" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: wounds and skin injuries</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-breath" aria-labelledby="t-pet-breath">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-breath">🫁 Pet: struggling to breathe</h2>
+    <p class="warn"><b>Trouble breathing is a life-threatening emergency.</b></p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li>Keep your pet calm and cool. Stress makes breathing worse.</li>
+      <li>Look for noisy or fast breathing, white, blue or grey gums, or your pet stretching out to breathe. A cat breathing with an open mouth is a serious sign.</li>
+      <li>Check if something is stuck in their mouth or throat.</li>
+      <li>If your pet is struggling, collapsed, has pale or blue gums, or is getting worse quickly, <b>take them to the nearest vet immediately</b>. Call on the way.</li>
+      <li>If your pet stops breathing and has no heartbeat, start pet chest pushes.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-choking">😮 Choking</button>
+    <button type="button" class="tilelink" data-open="pet-cpr">❤️ Not breathing · chest pushes</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-pets-struggling-to-breathe" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: trouble breathing</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cpr-for-dogs-and-puppies" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: chest pushes for dogs</a>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cpr-for-cats-and-kittens" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: chest pushes for cats</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
+  <section class="panel pet-panel" id="pet-electric" aria-labelledby="t-pet-electric">
+    <button type="button" class="back" data-back>← Back</button>
+    <h2 id="t-pet-electric">⚡ Pet: electric shock</h2>
+    <p class="warn"><b>Don't touch your pet while they are still touching electricity.</b> It is just as dangerous for you.</p>
+    <div class="pet-actions"><a class="pet-btn solid pet-own-call" hidden>📞 Call my vet</a><button type="button" class="pet-btn" data-group="g-pets" data-pet-help>📞 Pet help numbers</button></div>
+    <ol class="steps">
+      <li>Switch the power off. If you can't reach the switch, turn off the main fuse box, which turns off power to the whole home.</li>
+      <li>If you can't turn the power off, use something that doesn't carry electricity, like a wooden broom, to move your pet away. <b>Never use metal.</b> Be extra careful if the area is wet.</li>
+      <li>Once your pet is free, check their breathing and heartbeat. If both have stopped, start pet chest pushes and call your vet immediately.</li>
+      <li>If they are breathing, check for other injuries and burns, especially in the mouth. Wrap them up to keep them warm.</li>
+      <li><b>Call your vet.</b> Every pet that has had an electric shock needs a vet check, because some injuries show up later.</li>
+    </ol>
+    <div class="pet-connections"><h3>See also</h3>
+    <button type="button" class="tilelink" data-open="pet-cpr">❤️ Not breathing · chest pushes</button>
+    <button type="button" class="tilelink" data-open="pet-burns">🔥 Burns · scalds</button>
+    </div>
+    <div class="src pet-src"><span>Sources:</span>
+      <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-an-electric-shock-in-pets" target="_blank" rel="noopener">People’s Dispensary for Sick Animals: electric shock</a>
+    </div>
+    <button type="button" class="back" data-back>← Back</button>
+  </section>
+
 </main>
 
 <script>
@@ -1068,6 +1711,9 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
     gviews.forEach(function(x){ x.classList.toggle('open', k === 'group' && x.id === id); });
     allview.classList.toggle('open', k === 'all');
     home.style.display = k === 'home' ? '' : 'none';
+    var petView = id === 'g-pets' || id === 'pet' || (k === 'panel' && id.indexOf('pet-') === 0);
+    document.body.classList.toggle('pet-view', petView);
+    document.getElementById('pet-human-note').hidden = !petView;
     window.scrollTo(0, 0);
     var h = (k === 'panel' || k === 'group') ? document.getElementById(id).querySelector('h2') : null;
     if (h) { h.setAttribute('tabindex','-1'); try { h.focus({preventScroll:true}); } catch(e){} }
@@ -1079,6 +1725,11 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   }
   function back(){
     if (history.state && history.state.depth) { history.back(); return; }
+    if (kind(current) === 'panel' && current.indexOf('pet-') === 0) {
+      try { history.replaceState({fa: 'g-pets', depth: 0}, '', '#g-pets'); } catch(e){}
+      render('g-pets');
+      return;
+    }
     // opened straight from a link: go up one level
     var up = '';
     if (kind(current) === 'panel') up = 'all';
@@ -1099,6 +1750,69 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:18px}
   });
   window.addEventListener('popstate', function(){ render((location.hash || '').slice(1)); });
   render((location.hash || '').slice(1));
+})();
+</script>
+<script>
+(function(){
+  var key='rudventur-first-aid-vet-number';
+  var form=document.getElementById('pet-vet-form');
+  var input=document.getElementById('pet-vet-input');
+  var edit=document.getElementById('pet-vet-edit');
+  var clear=document.getElementById('pet-vet-clear');
+  var error=document.getElementById('pet-vet-error');
+  var saved='';
+  try { saved=localStorage.getItem(key)||''; } catch(e){}
+  function valid(n){ return /^\+?[0-9]{5,15}$/.test(n); }
+  if(!valid(saved)) saved='';
+  function paint(){
+    document.querySelectorAll('.pet-own-call').forEach(function(a){
+      a.hidden=!saved;
+      if(saved){ a.setAttribute('href','tel:'+saved); a.textContent='📞 Call my vet '+saved; }
+      else { a.removeAttribute('href'); a.textContent='📞 Call my vet'; }
+    });
+    edit.textContent=saved?'✏️ Change my vet’s number':'💾 Save my vet’s number';
+    clear.hidden=!saved;
+  }
+  function setForm(open){
+    form.hidden=!open;
+    edit.setAttribute('aria-expanded',open?'true':'false');
+    error.hidden=true;
+    if(open){input.value=saved;input.focus();}
+  }
+  function showHelp(){
+    var help=document.getElementById('pet-help');
+    help.scrollIntoView({block:'start'});
+    var h=help.querySelector('h3'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});
+  }
+  edit.addEventListener('click',function(){setForm(form.hidden);});
+  document.getElementById('pet-vet-cancel').addEventListener('click',function(){setForm(false);edit.focus();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=input.value.trim().replace(/[\s().-]/g,'');
+    if(!valid(n)){
+      error.textContent='Please enter your vet’s full phone number, using numbers only.';
+      error.hidden=false; input.focus(); return;
+    }
+    saved=n;
+    try{localStorage.setItem(key,saved);}catch(e){}
+    paint(); setForm(false);
+  });
+  clear.addEventListener('click',function(){
+    saved=''; try{localStorage.removeItem(key);}catch(e){}
+    paint();setForm(false);edit.focus();
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-pet-help]')){
+      if(e.target.closest('#pet-top-help')) document.querySelector('#home [data-group="g-pets"]').click();
+      showHelp(); return;
+    }
+    var toPet=e.target.closest('.to-pet');
+    if(toPet && toPet.hasAttribute('href')) e.preventDefault();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key===key){saved=e.newValue||'';if(!valid(saved))saved='';paint();}
+  });
+  paint();
 })();
 </script>
 </body>
