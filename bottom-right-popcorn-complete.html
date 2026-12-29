@@ -1506,6 +1506,7 @@ html.embedded #topRightUser { display: none !important; }
 }
 .pl-icon:active { translate: 0 -1px; }
 .pl-icon.pl-bunker { --pl-c: #ff9f1c; }
+.pl-icon.pl-firstaid { --pl-c: #39ff14; } /* neon green, as Rud asked */
 .pl-icon.pl-wallet { --pl-c: var(--gold); }
 .pl-icon.pl-pix { --pl-c: var(--neon-green); }
 .pl-icon.pl-soldat { --pl-c: #ff6b4a; }
@@ -1516,12 +1517,76 @@ html.embedded #topRightUser { display: none !important; }
 .pl-icon.pl-player { --pl-c: #d77bff; }
 .pl-icon.pl-alpha { --pl-c: #ffcc66; }
 .pl-icon.pl-rubik { --pl-c: #ff7ad9; }
+/* 🩹 FIRST AID priority tile (groups update): solid neon green like a real first aid kit, full width, bigger, gentle glow.
+   Only adds styles on top of the tile above; nothing else in the launcher changes. */
+.pl-icon.pl-firstaid {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+  gap: 18px;
+  min-height: 118px;
+  padding: 16px 20px;
+  border: 3px solid #eaffea;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #5dff3d 0%, #39ff14 55%, #2be60a 100%);
+  color: #032000;
+  box-shadow: 0 0 22px rgba(57, 255, 20, 0.75), 0 0 48px rgba(57, 255, 20, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.35);
+  animation: plFirstAidGlow 2.6s ease-in-out infinite;
+}
+.pl-icon.pl-firstaid:hover, .pl-icon.pl-firstaid:focus-visible {
+  background: linear-gradient(160deg, #74ff58 0%, #4dff2b 55%, #39ff14 100%);
+  box-shadow: 0 0 30px rgba(57, 255, 20, 0.95), 0 0 60px rgba(57, 255, 20, 0.5), inset 0 0 18px rgba(255, 255, 255, 0.4);
+}
+.pl-icon.pl-firstaid .pl-emoji {
+  position: relative;
+  font-size: 3.4rem;
+  filter: none;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 6px 10px;
+  box-shadow: 0 0 0 3px #0a5c00, 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.pl-icon.pl-firstaid .pl-text { align-items: flex-start; gap: 4px; }
+.pl-icon.pl-firstaid .pl-name {
+  color: #032000;
+  font-size: 1.7rem;
+  letter-spacing: 2px;
+  text-align: left;
+  text-shadow: none;
+}
+.pl-icon.pl-firstaid .pl-name::before { content: '✚ '; color: #ffffff; -webkit-text-stroke: 1px #0a5c00; }
+.pl-icon.pl-firstaid .pl-desc { color: #063300; font-size: 0.85rem; font-weight: bold; text-align: left; }
+.pl-icon.pl-firstaid::after { color: #0a5c00; }
+@keyframes plFirstAidGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(57, 255, 20, 0.65), 0 0 40px rgba(57, 255, 20, 0.28), inset 0 0 18px rgba(255, 255, 255, 0.35); }
+  50% { box-shadow: 0 0 30px rgba(57, 255, 20, 1), 0 0 64px rgba(57, 255, 20, 0.5), inset 0 0 18px rgba(255, 255, 255, 0.35); }
+}
+@media (max-width: 460px) {
+  .pl-icon.pl-firstaid { min-height: 104px; padding: 16px; gap: 14px; }
+  .pl-icon.pl-firstaid .pl-name { font-size: 1.5rem; }
+  .pl-icon.pl-firstaid .pl-emoji { font-size: 2.9rem; }
+}
+html.pp-short .pl-icon.pl-firstaid { min-height: 84px; padding: 12px 14px; }
+html.pp-short .pl-icon.pl-firstaid .pl-name { font-size: 1.35rem; }
+@media (prefers-reduced-motion: reduce) {
+  .pl-icon.pl-firstaid { animation: none; }
+}
 .pl-icon.pl-thermo { --pl-c: #ff8a3d; }
 /* wide: six columns, each icon two wide, so the second row of two icons sits centred under the first row of three */
 @media (min-width: 461px) {
   .pl-grid { grid-template-columns: repeat(6, 1fr); }
   .pl-icon { grid-column: span 2; }
-  /* 12 tiles now fill four rows of three, so the Player no longer needs centring */
+  .pl-icon.pl-player { grid-column: 3 / span 2; }
+}
+/* 🩹 first aid tile added: with it there are 12 tiles, four full rows of three, so the Player no longer needs centring.
+   If another tile is added later (for example Thermodynamics), 13 tiles leave one on the last row, and that one is centred. */
+@media (min-width: 461px) {
+  .pl-grid:has(.pl-firstaid) .pl-icon.pl-player { grid-column: span 2; }
+  .pl-grid:has(.pl-firstaid) .pl-icon:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
+/* First Aid now has its own full row. With Thermodynamics, the other 12 tiles fill four rows. */
+@media (min-width: 461px) {
+  .pl-grid:has(.pl-firstaid):has(.pl-thermo) .pl-icon.pl-player:last-child:nth-child(13) { grid-column: span 2; }
+}
 }
 .pl-emoji { font-size: 3.1rem; line-height: 1; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--pl-c) 70%, transparent)); }
 .pl-icon:hover .pl-emoji, .pl-icon:focus-visible .pl-emoji { animation: plWiggle 0.6s var(--ease); }
@@ -1608,6 +1673,7 @@ html.embedded #topRightUser { display: none !important; }
 #view-rubik.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
 #view-thermo.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
 .gf-frame { flex: 1; min-height: 420px; width: 100%; border: 0; display: block; background: #050607; }
+#view-firstaid.gf-view { padding: 0 !important; display: flex; flex-direction: column; }
 
 /* 🎬 Bunker view: the bunker card, inside the popcorn window */
 #view-bunker { display: flex; align-items: flex-start; justify-content: center; }
@@ -2054,6 +2120,7 @@ html.pp-max #popcorn-trigger { display: none !important; }
 <script src="embed/pix-bandits.js?v=20261022-2"></script>
 <script src="embed/pix-scene.js?v=20261022-2"></script>
 <script src="embed/pix-moods.js?v=20261022-2"></script>
+<script src="pwa-install.js"></script>
 </head>
 
 <body>
@@ -2107,6 +2174,10 @@ html.pp-max #popcorn-trigger { display: none !important; }
     <div class="tab-view active-view" id="view-home" aria-label="Popcorn launcher">
       <p class="pl-hello">Freshly popped, just for you ❤️<br>Pick a <b>popcorn</b>:</p>
       <div class="pl-grid">
+        <button type="button" class="pl-icon pl-firstaid" data-view="firstaid" onclick="openView('firstaid')">
+          <span class="pl-emoji" aria-hidden="true">🩹</span>
+          <span class="pl-text"><span class="pl-name">FIRST AID</span><span class="pl-desc">What to do in an emergency, with big picture buttons and 999</span></span>
+        </button>
         <button type="button" class="pl-icon pl-bunker" data-view="bunker" onclick="openView('bunker')">
           <span class="pl-emoji" aria-hidden="true">🎬</span>
           <span class="pl-text"><span class="pl-name">Bunker</span><span class="pl-desc">Secret movie making</span></span>
@@ -2218,6 +2289,11 @@ html.pp-max #popcorn-trigger { display: none !important; }
     <div class="tab-view gf-view" id="view-golden">
       <iframe class="gf-frame" id="gf-frame" title="Golden Five cartridge shelf" allow="fullscreen; autoplay; gamepad" allowfullscreen
         data-src="https://rudventur.github.io/RudVentur.com/golden-five.html?v=20261022-2"></iframe>
+    </div>
+
+    <!-- 🩹 FIRST AID: emergency steps in plain words, big picture buttons, tap to call 999 and 111 (first-aid.html in the RudVentur.com repository root) -->
+    <div class="tab-view gf-view" id="view-firstaid">
+      <iframe class="gf-frame" id="firstaid-frame" title="First Aid, what to do in an emergency" allow="fullscreen" allowfullscreen></iframe>
     </div>
 
     <!-- 🧯 FIRE ROOM: fire safety inspection with room maps (fireroom/index.html) -->
@@ -2665,6 +2741,7 @@ const VIEW_TITLES = {
   rubik: '🧩 RubiKsolver · scan a cube and follow the steps',
   thermo: '🔥 Thermodynamics · the laws of heat and energy',
   maker: '✍️ Describer',
+  firstaid: '🩹 FIRST AID · what to do in an emergency',
   cookies: '🍪 Cookies',
   launch: '🚀 Tools'
 };
@@ -2701,6 +2778,7 @@ function switchToTab(tabName) {
   if (tabName === 'dict') dictLoad();
   if (tabName === 'player') playerLoad();
   if (tabName === 'alpha') alphaLoad();
+  if (tabName === 'firstaid') firstaidLoad();
   if (tabName === 'rubik') rubikLoad();
   if (tabName === 'thermo') thermoLoad();
   view.scrollTop = 0;
@@ -2833,6 +2911,15 @@ function alphaLoad() {
   if (location.hostname.endsWith('rudventur.com') || location.pathname.includes('/RudVentur.com/')) {
     try { src = new URL('../world-alphabets.html?v=20261118-1&embed=1', rvEmbedBase()).href; } catch (e) {}
   }
+  fr.src = src;
+}
+
+// 🩹 First Aid: the first aid page loads the first time its view opens (from the same site as the shared files)
+function firstaidLoad() {
+  const fr = document.getElementById('firstaid-frame');
+  if (!fr || fr.getAttribute('src')) return;
+  let src = 'https://rudventur.github.io/RudVentur.com/first-aid.html?v=20261229-1';
+  try { src = new URL('../first-aid.html?v=20261229-1', rvEmbedBase()).href; } catch (e) {}
   fr.src = src;
 }
 

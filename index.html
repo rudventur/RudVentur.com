@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RudVentur — Universe Hub</title>
+<title>RudVentur.com — Universe Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -54,9 +54,11 @@ body::before{
   flex-wrap:wrap;
 }
 .site-header h1{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(2.2rem,6vw,4rem);
-  letter-spacing:4px;
+  font-family:'DM Mono',ui-monospace,monospace;
+  font-weight:500;
+  font-size:min(3.5rem,10vw);
+  letter-spacing:1px;
+  text-transform:none;
   color:var(--index);
   text-shadow:0 0 30px rgba(255,255,255,.08);
   cursor:pointer;
@@ -813,11 +815,12 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
 }
 @media(max-width:480px){
   .site-header{padding:4.6rem .5rem .8rem}
-  .site-header h1{letter-spacing:2px}
+  .site-header h1{letter-spacing:0}
   .panel{padding:.7rem .8rem}
   .panel.fullscreen{padding:4.8rem 1rem 7rem}
 }
 
+.top-tabs .sf-ptab[data-panel-toggle="header"]{text-transform:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -826,12 +829,14 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="RUDVENTUR">
+<meta name="apple-mobile-web-app-title" content="RudVentur.com">
 <link rel="apple-touch-icon" href="https://rudventur.github.io/embed/apple-touch-icon.png">
 <script src="embed/rvView.js"></script>
 <!-- one hide / show pattern for every panel (top panels, tiles, taskbar) -->
 <script src="embed/panel-toggle.js"></script>
 <script src="embed/rvPanels.js"></script>
+<script src="pwa-install.js"></script>
+<script src="pwa-notch.js"></script>
 </head>
 <body>
 
@@ -839,7 +844,7 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
 <header class="site-header" id="siteHeader">
   <button class="sf-ptoggle" type="button" data-panel-toggle="header"><span class="sf-pt-icon"></span><span class="sf-pt-label"></span></button>
   <div class="title-row">
-    <h1 data-explain="Opens the view menu: full screen layouts, popcorn window sizes and installing the app." onclick="toggleLogoMenu(event)" title="click for view options">RUDVENTUR</h1>
+    <h1 data-explain="Opens the view menu: full screen layouts, popcorn window sizes and installing the app." onclick="toggleLogoMenu(event)" title="click for view options">RudVentur.com</h1>
   </div>
   <div class="tagline">a creative web universe</div>
   <div class="version">v3.0 — all repos consolidated</div>
@@ -864,7 +869,7 @@ body.sf-hidden-zones .top-tabs .sf-ptab[data-panel-toggle="zones"]{display:flex}
 
 <!-- tabs that bring the top panels back once they have been hidden -->
 <div class="top-tabs">
-  <button class="sf-ptab" type="button" data-panel-toggle="header"><span class="sf-pt-icon"></span><span class="sf-pt-label" data-closed="RUDVENTUR"></span></button>
+  <button class="sf-ptab" type="button" data-panel-toggle="header"><span class="sf-pt-icon"></span><span class="sf-pt-label" data-closed="RudVentur.com"></span></button>
   <button class="sf-ptab" type="button" data-panel-toggle="zones"><span class="sf-pt-icon"></span><span class="sf-pt-label" data-closed="jump to"></span></button>
 </div>
 
@@ -1144,7 +1149,8 @@ function markViewMode() {
 // close the menu on any click outside it
 document.addEventListener('click', function(e) {
   const menu = document.getElementById('logo-menu');
-  if (menu.classList.contains('open') && !menu.contains(e.target)) {
+  if (menu.classList.contains('open') && !menu.contains(e.target) &&
+      !(e.target.closest && e.target.closest('#rv-app-notch'))) {
     closeLogoMenu();
   }
 });
@@ -1301,7 +1307,7 @@ document.querySelectorAll('.tool-link.soon').forEach(link => {
      bottom-left, Popcorn bottom-right, taskbar bottom-middle. Ko-fi lives in the notch menu. -->
 <script src="scroll-adverts.js"></script>
 <script src="embed/useRbox.js" defer></script>
-<script src="embed/rvDesk.js?v=20261214-1" defer></script>
+<script src="embed/rvDesk.js?v=20261229-1" defer></script>
 <!-- 🍿 PB1 (rvDesk bottom-right) opens the Popcorn Hub. PB2 inside the hub opens
      this sealed bunker for secret movie making (camera/mic). Leaving the bunker
      via its own 🍿 / 💬 returns to the hub / chat. Pix describer camera lives in the hub. -->
