@@ -23,7 +23,7 @@ const HOME_ASSETS = [
   'embed/rvPanels.js',
   'scroll-adverts.js',
   'embed/useRbox.js',
-  'embed/rvDesk.js?v=20261229-1',
+  'embed/rvDesk.js?v=20261230-1',
   'embed/popcornWindow.js',
   'embed/popcornMovie.js',
   'embed/rxplanation.js',
