@@ -25,7 +25,8 @@ function card(s) {
   var a = document.createElement('a');
   a.className = 'shop'; a.href = s[2]; a.target = '_blank'; a.rel = 'noopener noreferrer';
   var l = document.createElement('span'); l.className = 'logo';
-  var img = new Image(); img.alt = ''; img.src = 'embed/bike-logos/' + s[0] + '.png';
+  var img = new Image(); img.alt = ''; img.referrerPolicy = 'no-referrer';
+  try { img.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(new URL(s[2]).hostname.replace(/^si\./, '')); } catch (e) { l.textContent = s[3]; }
   img.onerror = function () { l.textContent = s[3]; };
   l.appendChild(img);
   var t = document.createElement('span');
