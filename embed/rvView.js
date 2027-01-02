@@ -311,6 +311,113 @@
       quietly(function () { history.back(); });
     }
   });
+
+  var edgeControllers = [];
+  function edgeTab(target, visual, source) {
+    source = source || target;
+    var timer = 0, hovered = false, touching = false;
+    function held() {
+      if (visual.classList.contains('rv-fab-install')) return false;
+      return !!(menu && menu.classList.contains('open') && menuEdge === visual);
+    }
+    function reveal() {
+      clearTimeout(timer);
+      visual.classList.add('rv-edge-out');
+    }
+    function conceal() {
+      clearTimeout(timer);
+      if (!held()) visual.classList.remove('rv-edge-out');
+    }
+    function later(delay) {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (!hovered && !touching) conceal();
+      }, delay);
+    }
+    source.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') { hovered = true; reveal(); }
+    });
+    source.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') { hovered = false; later(120); }
+    });
+    source.addEventListener('pointerdown', function () {
+      touching = true;
+      reveal();
+    }, { passive: true });
+    source.addEventListener('touchstart', reveal, { passive: true });
+    source.addEventListener('focusin', function () {
+      reveal();
+      later(1500);
+    });
+    source.addEventListener('focusout', function () { later(150); });
+    source.addEventListener('click', function () {
+      setTimeout(function () {
+        if (held()) reveal(); else later(hovered ? 120 : 900);
+      }, 0);
+    });
+    function release() {
+      if (!touching) return;
+      touching = false;
+      if (held()) reveal(); else later(900);
+    }
+    var controller = {
+      visual: visual,
+      release: release,
+      opened: function () { reveal(); },
+      closed: function () {
+        touching = false;
+        if (hovered) later(120); else conceal();
+      },
+      held: held
+    };
+    edgeControllers.push(controller);
+    return controller;
+  }
+  var menuEdge = null;
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(function (type) {
+    window.addEventListener(type, function () {
+      edgeControllers = edgeControllers.filter(function (c) {
+        c.release();
+        return c.visual.isConnected || !c.visual.classList.contains('rv-layer-bar');
+      });
+    }, { passive: true });
+  });
+
+  // Keep the touch target stationary while the visible tab slides.
+  // Moving the element under a finger can otherwise retarget the resulting click.
+  function wrapEdge(visual) {
+    var hit = document.createElement('div');
+    var layer = visual.classList.contains('rv-layer-bar');
+    hit.className = 'rv-edge-hit' + (layer ? ' rv-edge-hit-layer' : '') +
+      (visual.classList.contains('rv-fab-install') ? ' rv-edge-hit-install' : '') +
+      (visual.classList.contains('rv-fab-solo') ? ' rv-edge-hit-solo' : '');
+    visual.parentNode.insertBefore(hit, visual);
+    hit.appendChild(visual);
+    edgeTab(hit, visual, hit);
+
+    hit.addEventListener('click', function (e) {
+      if (e.target !== hit) return;
+      e.stopPropagation();
+      if (!layer) { visual.click(); return; }
+      var buttons = Array.prototype.slice.call(visual.querySelectorAll('button'));
+      var best = buttons[0], distance = Infinity;
+      buttons.forEach(function (b) {
+        var r = b.getBoundingClientRect();
+        var d = Math.abs(e.clientY - (r.top + r.height / 2));
+        if (d < distance) { distance = d; best = b; }
+      });
+      if (best) best.click();
+    });
+    if (visual.classList.contains('rv-fab-install')) {
+      var syncHit = function () {
+        hit.style.display = visual.style.display === 'none' ? 'none' : '';
+      };
+      new MutationObserver(syncHit).observe(visual, { attributes: true, attributeFilter: ['style'] });
+      syncHit();
+    }
+    return hit;
+  }
+
   var LAYER_CSS =
     '.rv-layer{position:fixed;inset:0;z-index:2147483645;background:#000}' +
     '.rv-layer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}' +
@@ -320,6 +427,16 @@
     '.rv-layer-bar:hover,.rv-layer-bar:focus-within{opacity:1}' +
     '.rv-layer-bar button{width:28px;height:30px;border:0;background:none;color:#00ff41;' +
     'font:15px/1 ui-monospace,monospace;cursor:pointer;padding:0}' +
+    '.rv-edge-hit.rv-edge-hit-layer{position:absolute;z-index:1;height:auto;top:50%}' +
+    '.rv-edge-hit-layer .rv-layer-bar{position:relative;left:0;top:0;box-sizing:border-box;width:40px;' +
+    '-webkit-tap-highlight-color:transparent;transform:translateX(-32px);box-shadow:none;' +
+    'transition:transform .25s cubic-bezier(.22,.8,.3,1),box-shadow .25s ease,opacity .25s ease}' +
+    '.rv-edge-hit-layer .rv-layer-bar.rv-edge-out{transform:translateX(0);opacity:1;' +
+    'box-shadow:4px 3px 12px rgba(0,0,0,.8),0 0 10px rgba(0,255,65,.4)}' +
+    '.rv-layer-bar button{width:100%;height:36px}' +
+    '@media (prefers-reduced-motion:reduce){.rv-edge-hit-layer .rv-layer-bar{transition:opacity .18s ease}' +
+    '.rv-edge-hit-layer .rv-layer-bar.rv-edge-out{animation:rv-layer-edge-fade .18s ease}}' +
+    '@keyframes rv-layer-edge-fade{from{opacity:.3}to{opacity:1}}' +
     '.rv-layer-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);max-width:90%;' +
     'background:rgba(0,0,0,.85);border:1px solid #333;color:#ccc;font:12px ui-monospace,monospace;' +
     'padding:8px 12px;border-radius:6px;pointer-events:none;transition:opacity .6s}';
@@ -367,6 +484,7 @@
     rb.addEventListener('click', toggleMenu);
     bar.appendChild(rb); bar.appendChild(out); bar.appendChild(x);
     wrap.appendChild(fr); wrap.appendChild(bar);
+    wrapEdge(bar);
     var host = new URL(abs).hostname;
     if (host !== location.hostname && host !== 'rudventur.github.io') {
       // rudventur.com is a Wix site and may refuse to be shown inside another page
@@ -719,7 +837,26 @@
     '.rv-fab-install.rv-fab-solo{top:50%;transform:translateY(-50%)}' +
     // fingers: bigger tap targets on touch screens
     '@media (pointer:coarse){.rv-fab{width:40px;height:48px}.rv-fab-install{top:calc(50% + 28px)}' +
-    '.rv-menu button{min-height:44px}}';
+    '.rv-menu button{min-height:44px}}' +
+    /* Slim edge tabs slide out inside stationary, larger touch targets. */
+    '.rv-edge-hit{--rv-edge-w:32px;--rv-edge-y:-50%;position:fixed;left:env(safe-area-inset-left,0px);top:50%;' +
+      'transform:translateY(var(--rv-edge-y));width:40px;height:40px;z-index:2147483644;' +
+      'clip-path:inset(-30px -30px -30px 0);touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.rv-edge-hit-install{--rv-edge-y:0;top:calc(50% + 24px)}' +
+    '.rv-edge-hit-install.rv-edge-hit-solo{--rv-edge-y:-50%;top:50%}' +
+    '.rv-edge-hit .rv-fab,.rv-edge-hit .rv-fab.rv-fab-install{position:absolute;left:0;top:0;z-index:1;' +
+      'box-sizing:border-box;width:100%;height:100%;pointer-events:auto;' +
+      'transform:translateX(calc(8px - 40px));box-shadow:none;opacity:.8;touch-action:manipulation;-webkit-tap-highlight-color:transparent;' +
+      'transition:transform .25s cubic-bezier(.22,.8,.3,1),box-shadow .25s ease,opacity .25s ease}' +
+    '.rv-edge-hit .rv-fab.rv-edge-out{transform:translateX(0);opacity:1;' +
+      'box-shadow:4px 3px 12px rgba(0,0,0,.8),0 0 10px rgba(0,255,65,.4)}' +
+    '.rv-edge-hit .rv-fab.rv-fab-install.rv-edge-out{box-shadow:4px 3px 12px rgba(0,0,0,.8),0 0 10px rgba(255,230,0,.4)}' +
+    '@media (pointer:coarse){.rv-edge-hit{height:48px}.rv-edge-hit-install{top:calc(50% + 28px)}' +
+      '.rv-edge-hit-install.rv-edge-hit-solo{top:50%}}' +
+    '@media (prefers-reduced-motion:reduce){.rv-edge-hit .rv-fab,.rv-edge-hit .rv-fab.rv-edge-out{transition:opacity .18s ease;animation:none}' +
+      '.rv-edge-hit .rv-fab.rv-edge-out{animation:rv-edge-fade .18s ease}}' +
+    '@keyframes rv-edge-fade{from{opacity:.3}to{opacity:1}}' +
+    '';
   // Labels say what the phone does. Mode names stay horizontal / panoramic /
   // vertical / normal (saved choices and ?view= links keep working).
   var LABELS = {
@@ -772,7 +909,13 @@
   }
   function closeMenu() {
     if (!menu) return;
+    var wasOpen = menu.classList.contains('open');
     menu.classList.remove('open');
+    menuEdge = null;
+    if (wasOpen) edgeControllers.forEach(function (c) {
+      if (!c.visual.isConnected && c.visual.classList.contains('rv-layer-bar')) return;
+      if (c.visual.classList.contains('rv-edge-out') && !c.visual.classList.contains('rv-fab-install')) c.closed();
+    });
   }
   function pick(mode) { return function (e) { e.stopPropagation(); closeMenu(); set(mode); }; }
   function buildMenu() {
@@ -822,6 +965,8 @@
       b.style.color = on ? '#00ff41' : ''; b.style.fontWeight = on ? '900' : '';
     });
     menu.classList.add('open');
+    menuEdge = e.currentTarget.closest('.rv-fab, .rv-layer-bar');
+    edgeControllers.forEach(function (c) { if (c.visual === menuEdge) c.opened(); });
     var w = menu.offsetWidth, h = menu.offsetHeight;
     var top = r.bottom + 8;
     if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 8);
@@ -852,8 +997,10 @@
       fab.title = 'RUDVENTUR view options';
       fab.setAttribute('data-explain', 'Opens the RUDVENTUR view menu: full screen layouts and installing the app. It stays at the left edge on every page.');
       fab.textContent = 'R';
+      fab.setAttribute('aria-label', 'RUDVENTUR view options');
       fab.addEventListener('click', toggleMenu);
       document.body.appendChild(fab);
+      wrapEdge(fab);
     }
     // 📲 install notch on the left edge, under the R tab (or alone in the middle on pages with their own menu);
     // shows until the app is installed, hides itself afterwards
@@ -868,6 +1015,7 @@
       ifab.textContent = '\uD83D\uDCF2';
       ifab.addEventListener('click', function (e) { e.stopPropagation(); install(); });
       document.body.appendChild(ifab);
+      wrapEdge(ifab);
     }
   }
   document.addEventListener('load', function (e) {

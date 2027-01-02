@@ -1,7 +1,7 @@
 /* RUDVENTUR service worker. Bump VERSION when changing the precache list. */
 'use strict';
 const PREFIX = 'rudventur-pwa-';
-const VERSION = 'v2';
+const VERSION = 'v3';
 const PRECACHE = PREFIX + VERSION + '-precache';
 const RUNTIME = PREFIX + VERSION + '-runtime';
 const ROOT = new URL(self.registration.scope);
